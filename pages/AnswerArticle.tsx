@@ -2,8 +2,7 @@ import React, { useEffect } from 'react';
 import { applyRuntimeSeo } from '../utils/seo';
 import { trackButtonClick, trackPageView, trackScreenEngagement } from '../utils/analytics';
 import { getAnswerArticleBySlug } from '../data/answerArticles';
-
-const SITE_URL = 'https://kiwimu.com';
+import { answerArticleSeo } from '../utils/publicPageSeo';
 
 type AnswerArticleProps = {
   slug: string;
@@ -13,87 +12,11 @@ const AnswerArticle: React.FC<AnswerArticleProps> = ({ slug }) => {
   const article = getAnswerArticleBySlug(slug);
 
   useEffect(() => {
-    const canonical = article ? `${SITE_URL}/answers/${article.slug}` : `${SITE_URL}/answers`;
-
-    if (!article) {
-      applyRuntimeSeo({
-        title: '找不到這篇答案｜Kiwimu',
-        description: '這篇 Kiwimu 答案不存在。請回到 MBTI 答案中心查看公開可引用內容。',
-        canonical,
-        robots: 'noindex,follow',
-      });
-      return;
-    }
-
-    const faqJsonLd = article.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    }));
-
-    applyRuntimeSeo({
-      title: `${article.title}｜Kiwimu`,
-      description: article.description,
-      canonical,
-      keywords: article.keywords,
-      ogType: 'article',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'Article',
-            '@id': `${canonical}#article`,
-            headline: article.title,
-            description: article.description,
-            dateModified: article.updatedAt,
-            datePublished: article.updatedAt,
-            author: {
-              '@type': 'Organization',
-              name: 'Kiwimu',
-              url: SITE_URL,
-            },
-            publisher: {
-              '@type': 'Organization',
-              name: 'Kiwimu',
-              url: SITE_URL,
-            },
-            mainEntityOfPage: canonical,
-            inLanguage: 'zh-TW',
-          },
-          {
-            '@type': 'BreadcrumbList',
-            '@id': `${canonical}#breadcrumbs`,
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Kiwimu',
-                item: SITE_URL,
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: 'MBTI 答案中心',
-                item: `${SITE_URL}/answers`,
-              },
-              {
-                '@type': 'ListItem',
-                position: 3,
-                name: article.title,
-                item: canonical,
-              },
-            ],
-          },
-          {
-            '@type': 'FAQPage',
-            '@id': `${canonical}#faq`,
-            mainEntity: faqJsonLd,
-          },
-        ],
-      },
+    applyRuntimeSeo(article ? answerArticleSeo(article) : {
+      title: '找不到這篇答案｜Kiwimu',
+      description: '這篇 Kiwimu 答案不存在。請回到 MBTI 答案中心查看公開可引用內容。',
+      canonical: 'https://kiwimu.com/answers',
+      robots: 'noindex,follow',
     });
   }, [article]);
 

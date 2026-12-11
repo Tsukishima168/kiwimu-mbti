@@ -2,65 +2,13 @@ import React, { useEffect } from 'react';
 import { applyRuntimeSeo } from '../utils/seo';
 import { trackPageView, trackScreenEngagement, trackButtonClick } from '../utils/analytics';
 import { answersHubContent } from '../data/answersHubContent';
-
-const SITE_URL = 'https://kiwimu.com';
+import { V2_VARIANT_SUMMARIES } from '../data/v2VariantSummaries.generated';
+import { answersHubSeo } from '../utils/publicPageSeo';
+import { buildV2ReportPath } from '../utils/v2Routes';
 
 const AnswersHub: React.FC = () => {
   useEffect(() => {
-    const { meta, quickAnswers, relatedGuides, authorityReferences } = answersHubContent;
-    const canonical = `${SITE_URL}${meta.canonicalPath}`;
-    const faqJsonLd = answersHubContent.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    }));
-
-    applyRuntimeSeo({
-      title: meta.title,
-      description: meta.description,
-      canonical,
-      keywords: meta.keywords,
-      ogType: 'article',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'WebPage',
-            '@id': `${canonical}#webpage`,
-            name: meta.title,
-            description: meta.description,
-            url: canonical,
-            inLanguage: 'zh-TW',
-          },
-          {
-            '@type': 'BreadcrumbList',
-            '@id': `${canonical}#breadcrumbs`,
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Kiwimu',
-                item: SITE_URL,
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: 'MBTI 答案中心',
-                item: canonical,
-              },
-            ],
-          },
-          {
-            '@type': 'FAQPage',
-            '@id': `${canonical}#faq`,
-            mainEntity: faqJsonLd,
-          },
-        ],
-      },
-    });
+    applyRuntimeSeo(answersHubSeo());
   }, []);
 
   useEffect(() => {
@@ -167,6 +115,27 @@ const AnswersHub: React.FC = () => {
             </article>
           ))}
         </div>
+      </section>
+
+      <section id="all-types" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-14 md:py-18">
+        <h2 className="text-3xl font-semibold tracking-[-0.04em]">32 型一覽</h2>
+        <p className="mt-3 max-w-2xl text-[15px] leading-8 text-black/72">
+          已經知道自己的類型，可以直接讀。每一型的第 01 章免費。
+        </p>
+        <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {Object.values(V2_VARIANT_SUMMARIES).map((item) => (
+            <li key={item.fullCode}>
+              <a
+                href={buildV2ReportPath(item.fullCode)}
+                onClick={() => handleGuideClick('answers_hub_type', buildV2ReportPath(item.fullCode), 'answers_hub_types')}
+                className="block min-h-11 border border-black/12 bg-white/55 px-4 py-3 transition-colors hover:border-black hover:bg-white"
+              >
+                <strong className="block text-[15px]">{item.fullCode}</strong>
+                <span className="text-sm leading-6 text-black/68">{item.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-14 md:py-18">

@@ -1,6 +1,6 @@
 type JsonLdValue = Record<string, unknown> | Array<Record<string, unknown>>;
 
-type RuntimeSeoConfig = {
+export type RuntimeSeoConfig = {
   title: string;
   description: string;
   canonical: string;
@@ -11,7 +11,7 @@ type RuntimeSeoConfig = {
   jsonLd?: JsonLdValue;
 };
 
-const RUNTIME_JSONLD_ID = 'kiwimu-runtime-jsonld';
+export const RUNTIME_JSONLD_ID = 'kiwimu-runtime-jsonld';
 
 const upsertMetaByName = (name: string, content: string) => {
   let node = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);

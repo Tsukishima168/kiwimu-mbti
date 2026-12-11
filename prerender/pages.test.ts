@@ -1,0 +1,86 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { V2_VARIANT_REPORTS } from '../data/v2VariantReports.generated';
+import { V2_VARIANT_SUMMARIES } from '../data/v2VariantSummaries.generated';
+import { buildPages } from './pages';
+import { renderNotFound, renderPage } from './template';
+
+const read = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+const template = read('index.html');
+const pages = buildPages({ checkoutEnabled: false });
+const rendered = pages.map((page) => ({ ...page, full: renderPage(template, page.seo, page.html) }));
+const compact = (value: string) => value.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, '');
+const strings = (value: unknown): string[] =>
+  typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
+
+describe('prerendered public pages', () => {
+  it('covers every sitemap URL except the home page and the static legal files', () => {
+    const urls = [...read('public/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map(([, url]) => new URL(url).pathname)
+      .filter((path) => path !== '/' && !path.endsWith('.html'));
+    expect(pages.map((page) => page.path).sort()).toEqual(urls.sort());
+    expect(pages).toHaveLength(40);
+  });
+
+  it('gives each page its own title, canonical and one h1, without home-page leftovers', () => {
+    expect(new Set(pages.map((page) => page.seo.title)).size).toBe(pages.length);
+    expect(new Set(pages.map((page) => page.seo.description)).size).toBe(pages.length);
+    for (const page of rendered) {
+      expect(page.full).toContain(`<link rel="canonical" href="https://kiwimu.com${page.path}">`);
+      expect(page.full).toContain('<meta name="robots" content="index,follow">');
+      expect(page.full.match(/<h1[\s>]/g), page.path).toHaveLength(1);
+      expect(page.full, page.path).toMatch(/<meta property="og:image" content="https:\/\/[^"]+">/);
+      expect(page.full).not.toContain('Moon Moon AI Semantic Layer');
+      expect(page.full).not.toContain('https://kiwimu.com/#faq');
+      for (const [, json] of page.full.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+        expect(() => JSON.parse(json)).not.toThrow();
+      }
+    }
+  });
+
+  it('never contains paid report text', () => {
+    let checked = 0;
+    for (const [fullType, report] of Object.entries(V2_VARIANT_REPORTS)) {
+      const open = compact(strings(V2_VARIANT_SUMMARIES[fullType]).join('\n'));
+      const all = compact(rendered.find((page) => page.path === `/read/${fullType}`)!.full);
+      for (const paragraph of strings(report).flatMap((value) => value.split(/\n+/)).map(compact)) {
+        if (paragraph.length < 14 || open.includes(paragraph)) continue;
+        checked++;
+        expect(all.includes(paragraph), `${fullType}: ${paragraph.slice(0, 20)}`).toBe(false);
+      }
+    }
+    expect(checked).toBeGreaterThan(1000);
+    expect(read('prerender/pages.tsx')).not.toMatch(/from '[^']*v2VariantReports/);
+  });
+
+  it('does not freeze the time-limited offer into static HTML', () => {
+    for (const page of rendered) expect(page.html, page.path).not.toContain('限時');
+  });
+
+  it('links all 32 types from the answers hub, and every type to its other variant', () => {
+    const hub = pages.find((page) => page.path === '/answers')!.html;
+    for (const fullType of Object.keys(V2_VARIANT_SUMMARIES)) {
+      expect(hub).toContain(`href="/read/${fullType}"`);
+      const other = fullType.replace(/[AT]$/, (code) => (code === 'A' ? 'T' : 'A'));
+      expect(pages.find((page) => page.path === `/read/${fullType}`)!.html).toContain(`href="/read/${other}"`);
+    }
+  });
+
+  it('marks the 404 page noindex with no canonical', () => {
+    const html = renderNotFound(template);
+    expect(html).toContain('<meta name="robots" content="noindex,follow">');
+    expect(html).not.toContain('rel="canonical"');
+  });
+
+  it('only sends real app routes to the app shell, so unknown URLs return 404', () => {
+    const sources: string[] = JSON.parse(read('vercel.json')).rewrites.map((rule: { source: string }) => rule.source);
+    const toApp = (path: string) => sources.some((source) => new RegExp(`^${source}$`).test(path));
+    for (const path of ['/quiz', '/quiz/result', '/quiz/archive', '/explore', '/state-test', '/read', '/read/library',
+      '/read/quiz', '/read/INFP-A', '/v2/INFP-A', '/callback', '/auth/callback', '/result/INFP-A/og-render']) {
+      expect(toApp(path), path).toBe(true);
+    }
+    for (const path of ['/no-such-page', '/answers/no-such-article', '/api/missing', '/assets/missing.js', '/quiz/nope', '/reader']) {
+      expect(toApp(path), path).toBe(false);
+    }
+  });
+});

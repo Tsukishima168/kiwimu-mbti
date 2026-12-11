@@ -119,7 +119,7 @@ const ExploreIntro: React.FC<Props> = ({ introCopy, quizTitle, onStart }) => {
         />
 
         {/* 副標 — 動畫 */}
-        <p
+        <h1
           className="subtitle-anim"
           style={{
             fontSize: 15,
@@ -132,7 +132,7 @@ const ExploreIntro: React.FC<Props> = ({ introCopy, quizTitle, onStart }) => {
           }}
         >
           {introCopy.subtitle}
-        </p>
+        </h1>
       </div>
 
       {/* 底部：半透明按鈕 */}
