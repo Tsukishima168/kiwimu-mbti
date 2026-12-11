@@ -158,6 +158,7 @@
 
 .v2-app .v2-report-shell .ad-type-links li a:hover { border-color: var(--t2); }
 .v2-app .v2-report-shell .ad-type-links p { margin-top: 16px; }
+.v2-app .v2-report-shell .ad-type-links p a { text-decoration: underline; text-underline-offset: 4px; }
 
 @media print {
   .v2-app .v2-report-shell .ad-type-links { display: none; }
