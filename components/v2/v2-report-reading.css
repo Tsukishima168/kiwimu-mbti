@@ -121,3 +121,44 @@
     gap: var(--space-control);
   }
 }
+
+/* 報告最後的型別互連 */
+.v2-app .v2-report-shell .ad-type-links {
+  margin-top: 52px;
+  padding-top: 32px;
+  border-top: 1px solid var(--b1);
+}
+
+.v2-app .v2-report-shell .ad-type-links ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-control);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v2-app .v2-report-shell .ad-type-links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 44px;
+  color: var(--t1);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.v2-app .v2-report-shell .ad-type-links li a {
+  padding: 10px 14px;
+  border: 1px solid var(--b1);
+  border-radius: var(--r-md);
+  text-decoration: none;
+}
+
+.v2-app .v2-report-shell .ad-type-links li a:hover { border-color: var(--t2); }
+.v2-app .v2-report-shell .ad-type-links p { margin-top: 16px; }
+
+@media print {
+  .v2-app .v2-report-shell .ad-type-links { display: none; }
+}

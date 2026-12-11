@@ -33,7 +33,19 @@
     ],
     "rewrites": [
         {
-            "source": "/((?!api(?:/|$)|assets(?:/|$)).*)",
+            "source": "/(quiz|quiz/result|quiz/archive|v1)",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/((?:explore|state-test|read|v2)(?:/.*)?)",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/(result/[A-Z]+-[AT]/og-render)",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/((?!api(?:/|$)|assets(?:/|$)).*callback.*)",
             "destination": "/index.html"
         }
     ]

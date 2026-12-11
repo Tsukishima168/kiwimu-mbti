@@ -3,6 +3,7 @@ import { V2_REPORT_PRICE_TWD } from '../../shared/v2Product';
 import type { AppUser } from '../../types';
 import V2Welcome from './V2Welcome';
 import V2AccountBar from './V2AccountBar';
+import V2TypeLinks from './V2TypeLinks';
 import DessertPhoto from './DessertPhoto';
 import ReportParagraphs from './ReportParagraphs';
 import { loginWithGoogle, useSupabaseAuth } from './useSupabaseAuth';
@@ -31,6 +32,7 @@ import {
   trackV2Unlocked,
 } from '../../utils/analytics';
 import { applyRuntimeSeo } from '../../utils/seo';
+import { v2TypeSeo } from '../../utils/publicPageSeo';
 import { hasNonTrackingQuery } from '../../utils/trackingQuery';
 import {
   clearV2Entitlement,
@@ -418,41 +420,25 @@ export default function V2App({ user }: V2AppProps) {
 
   useEffect(() => {
     const baseType = resultBundle?.resultData.id;
-    const title = fullType && variantSummary
-      ? `${fullType} MBTI 深度報告｜${variantSummary.title}｜Kiwimu × 月島甜點`
-      : '免費 MBTI 測驗與報告試讀｜Kiwimu MBTI V2';
-    const description = fullType && variantSummary && resultBundle
-      ? `${fullType} 深度 MBTI 報告：${variantSummary.title}。從 16 型 × A/T 變體解讀你的靈魂甜點、職涯傾向與情緒敘事。第 01 章免費試讀，完整報告 NT$${V2_REPORT_PRICE_TWD}，單次解鎖。${IS_CHECKOUT_ENABLED ? '' : '目前尚未開放新購買。'}`
-      : `Kiwimu V2 敘事探索：40 道生活情境，讀懂 A/T 傾向、日常反應、關係與小練習。測驗與第 01 章試讀免費；完整報告 NT$${V2_REPORT_PRICE_TWD}，單次解鎖。${IS_CHECKOUT_ENABLED ? '' : '目前尚未開放新購買。'}`;
-    // 分享圖優先用該 A/T 變體的場景圖；JPEG 版是給 LINE 等對 WebP 支援不穩的爬蟲。
-    const ogScene = getSceneAsset(fullType);
-    const image = ogScene
-      ? toAbsoluteAssetUrl(ogScene.ogJpg.src)
-      : getIdentityAsset(baseType || '')?.src
-        || resultBundle?.resultData.characterImage
-        || KIWIMU_CAMPAIGN_ASSETS.socialFallback.src;
+    if (fullType && variantSummary) {
+      applyRuntimeSeo(v2TypeSeo({
+        fullType,
+        title: variantSummary.title,
+        checkoutEnabled: IS_CHECKOUT_ENABLED,
+        fallbackImage: getIdentityAsset(baseType || '')?.src || resultBundle?.resultData.characterImage,
+        robots: hasQuery ? 'noindex,follow' : 'index,follow',
+      }));
+      return;
+    }
 
     applyRuntimeSeo({
-      title,
-      description,
+      title: '免費 MBTI 測驗與報告試讀｜Kiwimu MBTI V2',
+      description: `Kiwimu V2 敘事探索：40 道生活情境，讀懂 A/T 傾向、日常反應、關係與小練習。測驗與第 01 章試讀免費；完整報告 NT$${V2_REPORT_PRICE_TWD}，單次解鎖。${IS_CHECKOUT_ENABLED ? '' : '目前尚未開放新購買。'}`,
       canonical: canonicalUrl,
       ogType: 'article',
-      image,
-      keywords: [
-        // 通用 MBTI 字根
-        'MBTI', 'MBTI 深度報告', '16 型人格', 'A 型 T 型',
-        // 「免費」入口（含 paywall 結構）
-        '免費 MBTI 試讀', '免費 MBTI 測驗',
-        // Z 世代 + 月島品牌混搭（GSC 已驗證有真實 query）
-        'Z 世代 MBTI', 'MoonType MBTI', '月島 MBTI',
-        // 此頁專屬
-        fullType,                     // 例 INTJ-A
-        baseType,                     // 例 INTJ
-        variantSummary?.title,
-        // 商品鉤子
-        'Kiwimu', '月島甜點', '靈魂甜點', `NT$${V2_REPORT_PRICE_TWD} MBTI 深度報告`,
-      ].filter(Boolean).join(','),
-      robots: fullType && !hasQuery ? 'index,follow' : 'noindex,follow',
+      image: KIWIMU_CAMPAIGN_ASSETS.socialFallback.src,
+      keywords: `MBTI,MBTI 深度報告,16 型人格,A 型 T 型,免費 MBTI 試讀,免費 MBTI 測驗,Z 世代 MBTI,MoonType MBTI,月島 MBTI,Kiwimu,月島甜點,靈魂甜點,NT$${V2_REPORT_PRICE_TWD} MBTI 深度報告`,
+      robots: 'noindex,follow',
     });
   }, [canonicalUrl, fullType, hasQuery, resultBundle, variantSummary]);
 
@@ -1657,6 +1643,8 @@ export default function V2App({ user }: V2AppProps) {
       )}
 
       {reportMessage && canReadReport ? <p className="atlas-report-feedback" role="status">{reportMessage}</p> : null}
+
+      {fullType ? <V2TypeLinks fullType={fullType} /> : null}
 
       {/* ── DEV STRIP ────────────────────────────────────────── */}
       {IS_DEV ? (
