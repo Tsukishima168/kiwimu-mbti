@@ -21,6 +21,7 @@ import { queueQuizCompletionNotification } from '../../utils/discord';
 import { trackAction } from '../../utils/userDataCollector';
 import { trackPageView, trackScreenEngagement } from '../../utils/analytics';
 import { applyRuntimeSeo } from '../../utils/seo';
+import { hasNonTrackingQuery } from '../../utils/trackingQuery';
 import { KIWIMU_CAMPAIGN_ASSETS } from '../../data/kiwimuVisualAssets';
 
 type Stage = 'intro' | 'quiz' | 'result';
@@ -74,7 +75,7 @@ export default function ExploreApp() {
   const source      = getSource();  // utm_source or 'direct'
   const pathname = window.location.pathname;
   const isStateTest = pathname.startsWith('/state-test');
-  const hasQuery = window.location.search.length > 1;
+  const hasQuery = hasNonTrackingQuery(window.location.search);
   const canonicalPath = isStateTest ? '/state-test' : '/explore';
   const virtualPath = isStateTest
     ? stage === 'intro'

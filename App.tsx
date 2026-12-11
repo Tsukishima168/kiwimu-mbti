@@ -64,6 +64,7 @@ import {
 } from './utils/economyEvents';
 import { isV2Pathname, normalizeV2Pathname } from './utils/v2Routes';
 import { applyRuntimeSeo } from './utils/seo';
+import { hasNonTrackingQuery } from './utils/trackingQuery';
 import { openPassportLogin, PASSPORT_AUTH_COMPLETE_EVENT, type PassportLoginUiOptions } from './utils/authStorage';
 import { KIWIMU_CAMPAIGN_ASSETS } from './data/kiwimuVisualAssets';
 
@@ -611,7 +612,7 @@ const App: React.FC = () => {
       return;
     }
 
-    applyRuntimeSeo(buildV1SeoConfig(stage, pathname, resultData, window.location.search.length > 1));
+    applyRuntimeSeo(buildV1SeoConfig(stage, pathname, resultData, hasNonTrackingQuery(window.location.search)));
   }, [resultData, stage]);
 
   useEffect(() => {

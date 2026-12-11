@@ -31,6 +31,7 @@ import {
   trackV2Unlocked,
 } from '../../utils/analytics';
 import { applyRuntimeSeo } from '../../utils/seo';
+import { hasNonTrackingQuery } from '../../utils/trackingQuery';
 import {
   clearV2Entitlement,
   clearLegacyV2OrderId,
@@ -314,7 +315,7 @@ export default function V2App({ user }: V2AppProps) {
   const isLocalPreview = LOCAL_PREVIEW_HOSTS.has(window.location.hostname);
   const pathname = window.location.pathname;
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
-  const hasQuery = window.location.search.length > 1;
+  const hasQuery = hasNonTrackingQuery(window.location.search);
   const routeTarget = useMemo(() => parseV2RouteTarget(pathname, params), [params, pathname]);
   const [entitlement, setEntitlementState] = useState<V2Entitlement>(() => readCachedV2Entitlement());
   const [paidReports, setPaidReports] = useState<(PaidReportBundle & { ownerId: string | null }) | null>(null);
