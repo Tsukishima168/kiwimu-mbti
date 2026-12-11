@@ -50,8 +50,8 @@ const ExplorePage = () => {
   const { intro, quizzes } = exploreTranslations.zh;
   return (
     <main>
-      <h1>{quizzes.A.title}</h1>
-      <p>{intro.subtitle}</p>
+      <h1>{intro.subtitle}</h1>
+      <p>{quizzes.A.title}</p>
       <p>{intro.eyebrow}</p>
       <p>{intro.note}</p>
       <p><a href="/answers">MBTI 答案中心</a></p>

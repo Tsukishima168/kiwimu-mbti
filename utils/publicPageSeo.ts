@@ -29,6 +29,7 @@ export const answersHubSeo = (): RuntimeSeoConfig => {
     canonical,
     keywords: meta.keywords,
     ogType: 'article',
+    image: KIWIMU_CAMPAIGN_ASSETS.socialFallback.src,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -56,6 +57,7 @@ export const answerArticleSeo = (article: AnswerArticle): RuntimeSeoConfig => {
     canonical,
     keywords: article.keywords,
     ogType: 'article',
+    image: KIWIMU_CAMPAIGN_ASSETS.socialFallback.src,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [

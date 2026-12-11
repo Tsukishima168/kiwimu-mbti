@@ -1230,7 +1230,7 @@ export default function V2App({ user }: V2AppProps) {
                 </span>
               </div>
             </div>
-            <p className="ad-hero-subtitle">{coverKicker} · {coverTitle}</p>
+            <h1 className="ad-hero-subtitle"><span className="ad-visually-hidden">{fullType} </span>{coverKicker} · {coverTitle}</h1>
           </div>
           {!sceneAsset && identityAsset ? (
             <div className="ad-char-reveal">

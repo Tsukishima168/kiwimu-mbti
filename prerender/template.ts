@@ -28,6 +28,8 @@ const dropHomeOnlyJsonLd = (html: string) =>
 const dropHomeSemanticLayer = (html: string) =>
   replaceOnce(html, /[ \t]*<!-- =+ Moon Moon AI Semantic Layer =+ -->[\s\S]*?<!-- =+ End Semantic Layer =+ -->\n?/, '');
 
+const HIDE_UNTIL_APP = `<script>(function(){var root=document.documentElement;root.classList.add('has-js');addEventListener('error',function(event){var target=event.target;if(target===window||(target&&target.tagName==='SCRIPT'&&target.type==='module'))root.classList.remove('has-js')},true)})()</script>`;
+
 export const renderPage = (template: string, seo: RuntimeSeoConfig, body: string): string => {
   let html = dropHomeSemanticLayer(dropHomeOnlyJsonLd(template));
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(seo.title)}</title>`);
@@ -50,10 +52,11 @@ export const renderPage = (template: string, seo: RuntimeSeoConfig, body: string
 
   // 有 JS 時由 App 接手畫面，先藏起靜態內容，讀者不會看到沒排版的一閃。
   // 沒有 JS 的爬蟲則直接讀到內容。App 掛載時會整個換掉 #root。
+  // 主程式載入或執行失敗時把靜態內容放回來，不要留下空白頁。
   const jsonLd = seo.jsonLd
     ? `  <script type="application/ld+json" id="${RUNTIME_JSONLD_ID}">${JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')}</script>\n`
     : '';
-  html = replaceOnce(html, /<\/head>/, `${jsonLd}  <script>document.documentElement.classList.add('has-js')</script>\n  <style>.has-js [data-prerendered]{display:none}</style>\n</head>`);
+  html = replaceOnce(html, /<\/head>/, `${jsonLd}  ${HIDE_UNTIL_APP}\n  <style>.has-js [data-prerendered]{display:none}</style>\n</head>`);
   return replaceOnce(html, /<div id="root"><\/div>/, `<div id="root">${body ? `<div data-prerendered>${body}</div>` : ''}</div>`);
 };
 

@@ -29,6 +29,7 @@ describe('prerendered public pages', () => {
       expect(page.full).toContain(`<link rel="canonical" href="https://kiwimu.com${page.path}">`);
       expect(page.full).toContain('<meta name="robots" content="index,follow">');
       expect(page.full.match(/<h1[\s>]/g), page.path).toHaveLength(1);
+      expect(page.full, page.path).toMatch(/<meta property="og:image" content="https:\/\/[^"]+">/);
       expect(page.full).not.toContain('Moon Moon AI Semantic Layer');
       expect(page.full).not.toContain('https://kiwimu.com/#faq');
       for (const [, json] of page.full.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
