@@ -4,6 +4,7 @@ import { calculateResults, getVariant } from '../../utils/logic';
 import { getResultData } from '../../constants';
 import { setLastV2PrototypeResult } from '../../utils/v2Access';
 import { trackAction } from '../../utils/userDataCollector';
+import { recordMbtiResult } from '../../utils/attribution';
 import { trackPageView, trackScreenEngagement } from '../../utils/analytics';
 import { applyRuntimeSeo } from '../../utils/seo';
 import { v2QuizSeo } from '../../utils/publicPageSeo';
@@ -187,6 +188,9 @@ export default function V2QuizFlow({ user }: V2QuizFlowProps) {
         variant,
         source: 'v2_quiz_tw_40',
       });
+      // Write the type into the shared .kiwimu.com kw_attr cookie so map/shop
+      // orders can record mbti_type. V1 does this in App.tsx; V2 never did.
+      recordMbtiResult(`${type}-${variant}`);
       queueMbtiCompleted({
         answers: nextAnswers,
         questionBank: QUESTIONS,
