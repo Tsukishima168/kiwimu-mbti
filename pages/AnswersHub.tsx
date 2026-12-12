@@ -281,6 +281,9 @@ const AnswersHub: React.FC = () => {
                 </div>
               </a>
             ))}
+            <a className="justify-self-start py-3 text-sm text-black underline underline-offset-4" href="/feed.xml">
+              用 RSS 訂閱人格與甜點指南
+            </a>
           </div>
         </div>
       </section>

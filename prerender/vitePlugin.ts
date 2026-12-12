@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { answerFeed } from './feed';
 import { createServer, type Plugin, type ResolvedConfig } from 'vite';
 
 /**
@@ -41,6 +42,7 @@ export const prerenderPublicPages = (): Plugin => {
             await mkdir(directory, { recursive: true });
             await writeFile(path.join(directory, 'index.html'), renderPage(template, page.seo, page.html));
           }
+          await writeFile(path.join(outDir, 'feed.xml'), answerFeed());
           await writeFile(path.join(outDir, '404.html'), renderNotFound(template));
           config.logger.info(`prerendered ${pages.length} public pages + 404.html`);
         } finally {
