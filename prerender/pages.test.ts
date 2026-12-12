@@ -27,10 +27,10 @@ describe('prerendered public pages', () => {
     expect(new Set(pages.map((page) => page.seo.description)).size).toBe(pages.length);
     for (const page of rendered) {
       expect(page.full).toContain(`<link rel="canonical" href="https://kiwimu.com${page.path}">`);
-      expect(page.full).toContain('<meta name="robots" content="index,follow">');
+      expect(page.full).toContain('<meta name="robots" content="index,follow,max-image-preview:large">');
       expect(page.full.match(/<h1[\s>]/g), page.path).toHaveLength(1);
       expect(page.full, page.path).toMatch(/<meta property="og:image" content="https:\/\/[^"]+">/);
-      expect(page.full).not.toContain('Moon Moon AI Semantic Layer');
+      expect(page.full).not.toContain('<main class="home-guide">');
       expect(page.full).not.toContain('https://kiwimu.com/#faq');
       for (const [, json] of page.full.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
         expect(() => JSON.parse(json)).not.toThrow();
@@ -81,6 +81,29 @@ describe('prerendered public pages', () => {
     }
     for (const path of ['/no-such-page', '/answers/no-such-article', '/api/missing', '/assets/missing.js', '/quiz/nope', '/reader']) {
       expect(toApp(path), path).toBe(false);
+    }
+  });
+});
+
+describe('public discovery', () => {
+  it('defines each brand entity once and links to the public answer hub', () => {
+    const ids = [...template.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(([, raw]) => JSON.parse(raw)['@graph'].map((node: Record<string, string>) => node['@id']));
+    expect(ids).toContain('https://map.kiwimu.com/#moonmoon');
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(template).toContain('href="/answers"');
+  });
+
+  it('gives every legal translation a self canonical and reciprocal language links', () => {
+    for (const page of ['privacy', 'terms']) {
+      const locales = { 'zh-TW': '', en: '-en', ja: '-ja', ko: '-ko' };
+      for (const suffix of Object.values(locales)) {
+        const doc = read(`public/${page}${suffix}.html`);
+        expect(doc).toContain(`rel="canonical" href="https://kiwimu.com/${page}${suffix}.html"`);
+        for (const [lang, code] of Object.entries(locales)) {
+          expect(doc).toContain(`hreflang="${lang}" href="https://kiwimu.com/${page}${code}.html"`);
+        }
+      }
     }
   });
 });

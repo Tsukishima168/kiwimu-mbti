@@ -1,4 +1,4 @@
-import { RUNTIME_JSONLD_ID, type RuntimeSeoConfig } from '../utils/seo';
+import { previewPolicy, RUNTIME_JSONLD_ID, type RuntimeSeoConfig } from '../utils/seo';
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -15,28 +15,15 @@ const setMeta = (html: string, attribute: 'name' | 'property', key: string, cont
   return replaceOnce(html, pattern, content === undefined ? '' : `  <meta ${attribute}="${key}" content="${escapeHtml(content)}">\n`);
 };
 
-/** 首頁專屬的 FAQ 與測驗資料不能跟著複製到子頁；店家、網站、角色資料保留。 */
-const dropHomeOnlyJsonLd = (html: string) =>
-  html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (_match, open, body, close) => {
-    const data = JSON.parse(body);
-    if (Array.isArray(data['@graph'])) {
-      data['@graph'] = data['@graph'].filter((node: { '@type': string }) => !['FAQPage', 'Quiz'].includes(node['@type']));
-    }
-    return `${open}${JSON.stringify(data).replace(/</g, '\\u003c')}${close}`;
-  });
-
-const dropHomeSemanticLayer = (html: string) =>
-  replaceOnce(html, /[ \t]*<!-- =+ Moon Moon AI Semantic Layer =+ -->[\s\S]*?<!-- =+ End Semantic Layer =+ -->\n?/, '');
-
 const HIDE_UNTIL_APP = `<script>(function(){var root=document.documentElement;root.classList.add('has-js');addEventListener('error',function(event){var target=event.target;if(target===window||(target&&target.tagName==='SCRIPT'&&target.type==='module'))root.classList.remove('has-js')},true)})()</script>`;
 
 export const renderPage = (template: string, seo: RuntimeSeoConfig, body: string): string => {
-  let html = dropHomeSemanticLayer(dropHomeOnlyJsonLd(template));
+  let html = template;
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(seo.title)}</title>`);
   html = replaceOnce(html, /<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${escapeHtml(seo.canonical)}">`);
   html = setMeta(html, 'name', 'description', seo.description);
   html = setMeta(html, 'name', 'keywords', seo.keywords);
-  html = setMeta(html, 'name', 'robots', seo.robots ?? 'index,follow');
+  html = setMeta(html, 'name', 'robots', previewPolicy(seo.robots));
   html = setMeta(html, 'property', 'og:type', seo.ogType ?? 'website');
   html = setMeta(html, 'property', 'og:url', seo.canonical);
   html = setMeta(html, 'property', 'og:title', seo.title);
@@ -44,6 +31,7 @@ export const renderPage = (template: string, seo: RuntimeSeoConfig, body: string
   html = setMeta(html, 'property', 'og:image', seo.image);
   html = setMeta(html, 'property', 'og:image:type', undefined);
   html = setMeta(html, 'property', 'og:image:alt', seo.image ? seo.title : undefined);
+  html = setMeta(html, 'name', 'twitter:image:alt', seo.image ? seo.title : undefined);
   html = setMeta(html, 'name', 'twitter:card', seo.image ? 'summary_large_image' : 'summary');
   html = setMeta(html, 'property', 'twitter:url', seo.canonical);
   html = setMeta(html, 'name', 'twitter:title', seo.title);
@@ -57,7 +45,7 @@ export const renderPage = (template: string, seo: RuntimeSeoConfig, body: string
     ? `  <script type="application/ld+json" id="${RUNTIME_JSONLD_ID}">${JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')}</script>\n`
     : '';
   html = replaceOnce(html, /<\/head>/, `${jsonLd}  ${HIDE_UNTIL_APP}\n  <style>.has-js [data-prerendered]{display:none}</style>\n</head>`);
-  return replaceOnce(html, /<div id="root"><\/div>/, `<div id="root">${body ? `<div data-prerendered>${body}</div>` : ''}</div>`);
+  return replaceOnce(html, /<div id="root">\s*<main class="home-guide">[\s\S]*?<\/main>\s*<\/div>/, `<div id="root">${body ? `<div data-prerendered>${body}</div>` : ''}</div>`);
 };
 
 /** 不存在的網址：狀態碼由 Vercel 回 404，畫面仍由 App 顯示原本的找不到頁面。 */

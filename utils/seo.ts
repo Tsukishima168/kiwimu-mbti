@@ -66,6 +66,9 @@ const removeJsonLd = () => {
   document.getElementById(RUNTIME_JSONLD_ID)?.remove();
 };
 
+export const previewPolicy = (robots = 'index,follow') =>
+  robots === 'index,follow' ? 'index,follow,max-image-preview:large' : robots;
+
 export const applyRuntimeSeo = ({
   title,
   description,
@@ -73,7 +76,7 @@ export const applyRuntimeSeo = ({
   image,
   keywords,
   ogType = 'website',
-  robots = 'index,follow',
+  robots,
   jsonLd,
 }: RuntimeSeoConfig): void => {
   if (typeof document === 'undefined') return;
@@ -81,7 +84,7 @@ export const applyRuntimeSeo = ({
   document.title = title;
   upsertCanonical(canonical);
   upsertMetaByName('description', description);
-  upsertMetaByName('robots', robots);
+  upsertMetaByName('robots', previewPolicy(robots));
 
   if (keywords) {
     upsertMetaByName('keywords', keywords);
@@ -96,10 +99,16 @@ export const applyRuntimeSeo = ({
   upsertMetaByName('twitter:description', description);
   upsertMetaByName('twitter:card', image ? 'summary_large_image' : 'summary');
 
+  upsertMetaByProperty('twitter:url', canonical);
+  removeMetaByProperty('og:image:type');
   if (image) {
+    upsertMetaByProperty('og:image:alt', title);
+    upsertMetaByName('twitter:image:alt', title);
     upsertMetaByProperty('og:image', image);
     upsertMetaByName('twitter:image', image);
   } else {
+    removeMetaByProperty('og:image:alt');
+    removeMetaByName('twitter:image:alt');
     removeMetaByProperty('og:image');
     removeMetaByName('twitter:image');
   }
