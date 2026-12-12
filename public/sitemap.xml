@@ -3,7 +3,6 @@
   <!-- 首頁 / Homepage -->
   <url>
     <loc>https://kiwimu.com/</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,44 +10,37 @@
   <!-- V1.5 快速漏斗 / Explore -->
   <url>
     <loc>https://kiwimu.com/explore</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://kiwimu.com/answers</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/answers/mbti</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/answers/at-variants</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/answers/soul-dessert</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/answers/tiramisu-guide</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/answers/gift-guide</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -56,7 +48,6 @@
   <!-- V2 公開 teaser / Public V2 teaser report surfaces -->
   <url>
     <loc>https://kiwimu.com/read/quiz</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -96,25 +87,21 @@
   <!-- 隱私政策 -->
   <url>
     <loc>https://kiwimu.com/privacy.html</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/privacy-en.html</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/privacy-ja.html</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/privacy-ko.html</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -122,25 +109,21 @@
   <!-- 使用條款 -->
   <url>
     <loc>https://kiwimu.com/terms.html</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/terms-en.html</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/terms-ja.html</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://kiwimu.com/terms-ko.html</loc>
-    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>

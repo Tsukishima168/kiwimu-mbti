@@ -21,6 +21,8 @@ import { queueQuizCompletionNotification } from '../../utils/discord';
 import { trackAction } from '../../utils/userDataCollector';
 import { trackPageView, trackScreenEngagement } from '../../utils/analytics';
 import { applyRuntimeSeo } from '../../utils/seo';
+import { exploreIntroSeo } from '../../utils/publicPageSeo';
+import { hasNonTrackingQuery } from '../../utils/trackingQuery';
 import { KIWIMU_CAMPAIGN_ASSETS } from '../../data/kiwimuVisualAssets';
 
 type Stage = 'intro' | 'quiz' | 'result';
@@ -74,7 +76,7 @@ export default function ExploreApp() {
   const source      = getSource();  // utm_source or 'direct'
   const pathname = window.location.pathname;
   const isStateTest = pathname.startsWith('/state-test');
-  const hasQuery = window.location.search.length > 1;
+  const hasQuery = hasNonTrackingQuery(window.location.search);
   const canonicalPath = isStateTest ? '/state-test' : '/explore';
   const virtualPath = isStateTest
     ? stage === 'intro'
@@ -96,6 +98,10 @@ export default function ExploreApp() {
 
   useEffect(() => {
     const isIndexableIntro = !isStateTest && stage === 'intro' && !hasQuery;
+    if (isIndexableIntro) {
+      applyRuntimeSeo(exploreIntroSeo());
+      return;
+    }
     const canonical = `${SITE_URL}${canonicalPath}`;
     const title =
       stage === 'result' && result
@@ -121,30 +127,7 @@ export default function ExploreApp() {
       image: DEFAULT_SOCIAL_IMAGE,
       keywords: 'Kiwimu,MBTI,快速人格測驗,Explore,狀態卡,今日狀態',
       ogType: 'website',
-      robots: isIndexableIntro ? 'index,follow' : 'noindex,nofollow',
-      jsonLd: isIndexableIntro
-        ? {
-            '@context': 'https://schema.org',
-            '@graph': [
-              {
-                '@type': 'WebPage',
-                '@id': `${canonical}#webpage`,
-                name: 'Kiwimu 5 題快速人格測驗',
-                description: '用 5 題快速定位你今天的 MBTI 狀態節奏。',
-                url: canonical,
-                inLanguage: 'zh-TW',
-              },
-              {
-                '@type': 'Quiz',
-                '@id': `${canonical}#quiz`,
-                name: 'Kiwimu 今日狀態快測',
-                description: '5 題快速人格快測，生成 Kiwimu 今日狀態卡。',
-                url: canonical,
-                inLanguage: 'zh-TW',
-              },
-            ],
-          }
-        : undefined,
+      robots: 'noindex,nofollow',
     });
   }, [canonicalPath, hasQuery, isStateTest, result, stage]);
 

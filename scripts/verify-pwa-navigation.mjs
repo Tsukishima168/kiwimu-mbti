@@ -34,6 +34,8 @@ vm.runInNewContext(
 assert.ok(navigationRoute, 'Built worker must retain the offline app shell');
 
 const cases = [
+  ['/feed.xml', false],
+  ['/feed.xml?from=answers', false],
   ['/api', false],
   ['/api?probe=1', false],
   ['/api/linepay/confirm?mbtiType=ESTJ-A&orderId=test&transactionId=test', false],

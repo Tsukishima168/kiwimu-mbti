@@ -2,6 +2,7 @@
 # Public discovery policy:
 # - Allow search crawlers and OAI-SearchBot to read public SEO/GEO surfaces.
 # - Keep private, auth, admin, token, and user-specific surfaces out of crawl.
+# - Tracking params (?from=, utm_*) stay crawlable: canonical points to the clean URL. Only sensitive params are blocked.
 # - Disallow GPTBot for model-training crawl while still allowing ChatGPT Search.
 
 User-agent: OAI-SearchBot
@@ -31,7 +32,6 @@ Disallow: /callback
 Disallow: /quiz/archive
 Disallow: /qr-codes/
 Disallow: /dev-previews/
-Disallow: /*?*
 Disallow: /*?*token=
 Disallow: /*?*access_token=
 Disallow: /*?*refresh_token=
@@ -39,6 +39,9 @@ Disallow: /*?*id_token=
 Disallow: /*?*code=
 Disallow: /*?*order_id=
 Disallow: /*?*transaction_id=
+Disallow: /*?*state=
+Disallow: /*?*email=
+Disallow: /*?*economy_claim=
 
 User-agent: GPTBot
 Disallow: /
@@ -70,7 +73,6 @@ Disallow: /callback
 Disallow: /quiz/archive
 Disallow: /qr-codes/
 Disallow: /dev-previews/
-Disallow: /*?*
 Disallow: /*?*token=
 Disallow: /*?*access_token=
 Disallow: /*?*refresh_token=
@@ -78,6 +80,9 @@ Disallow: /*?*id_token=
 Disallow: /*?*code=
 Disallow: /*?*order_id=
 Disallow: /*?*transaction_id=
+Disallow: /*?*state=
+Disallow: /*?*email=
+Disallow: /*?*economy_claim=
 
 User-agent: *
 Allow: /
@@ -106,7 +111,6 @@ Disallow: /callback
 Disallow: /quiz/archive
 Disallow: /qr-codes/
 Disallow: /dev-previews/
-Disallow: /*?*
 Disallow: /*?*token=
 Disallow: /*?*access_token=
 Disallow: /*?*refresh_token=
@@ -114,5 +118,8 @@ Disallow: /*?*id_token=
 Disallow: /*?*code=
 Disallow: /*?*order_id=
 Disallow: /*?*transaction_id=
+Disallow: /*?*state=
+Disallow: /*?*email=
+Disallow: /*?*economy_claim=
 
 Sitemap: https://kiwimu.com/sitemap.xml

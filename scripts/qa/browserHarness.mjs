@@ -42,6 +42,8 @@ export async function localServer(initialRoot, fullReport = false) {
         const candidate = path.resolve(directory, `.${pathname}`);
         if (!candidate.startsWith(directory + path.sep)) continue;
         try { if ((await stat(candidate)).isFile()) { file = candidate; break; } } catch { /* Try retained old assets. */ }
+        // Vercel serves dist/read/INFP-A/index.html at /read/INFP-A; QA must open the same file.
+        try { const index = path.join(candidate, 'index.html'); if ((await stat(index)).isFile()) { file = index; break; } } catch { /* Not a prerendered route. */ }
       }
       if (!file && !path.extname(pathname)) file = path.join(currentRoot, 'index.html');
       if (!file) { res.statusCode = 404; res.end(); return; }

@@ -3,6 +3,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import tailwindcss from '@tailwindcss/vite';
+import { prerenderPublicPages } from './prerender/vitePlugin';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
@@ -74,7 +75,8 @@ export default defineConfig(({ mode }) => {
         workbox: {
           // 付款與登入 callback 必須由 server 處理 redirect／HttpOnly cookie，
           // 不能被離線 app shell 攔截成 React 404。
-          navigateFallbackDenylist: [/^\/api(?:\/|\?|$)/],
+          // 讀者從答案中心開啟 RSS 時也要取得 XML，不能套用 React 頁面。
+          navigateFallbackDenylist: [/^\/api(?:\/|\?|$)/, /^\/feed\.xml(?:\?|$)/],
           // App shell 的 HTML 與所有必要 JS/CSS 一起預快取；index.html 會
           // 直接載入 vendor chunk，漏掉它會讓已安裝 PWA 在離線時白屏。
           globPatterns: ['**/*.{js,css,html}'],
@@ -144,6 +146,7 @@ export default defineConfig(({ mode }) => {
           ],
         },
       }),
+      prerenderPublicPages(),
     ],
     define: {
       'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),

@@ -74,9 +74,9 @@ function buildProductLinks(source = 'bot', campaign = 'community') {
     const baseParams = `utm_source=discord&utm_medium=${source}&utm_campaign=${campaign}`;
     return {
         mbti: `https://kiwimu.com?${baseParams}`,
-        moonMap: `https://kiwimu.com/map?${baseParams}`,
-        passport: `https://kiwimu.com/passport?${baseParams}`,
-        dessertBooking: `https://kiwimu.com/menu?${baseParams}`
+        moonMap: `https://map.kiwimu.com/?${baseParams}`,
+        passport: `https://passport.kiwimu.com/?${baseParams}`,
+        dessertBooking: `https://map.kiwimu.com/menu?${baseParams}`
     };
 }
 

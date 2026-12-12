@@ -6,6 +6,7 @@ import { setLastV2PrototypeResult } from '../../utils/v2Access';
 import { trackAction } from '../../utils/userDataCollector';
 import { trackPageView, trackScreenEngagement } from '../../utils/analytics';
 import { applyRuntimeSeo } from '../../utils/seo';
+import { v2QuizSeo } from '../../utils/publicPageSeo';
 import { buildV2QuizPath, buildV2ReportPath, normalizeV2Pathname } from '../../utils/v2Routes';
 import { prepareMbtiAttempt, queueMbtiCompleted } from '../../utils/economyEvents';
 import type { AppUser } from '../../types';
@@ -110,15 +111,7 @@ export default function V2QuizFlow({ user }: V2QuizFlowProps) {
   }, []);
 
   React.useEffect(() => {
-    applyRuntimeSeo({
-      title: '免費 MBTI 自我探索｜Kiwimu V2 40 題生活情境｜MoonType × 月島甜點',
-      description: '從 40 個貼近台灣生活的情境開始，整理你的 16 型人格、近期 A/T 回應傾向與對應的 Quiet Atlas 敘事報告。',
-      canonical: `https://kiwimu.com${quizPath}`,
-      ogType: 'website',
-      image: KIWIMU_CAMPAIGN_ASSETS.socialFallback.src,
-      keywords: '免費 MBTI 測驗,MBTI 免費,免費 16 型人格測驗,MBTI 深度報告,Kiwimu,MoonType MBTI,月島 MBTI,A 型 T 型,Z 世代 MBTI,月島甜點,靈魂甜點',
-      robots: 'index,follow',
-    });
+    applyRuntimeSeo(v2QuizSeo(quizPath));
   }, [quizPath]);
 
   React.useEffect(() => {

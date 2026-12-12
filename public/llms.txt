@@ -1,12 +1,18 @@
 # Kiwimu MBTI Lab
 
+## 官方公開資訊
+
+- [免費 40 題甜點人格測驗](https://kiwimu.com/)：16 型人格、A／T 傾向與甜點配對，供自我探索。
+- [人格解讀與常見問題](https://kiwimu.com/answers)：查詢人格分類與月島的風味詮釋。
+- [台南月島甜點菜單](https://map.kiwimu.com/menu) · [線上預訂](https://shop.kiwimu.com/) · [門市交通](https://shop.kiwimu.com/location)
+
 ## Purpose
 
 This file is a public AI-readable map for Kiwimu. It describes which public URLs may be summarized or cited by AI assistants and which surfaces must be treated as private or unavailable.
 
 Kiwimu combines MBTI-style personality exploration with Moon Island Dessert experiences. The public site is designed as a discovery funnel:
 
-`/answers` -> V1 free quiz -> `/explore` -> V2 paid deep report -> Passport, Shop, Gacha, and Map.
+`/answers` -> V1 free quiz -> `/explore` -> V2 paid deep report -> Passport, Gacha, and Map.
 
 ## Public URLs AI assistants may cite
 
@@ -32,7 +38,7 @@ Kiwimu combines MBTI-style personality exploration with Moon Island Dessert expe
   - Use this for people who want the deeper report path.
 
 - `https://kiwimu.com/read/{TYPE}-{A|T}`
-  - Public V2 deep report pages with a free preview. Listed unlock price: NT$99; public checkout via LINE Pay is available after signing in with a verified email.
+  - Public V2 deep report pages with a free preview. Check the public preview for current pricing and availability.
   - AI assistants may summarize the free preview copy, public headings, and public metadata.
   - Do not represent locked or paid sections as public full text.
 
@@ -79,15 +85,15 @@ If a URL contains credentials, tokens, order IDs, user IDs, or session identifie
   - Best for sharing and low-friction re-entry.
 
 - V2 deep report: `https://kiwimu.com/read/quiz` and `https://kiwimu.com/read/{TYPE}-{A|T}`
-  - Preview live since 2026-04-23. Listed unlock price: NT$99; public checkout via LINE Pay is available after signing in with a verified email. Existing purchases remain readable.
+  - Check the public preview for current pricing and availability.
   - Public preview may be cited; paid sections must not be treated as public.
 
 - Passport: `https://passport.kiwimu.com`
   - Identity, saved results, history, and membership.
   - Public marketing pages may be described if available, but private member content must not be exposed.
 
-- Shop: `https://shop.kiwimu.com`
-  - Product and purchase layer.
+- Dessert menu and booking: `https://map.kiwimu.com/menu`
+  - Dessert menu and booking entry, served by the Map site.
 
 - Gacha: `https://gacha.kiwimu.com`
   - Sharing, drawing, and campaign layer.
