@@ -4,6 +4,7 @@ import { calculateResults, getVariant } from '../../utils/logic';
 import { getResultData } from '../../constants';
 import { setLastV2PrototypeResult } from '../../utils/v2Access';
 import { trackAction } from '../../utils/userDataCollector';
+import { trackSsoEvent } from '../../utils/supabaseAuthBridge';
 import { recordMbtiResult } from '../../utils/attribution';
 import { trackPageView, trackScreenEngagement } from '../../utils/analytics';
 import { applyRuntimeSeo } from '../../utils/seo';
@@ -197,6 +198,7 @@ export default function V2QuizFlow({ user }: V2QuizFlowProps) {
         quizVersion: 'v2-tw-40',
       });
       clearQuizDraft();
+      if (user) trackSsoEvent('quiz_completed', { version: 'v2-tw-40' });
       // Hand off in-place instead of reloading the page. A full navigation here
       // threw away ~1.65MB of already-parsed JS and put a blank frame between
       // the resolving panel and the report, right at the emotional payoff.

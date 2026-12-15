@@ -546,7 +546,12 @@ const App: React.FC = () => {
     // Listen for auth changes (login / logout / token refresh)
     // P2 Fix: fire login analytics on fresh OAuth return (flow_stage=login present)
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' && session?.user && sessionCache.getItem('flow_stage') === 'login') {
+      if (!active) return;
+      if (event === 'SIGNED_IN' && session?.user &&
+          lastSessionRestoreUidRef.current !== session.user.id &&
+          sessionCache.getItem('flow_stage') === 'login') {
+        // A fresh sign-in is not also a restored session.
+        lastSessionRestoreUidRef.current = session.user.id;
         const appUser = toAppUser(session.user);
         const provider = session.user.app_metadata?.provider || 'google';
         trackUserLogin('google', appUser.uid);
