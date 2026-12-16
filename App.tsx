@@ -543,45 +543,51 @@ const App: React.FC = () => {
       setLoadingAuth(false);
     };
 
+    // Count one fresh sign-in per account, whichever signal arrives first.
+    const recordFreshLogin = (supabaseUser: import('@supabase/supabase-js').User) => {
+      if (lastSessionRestoreUidRef.current === supabaseUser.id) return;
+      // A fresh sign-in is not also a restored session.
+      lastSessionRestoreUidRef.current = supabaseUser.id;
+      const appUser = toAppUser(supabaseUser);
+      const provider = supabaseUser.app_metadata?.provider || 'google';
+      trackUserLogin('google', appUser.uid);
+      trackLoginCallback('success', 'google', {
+        provider,
+        path: window.location.pathname,
+        previous_stage: sessionCache.getItem('flow_stage') || 'unknown',
+      });
+      trackMarketingEvent(MARKETING_EVENTS.LOGIN);
+      trackAction('login', { provider });
+      trackAction('login_success', {
+        provider,
+        path: window.location.pathname,
+        sessionId: getSession(),
+      });
+      trackLoginSuccess({
+        from_stage: sessionCache.getItem('login_origin_stage') || 'unknown',
+        restore_destination: sessionCache.getItem(POST_LOGIN_DESTINATION_KEY) || 'intro',
+        had_result_before_login: Boolean(sessionCache.getItem('last_quiz_result')),
+        provider,
+        session_id: getSessionId(),
+      });
+      trackSsoEvent('login_success', { provider, path: window.location.pathname });
+    };
+
     // Listen for auth changes (login / logout / token refresh)
     // P2 Fix: fire login analytics on fresh OAuth return (flow_stage=login present)
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (!active) return;
-      if (event === 'SIGNED_IN' && session?.user &&
-          lastSessionRestoreUidRef.current !== session.user.id &&
-          sessionCache.getItem('flow_stage') === 'login') {
-        // A fresh sign-in is not also a restored session.
-        lastSessionRestoreUidRef.current = session.user.id;
-        const appUser = toAppUser(session.user);
-        const provider = session.user.app_metadata?.provider || 'google';
-        trackUserLogin('google', appUser.uid);
-        trackLoginCallback('success', 'google', {
-          provider,
-          path: window.location.pathname,
-          previous_stage: sessionCache.getItem('flow_stage') || 'unknown',
-        });
-        trackMarketingEvent(MARKETING_EVENTS.LOGIN);
-        trackAction('login', { provider });
-        trackAction('login_success', {
-          provider,
-          path: window.location.pathname,
-          sessionId: getSession(),
-        });
-        trackLoginSuccess({
-          from_stage: sessionCache.getItem('login_origin_stage') || 'unknown',
-          restore_destination: sessionCache.getItem(POST_LOGIN_DESTINATION_KEY) || 'intro',
-          had_result_before_login: Boolean(sessionCache.getItem('last_quiz_result')),
-          provider,
-          session_id: getSessionId(),
-        });
-        trackSsoEvent('login_success', { provider, path: window.location.pathname });
+      if (event === 'SIGNED_IN' && session?.user && sessionCache.getItem('flow_stage') === 'login') {
+        recordFreshLogin(session.user);
       }
       handleSession(session?.user ?? null);
     });
 
+    // The popup signs in on Passport's origin, so this tab may never get SIGNED_IN.
     const handlePassportAuthComplete = () => {
       void supabase.auth.getSession().then(({ data }) => {
         if (!active) return;
+        if (data.session?.user) recordFreshLogin(data.session.user);
         handleSession(data.session?.user ?? null);
       });
     };
