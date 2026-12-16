@@ -196,32 +196,28 @@ export async function signOutSupabase(): Promise<void> {
 
 const KIWIMU_SITE = 'kiwimu' as const;
 
-/**
- * Fire-and-forget: update last_seen + insert a user_event.
- * Runs both RPCs in parallel; silently ignores failures so callers are never blocked.
- */
+// Defer RPCs until Supabase releases the auth callback lock.
 export function trackSsoEvent(
-  eventType: string,
+  eventType: 'session_restored' | 'login_success' | 'quiz_completed',
   metadata: Record<string, unknown> = {}
 ): void {
-  const client = getAuthSupabaseClient();
-  if (!client) return;
-  Promise.all([
-    client.rpc('update_last_seen', { p_site: KIWIMU_SITE }),
-    client.rpc('insert_user_event', {
-      p_event_type: 'site_visited',
-      p_site: KIWIMU_SITE,
-      p_metadata: {
-        site_id: 'kiwimu_mbti',
-        source: eventType,
-        path: typeof window !== 'undefined' ? window.location.pathname : null,
-        ...metadata,
-      },
-    }),
-    client.rpc('insert_user_event', {
-      p_event_type: eventType,
-      p_site: KIWIMU_SITE,
-      p_metadata: metadata,
-    }),
-  ]).catch(() => {});
+  setTimeout(() => {
+    void (async () => {
+      const client = getAuthSupabaseClient();
+      if (!client) return;
+      const insert = (type: string, data: Record<string, unknown>) =>
+        client.rpc('insert_user_event', {
+          p_event_type: type, p_site: KIWIMU_SITE, p_metadata: data,
+        });
+      const writes = [
+        client.rpc('update_last_seen', { p_site: KIWIMU_SITE }),
+        insert(eventType, metadata),
+      ];
+      if (eventType !== 'quiz_completed') {
+        writes.push(insert('site_visited', { site_id: 'kiwimu_mbti', source: eventType }));
+      }
+      const results = await Promise.all(writes);
+      if (results.some(result => result.error)) console.warn('[mbti] event write failed', eventType);
+    })().catch(() => console.warn('[mbti] event unavailable', eventType));
+  }, 0);
 }
