@@ -325,13 +325,13 @@ export default function V2QuizFlow({ user }: V2QuizFlowProps) {
               </span>
             </span>
           </div>
-          <div className="ad-chapter-track" role="progressbar" aria-label="作答進度" aria-valuemin={0} aria-valuemax={totalQuestions} aria-valuenow={answers.length}>
+          <div className="ad-chapter-track" role="progressbar" aria-label="作答進度" aria-valuemin={0} aria-valuemax={totalQuestions} aria-valuenow={answers.length} aria-valuetext={`已完成 ${answers.length} 題，共 ${totalQuestions} 題`}>
             <span className="ad-chapter-fill" style={{ width: `${chapterProgress}%` }} />
           </div>
         </div>
 
         {/* Question */}
-        <div className="ad-question-wrap">
+        <div key={currentIndex} className="ad-question-wrap">
           <h2 ref={questionHeading} tabIndex={-1} className="ad-question-text">
             {question.text}
           </h2>
@@ -341,7 +341,13 @@ export default function V2QuizFlow({ user }: V2QuizFlowProps) {
         {errorMessage ? <p className="ad-quiz-error" role="alert">{errorMessage}</p> : null}
 
         {/* Options */}
-        <div className="ad-option-grid">
+        <div className="ad-option-grid" role="group" aria-label="選擇答案" onKeyDown={event => {
+          if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+          if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+          event.preventDefault();
+          const options = event.currentTarget.querySelectorAll('button');
+          options[event.key === 'ArrowDown' ? 1 : 0]?.focus();
+        }}>
           {question.options.map((option, idx) => (
             <button
               key={idx}
