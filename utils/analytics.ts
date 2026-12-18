@@ -14,10 +14,24 @@ const gtagSafe = (command: string, ...args: unknown[]): void => {
 
 const SITE_ID = 'mbti_lab';
 
-const withSiteId = (properties: Record<string, any>) => ({
-    site_id: SITE_ID,
-    ...properties,
-});
+// GA4 會把事件上的 source／medium／campaign 等欄位當成「流量來源」，整個工作階段的來源會被改掉
+// （2026-12-17 追蹤報告：約 97 次造訪因 quiz_start 的 source 變成 direct）。這裡統一改名再送出。
+const RESERVED_TRAFFIC_KEYS: Record<string, string> = {
+    source: 'trigger_source',
+    medium: 'trigger_medium',
+    campaign: 'trigger_campaign',
+    campaign_id: 'trigger_campaign_id',
+    term: 'trigger_term',
+    content: 'trigger_content',
+};
+
+const withSiteId = (properties: Record<string, any>) => {
+    const safe: Record<string, any> = {};
+    Object.entries(properties).forEach(([key, value]) => {
+        safe[RESERVED_TRAFFIC_KEYS[key] ?? key] = value;
+    });
+    return { site_id: SITE_ID, ...safe };
+};
 
 // ==================== Types ====================
 

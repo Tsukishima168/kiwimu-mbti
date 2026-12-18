@@ -61,7 +61,7 @@ describe('promo unlock GA4 events', () => {
     }
     expect(gtag.mock.calls[0][2]).toMatchObject({ trigger: 'click', from_stage: 'v2_promo_unlock', mbti_type: 'ESTJ-A', promo_id: 'v2_free_202611' });
     expect(gtag.mock.calls[1][2]).toMatchObject({ from_stage: 'v2_promo_unlock', provider: 'google', mbti_type: 'ESTJ-A' });
-    expect(gtag.mock.calls[2][2]).toMatchObject({ mbti_type: 'ESTJ-A', unlock_type: 'promo_free', source: 'quiz', promo_id: 'v2_free_202611' });
+    expect(gtag.mock.calls[2][2]).toMatchObject({ mbti_type: 'ESTJ-A', unlock_type: 'promo_free', trigger_source: 'quiz', promo_id: 'v2_free_202611' });
     expect(input.onGranted).toHaveBeenCalledOnce();
   });
 

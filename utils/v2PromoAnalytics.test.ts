@@ -21,7 +21,7 @@ describe('V2 paywall view event', () => {
   it('paid regression: the paid paywall event keeps its exact parameter set', () => {
     trackV2PaywallView('ESTJ-A', 'quiz');
     expect(gtag.mock.calls[0][1]).toBe('view_item');
-    expect(Object.keys(gtag.mock.calls[0][2]).sort()).toEqual(['item_list_id', 'item_list_name', 'items', 'mbti_type', 'site_id', 'source']);
+    expect(Object.keys(gtag.mock.calls[0][2]).sort()).toEqual(['item_list_id', 'item_list_name', 'items', 'mbti_type', 'site_id', 'trigger_source']);
   });
 
   it('marks the promo paywall with offer=promo_free and still sends no checkout or purchase', () => {
