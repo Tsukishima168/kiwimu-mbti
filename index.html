@@ -301,6 +301,30 @@
       } else {
         window.gtag('config', gaId);
       }
+
+      // 客人手機上的錯誤：送 client_error 到 GA4（每頁最多 5 筆、同一錯誤只送一次，不含個資）
+      const sentErrors = new Set();
+      const sendClientError = (kind, message, source) => {
+        const text = String(message || 'unknown').slice(0, 100);
+        const where = String(source || '').replace(/^https?:\/\/[^/]+/, '').replace(/[?#].*$/, '').slice(0, 100);
+        if (/^(chrome|moz|safari)-extension:/.test(String(source || ''))) return;
+        const key = `${kind}|${text}|${where}`;
+        if (sentErrors.has(key) || sentErrors.size >= 5) return;
+        sentErrors.add(key);
+        window.gtag('event', 'client_error', { error_kind: kind, error_message: text, error_source: where, page_path: window.location.pathname });
+      };
+      window.addEventListener('error', (event) => {
+        const target = event.target;
+        if (target && target !== window && target.tagName) {
+          sendClientError('resource', `${target.tagName.toLowerCase()} 載入失敗`, target.currentSrc || target.src || target.href);
+          return;
+        }
+        sendClientError('js', event.message, `${event.filename || ''}:${event.lineno || 0}`);
+      }, true);
+      window.addEventListener('unhandledrejection', (event) => {
+        const reason = event.reason;
+        sendClientError('promise', (reason && (reason.message || reason)) || 'unhandled rejection', '');
+      });
     }
   </script>
 

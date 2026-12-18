@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   createQuizAbandonGuard,
   registerQuizAbandonListeners,
+  trackQuizStart,
   trackUserSignup,
 } from './analytics';
 
@@ -172,5 +173,19 @@ describe('registerQuizAbandonListeners (Quiz listener wiring)', () => {
     hide();
     win.dispatchEvent(new Event('pagehide'));
     expect(gtag).not.toHaveBeenCalled();
+  });
+});
+
+describe('GA4 traffic-source fields', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('renames event-level source/campaign_id so GA4 keeps the real session source', () => {
+    const gtag = vi.fn();
+    vi.stubGlobal('window', {});
+    vi.stubGlobal('gtag', gtag);
+    trackQuizStart('threads', 'cmp_1');
+    const payload = gtag.mock.calls.at(-1)?.[2] as Record<string, unknown>;
+    expect(payload).toMatchObject({ trigger_source: 'threads', trigger_campaign_id: 'cmp_1', site_id: 'mbti_lab' });
+    expect(payload).not.toHaveProperty('source');
+    expect(payload).not.toHaveProperty('campaign_id');
   });
 });
