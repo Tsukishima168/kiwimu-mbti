@@ -295,6 +295,14 @@
       window.gtag = function() { dataLayer.push(arguments); };
       window.gtag('js', new Date());
       // entry_from：這次著陸的站內入口（網址 from，或 30 分鐘內的 kw_attr.from）；沒有就不帶。
+      // 自己人的裝置：用 ?kw_internal=1 打開任一站一次就記住（cookie 五站共用、兩年），
+      // GA4「內部流量」篩選會排除；?kw_internal=0 取消。不用 IP，避免把店內 Wi-Fi 的客人一起排除。
+      try {
+        const internalFlag = new URLSearchParams(window.location.search).get('kw_internal');
+        if (internalFlag === '1') document.cookie = 'kw_internal=1; domain=.kiwimu.com; path=/; max-age=63072000; SameSite=Lax; Secure';
+        if (internalFlag === '0') document.cookie = 'kw_internal=; domain=.kiwimu.com; path=/; max-age=0; SameSite=Lax; Secure';
+        if (/(?:^|; )kw_internal=1(?:;|$)/.test(document.cookie)) window.gtag('set', { traffic_type: 'internal' });
+      } catch (e) { /* 標記失敗不影響追蹤 */ }
       const entryFrom = resolveEntryFrom();
       if (entryFrom) {
         window.gtag('config', gaId, { entry_from: entryFrom });
