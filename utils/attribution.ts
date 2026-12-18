@@ -191,6 +191,13 @@ export function recordMbtiResult(mbtiType: string): void {
 
   const current = readAttribution();
   persistAttribution({ ...current, mbti: capLength(mbtiType), mbti_ts: Date.now() });
+
+  // 測驗剛完成時也立刻設成 GA4 使用者屬性（index.html 只在載入時讀 cookie），
+  // 結果頁上的下單、分享、解鎖事件才會帶到類型。只送 16 型代碼。
+  const gtagFn = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtagFn === 'function') {
+    gtagFn('set', 'user_properties', { mbti_type: mbtiType.slice(0, 4), mbti_variant: mbtiType });
+  }
 }
 
 export { MBTI_PATTERN };
