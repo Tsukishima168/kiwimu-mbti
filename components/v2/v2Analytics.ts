@@ -1,3 +1,4 @@
+import { renameReservedTrafficKeys } from '../../utils/analytics'
 type V2EventName =
   | 'quiz_start'
   | 'v2_transition'
@@ -23,5 +24,5 @@ export function trackV2Event(
 ): void {
   const gtag = getGtag()
   if (!gtag) return
-  gtag('event', event, params)
+  gtag('event', event, renameReservedTrafficKeys(params))
 }
