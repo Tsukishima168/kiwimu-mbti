@@ -75,7 +75,11 @@ describe('prerendered public pages', () => {
     for (const fullType of Object.keys(V2_VARIANT_SUMMARIES)) {
       expect(hub).toContain(`href="/read/${fullType}"`);
       const other = fullType.replace(/[AT]$/, (code) => (code === 'A' ? 'T' : 'A'));
-      expect(pages.find((page) => page.path === `/read/${fullType}`)!.html).toContain(`href="/read/${other}"`);
+      const typePage = rendered.find((page) => page.path === `/read/${fullType}`)!;
+      expect(typePage.html).toContain(`href="/read/${other}"`);
+      expect(typePage.full).toContain('"@type":"BreadcrumbList"');
+      expect(typePage.full).toContain('"@type":"FAQPage"');
+      expect(typePage.html).toContain(`${fullType} 常見問題`);
     }
   });
 

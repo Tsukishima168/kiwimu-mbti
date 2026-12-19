@@ -128,15 +128,39 @@ export const v2QuizSeo = (quizPath = '/read/quiz'): RuntimeSeoConfig => ({
   robots: 'index,follow',
 });
 
+export const buildV2TypeFaqs = (fullType: string, title: string): Array<{ question: string; answer: string }> => {
+  const cleanTitle = title.replace(/[「」]/g, '').trim();
+  return [
+    {
+      question: `${fullType}「${cleanTitle}」在 Kiwimu 裡代表什麼？`,
+      answer: `這是 Kiwimu 以 MBTI 16 型結合 A／T 變體建立的 32 種編輯敘事視角之一，用來整理你的日常步調與情感節奏，供自我理解與挑選靈魂甜點參考，並非心理診斷。`,
+    },
+    {
+      question: `測出 ${fullType} 之後可以做什麼？`,
+      answer: `你可以先免費閱讀 ${fullType} 公開摘要與第一章，也可以將結果存進 Kiwimu Passport，或直接到月島甜點線上商店（shop.kiwimu.com）與菜單頁（map.kiwimu.com/menu）挑選甜點。`,
+    },
+    {
+      question: `${fullType} 對應的月島靈魂甜點買得到嗎？`,
+      answer: `對應品項於台南市安南區月島甜點（本原街一段97巷168號，電話 06 247 5468）門市與 shop.kiwimu.com 上架，季節品項以當週菜單為準，亦可透過 LINE@ @931cxefd 詢問。`,
+    },
+  ];
+};
+
 export const v2TypeSeo = ({ fullType, title, checkoutEnabled, fallbackImage, robots = 'index,follow' }: {
   fullType: string; title: string; checkoutEnabled: boolean; fallbackImage?: string; robots?: string;
 }): RuntimeSeoConfig => {
   // 分享圖優先用該 A/T 變體的場景圖；JPEG 版是給 LINE 等對 WebP 支援不穩的爬蟲。
   const scene = getSceneAsset(fullType);
+  const canonical = `${SITE_URL}/read/${fullType}`;
+  const cleanTitle = title.replace(/[「」]/g, '').trim();
+  const pageTitle = `${fullType} MBTI 深度報告｜${title}｜Kiwimu × 月島甜點`;
+  const description = `${fullType} 深度 MBTI 報告：${title}。從 16 型 × A/T 變體解讀你的靈魂甜點、職涯傾向與情緒敘事。第 01 章免費試讀，完整報告 NT$${V2_REPORT_PRICE_TWD}，單次解鎖。${checkoutEnabled ? '' : '目前尚未開放新購買。'}`;
+  const faqs = buildV2TypeFaqs(fullType, cleanTitle);
+
   return {
-    title: `${fullType} MBTI 深度報告｜${title}｜Kiwimu × 月島甜點`,
-    description: `${fullType} 深度 MBTI 報告：${title}。從 16 型 × A/T 變體解讀你的靈魂甜點、職涯傾向與情緒敘事。第 01 章免費試讀，完整報告 NT$${V2_REPORT_PRICE_TWD}，單次解鎖。${checkoutEnabled ? '' : '目前尚未開放新購買。'}`,
-    canonical: `${SITE_URL}/read/${fullType}`,
+    title: pageTitle,
+    description,
+    canonical,
     ogType: 'article',
     image: scene ? toAbsoluteAssetUrl(scene.ogJpg.src) : fallbackImage || KIWIMU_CAMPAIGN_ASSETS.socialFallback.src,
     keywords: [
@@ -145,5 +169,24 @@ export const v2TypeSeo = ({ fullType, title, checkoutEnabled, fallbackImage, rob
       'Kiwimu', '月島甜點', '靈魂甜點', `NT$${V2_REPORT_PRICE_TWD} MBTI 深度報告`,
     ].join(','),
     robots,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${canonical}#webpage`,
+          name: pageTitle,
+          description,
+          url: canonical,
+          inLanguage: 'zh-TW',
+        },
+        breadcrumbs(canonical, [
+          { name: 'Kiwimu', item: SITE_URL },
+          { name: 'MBTI 答案中心', item: `${SITE_URL}/answers` },
+          { name: `${fullType}｜${cleanTitle}`, item: canonical },
+        ]),
+        { '@type': 'FAQPage', '@id': `${canonical}#faq`, mainEntity: faqEntities(faqs) },
+      ],
+    },
   };
 };
