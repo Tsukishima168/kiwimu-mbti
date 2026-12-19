@@ -57,6 +57,19 @@ describe('prerendered public pages', () => {
     for (const page of rendered) expect(page.html, page.path).not.toContain('限時');
   });
 
+  it('connects dessert buying guides directly to shop ordering and store menu with R3 from= attribution', () => {
+    const expected = [
+      ['/answers/tiramisu-guide', 'mbti_answers_tiramisu'],
+      ['/answers/gift-guide', 'mbti_answers_gift'],
+      ['/answers/soul-dessert', 'mbti_answers_soul_dessert'],
+    ] as const;
+    for (const [path, from] of expected) {
+      const html = pages.find((page) => page.path === path)!.html;
+      expect(html, path).toContain(`href="https://shop.kiwimu.com/?from=${from}"`);
+      expect(html, path).toContain(`href="https://map.kiwimu.com/menu?from=${from}"`);
+    }
+  });
+
   it('links all 32 types from the answers hub, and every type to its other variant', () => {
     const hub = pages.find((page) => page.path === '/answers')!.html;
     for (const fullType of Object.keys(V2_VARIANT_SUMMARIES)) {
