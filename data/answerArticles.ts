@@ -305,7 +305,7 @@ export const answerArticles: AnswerArticle[] = [
         buttonName: 'answers_tiramisu_to_shop',
       },
       secondary: {
-        label: '瀏覽門市完整菜單',
+        label: '看門市完整菜單',
         href: 'https://map.kiwimu.com/menu?from=mbti_answers_tiramisu',
         buttonName: 'answers_tiramisu_to_menu',
       },
@@ -377,7 +377,7 @@ export const answerArticles: AnswerArticle[] = [
         buttonName: 'answers_gift_to_shop',
       },
       secondary: {
-        label: '先看門市完整菜單',
+        label: '看門市完整菜單',
         href: 'https://map.kiwimu.com/menu?from=mbti_answers_gift',
         buttonName: 'answers_gift_to_menu',
       },
