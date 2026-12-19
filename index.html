@@ -133,7 +133,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-kiwimu.png">
 
   <!-- PWA -->
-  <meta name="theme-color" content="#121212">
+  <meta name="theme-color" content="#1F2F1F">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -164,15 +164,15 @@
        Noto Sans TC (300-900) and JetBrains Mono (400-700) are declared only here. The shared rail
        kit loads no fonts, and v2.css must not import them again. Space Grotesk stays: it is used outside
        the rail (v2-dark.css, explore intro/quiz/result, ResultLegacyDump, StateTest, Today). -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400..700&amp;family=Noto+Sans+TC:wght@300..900&amp;display=swap" media="print" onload="this.onload=null;this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400..700&amp;family=Noto+Sans+TC:wght@300..900&amp;display=swap"></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400..700&amp;family=Noto+Sans+TC:wght@300..900&amp;display=swap" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400..700&amp;family=Noto+Sans+TC:wght@300..900&amp;display=swap"></noscript>
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400..700&family=Cormorant+Garamond:wght@400..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&amp;family=Cormorant+Garamond:wght@400;700&amp;display=swap"
     rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400..700&family=Cormorant+Garamond:wght@400..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&amp;family=Cormorant+Garamond:wght@400;700&amp;display=swap"
     rel="stylesheet"></noscript>
 
   <style>
@@ -240,19 +240,6 @@
     .home-guide { max-width: 38rem; margin: 8vh auto; padding: 1.5rem; line-height: 1.8; }
     .home-guide a { color: inherit; text-decoration: underline; }
   </style>
-
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "recharts": "https://aistudiocdn.com/recharts@^3.5.0",
-    "html2canvas": "https://aistudiocdn.com/html2canvas@^1.4.1",
-    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
-  }
-}
-  </script>
 
   <script>
     // Older LINE Pay callbacks placed order credentials in the report URL.
