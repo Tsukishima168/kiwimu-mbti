@@ -157,8 +157,37 @@ export function clearV2PendingOrderCookie() {
   return `${V2_PENDING_ORDER_COOKIE_NAME}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 }
 
+const DEFAULT_APP_BASE_URL = 'https://kiwimu.com';
+
+function isAllowedAppOrigin(candidate: string): string | null {
+  try {
+    const parsed = new URL(candidate);
+    const host = parsed.hostname.toLowerCase();
+    const isLocalHost = host === 'localhost' || host === '127.0.0.1';
+    if (isLocalHost && (parsed.protocol === 'http:' || parsed.protocol === 'https:')) {
+      return parsed.origin;
+    }
+    if (parsed.protocol !== 'https:') return null;
+    if (host === 'kiwimu.com' || host.endsWith('.kiwimu.com')) {
+      return parsed.origin;
+    }
+    const vercelHost = process.env.VERCEL_URL?.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '').toLowerCase();
+    if (vercelHost && host === vercelHost) {
+      return parsed.origin;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export function buildAppBaseUrl(requestOrigin?: string) {
-  return process.env.APP_BASE_URL || requestOrigin || 'http://localhost:5173';
+  const configured = process.env.APP_BASE_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, '');
+  }
+  const safeOrigin = typeof requestOrigin === 'string' ? isAllowedAppOrigin(requestOrigin.trim()) : null;
+  return safeOrigin || DEFAULT_APP_BASE_URL;
 }
 
 export function isLinePaySuccessCode(returnCode: string) {

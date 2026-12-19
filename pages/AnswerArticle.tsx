@@ -125,6 +125,36 @@ const AnswerArticle: React.FC<AnswerArticleProps> = ({ slug }) => {
           </div>
         </section>
 
+        {article.dessertCta ? (
+          <section className="mt-14 border border-[#1F2F1F]/20 bg-[#FBFAF6] p-6 md:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#5F6856]">
+              {article.dessertCta.eyebrow}
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold text-[#1F2F1F]">
+              {article.dessertCta.title}
+            </h2>
+            <p className="mt-3 text-[15px] leading-8 text-black/76">
+              {article.dessertCta.summary}
+            </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <a
+                href={article.dessertCta.primary.href}
+                onClick={() => handleClick(article.dessertCta!.primary.buttonName, article.dessertCta!.primary.href)}
+                className="inline-flex min-h-12 items-center justify-center border border-[#1F2F1F] bg-[#1F2F1F] px-5 py-3.5 text-center text-sm font-semibold text-[#F5F0E8] transition-colors hover:bg-[#304F2F]"
+              >
+                {article.dessertCta.primary.label}
+              </a>
+              <a
+                href={article.dessertCta.secondary.href}
+                onClick={() => handleClick(article.dessertCta!.secondary.buttonName, article.dessertCta!.secondary.href)}
+                className="inline-flex min-h-12 items-center justify-center border border-[#1F2F1F]/35 bg-white px-5 py-3.5 text-center text-sm font-semibold text-[#1F2F1F] transition-colors hover:border-[#1F2F1F] hover:bg-[#F5F0E8]"
+              >
+                {article.dessertCta.secondary.label}
+              </a>
+            </div>
+          </section>
+        ) : null}
+
         <section className="mt-14 border-t border-black/12 pt-8">
           <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#5F6856]">
             下一步

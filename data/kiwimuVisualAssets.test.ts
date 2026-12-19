@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { V2_VARIANT_SUMMARIES } from './v2VariantSummaries.generated';
 import {
   KIWIMU_CAMPAIGN_ASSETS,
   KIWIMU_DESSERT_ASSET_IDS,
@@ -188,6 +189,13 @@ describe('MBTI 32 場景資產', () => {
     expect(toAbsoluteAssetUrl(KIWIMU_CAMPAIGN_ASSETS.socialFallback.src)).toBe(
       KIWIMU_CAMPAIGN_ASSETS.socialFallback.src,
     );
+  });
+
+  it('32 個場景資產稱號與 V2 正式摘要稱號完全一致', () => {
+    for (const fullType of expectedFullTypes) {
+      const asset = getSceneAsset(fullType);
+      expect(asset?.title, fullType).toBe(V2_VARIANT_SUMMARIES[fullType]?.title);
+    }
   });
 
   it('sceneAccentStyle 產出 CSS 變數；無資產時回空物件', () => {

@@ -15,6 +15,14 @@ export type AnswerArticleLink = {
   summary: string;
 };
 
+export type AnswerArticleCta = {
+  eyebrow: string;
+  title: string;
+  summary: string;
+  primary: { label: string; href: string; buttonName: string };
+  secondary: { label: string; href: string; buttonName: string };
+};
+
 export type AnswerArticle = {
   slug: string;
   title: string;
@@ -26,6 +34,7 @@ export type AnswerArticle = {
   takeaways: string[];
   sections: AnswerArticleSection[];
   faqs: AnswerArticleFaq[];
+  dessertCta?: AnswerArticleCta;
   related: AnswerArticleLink[];
 };
 
@@ -213,6 +222,22 @@ export const answerArticles: AnswerArticle[] = [
           '可以。送禮時建議同時考慮對方口味、保存方式與場合，不要只看人格對應。',
       },
     ],
+    dessertCta: {
+      eyebrow: 'MOON MOON DESSERT',
+      title: '想直接看看月島有哪些靈魂甜點？',
+      summary:
+        '除了透過測驗找到對應風味，也可以直接查看台南月島甜點的完整菜單與線上預訂品項。',
+      primary: {
+        label: '前往月島線上預訂',
+        href: 'https://shop.kiwimu.com/?from=mbti_answers_soul_dessert',
+        buttonName: 'answers_soul_dessert_to_shop',
+      },
+      secondary: {
+        label: '看門市完整菜單',
+        href: 'https://map.kiwimu.com/menu?from=mbti_answers_soul_dessert',
+        buttonName: 'answers_soul_dessert_to_menu',
+      },
+    },
     related: [
       { title: '送禮甜點怎麼選', href: '/answers/gift-guide', summary: '把人格推薦轉成實際送禮決策。' },
       { title: '提拉米蘇怎麼選', href: '/answers/tiramisu-guide', summary: '從口感、酒香與保存挑選提拉米蘇。' },
@@ -269,6 +294,22 @@ export const answerArticles: AnswerArticle[] = [
           '通常需冷藏，當天食用最佳。隔日或冷凍保存請依店家標示，不要自行延長賞味時間。',
       },
     ],
+    dessertCta: {
+      eyebrow: 'MOON MOON TIRAMISU',
+      title: '已經想好要挑哪一款提拉米蘇了嗎？',
+      summary:
+        '月島甜點提供經典微醺與茶香等提拉米蘇款式，可以直接線上預訂自取或宅配，也能先看完整菜單與價目。',
+      primary: {
+        label: '前往月島線上預訂',
+        href: 'https://shop.kiwimu.com/?from=mbti_answers_tiramisu',
+        buttonName: 'answers_tiramisu_to_shop',
+      },
+      secondary: {
+        label: '看門市完整菜單',
+        href: 'https://map.kiwimu.com/menu?from=mbti_answers_tiramisu',
+        buttonName: 'answers_tiramisu_to_menu',
+      },
+    },
     related: [
       { title: '靈魂甜點是什麼', href: '/answers/soul-dessert', summary: '理解人格與甜點的品牌映射。' },
       { title: '送禮甜點怎麼選', href: '/answers/gift-guide', summary: '從對象、場合與保存條件挑禮物。' },
@@ -325,6 +366,22 @@ export const answerArticles: AnswerArticle[] = [
           '建議至少提前 1-3 天；節慶、熱門口味或大量訂購要更早確認。',
       },
     ],
+    dessertCta: {
+      eyebrow: 'MOON MOON GIFT',
+      title: '正在準備送禮甜點？直接看現有款式',
+      summary:
+        '可依人數與場合挑選千層、戚風、巴斯克或提拉米蘇，直接在線上查看可預訂日期、取貨方式與價格。',
+      primary: {
+        label: '前往月島線上預訂',
+        href: 'https://shop.kiwimu.com/?from=mbti_answers_gift',
+        buttonName: 'answers_gift_to_shop',
+      },
+      secondary: {
+        label: '看門市完整菜單',
+        href: 'https://map.kiwimu.com/menu?from=mbti_answers_gift',
+        buttonName: 'answers_gift_to_menu',
+      },
+    },
     related: [
       { title: '提拉米蘇怎麼選', href: '/answers/tiramisu-guide', summary: '看酒香、苦甜、口感與保存。' },
       { title: '靈魂甜點是什麼', href: '/answers/soul-dessert', summary: '用人格語言找到更有記憶點的甜點。' },
