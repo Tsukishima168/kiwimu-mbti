@@ -2600,3 +2600,25 @@
 .ad-welcome .ad-restart-confirm { padding: 20px; border: 1px solid var(--b1); border-radius: var(--r-md); background: var(--bg-2); }
 .ad-restart-confirm p { margin: 0 0 16px; color: var(--t1); font-size: var(--text-body); line-height: 1.85; }
 .v2-app .atlas-quiz-resume .ad-welcome-note { margin: 16px 0 0; font-size: var(--text-secondary); color: var(--t2); }
+
+.v2-surface .ad-option:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-surface .ad-question-text { animation: quiz-question-in .24s ease-out both; }
+  .v2-surface .ad-option.is-selected .ad-option-badge {
+    animation: quiz-choice .32s ease-out both;
+  }
+}
+@keyframes quiz-question-in {
+  from { opacity: .4; transform: translateY(6px); }
+}
+@keyframes quiz-choice {
+  0% { transform: scale(.85); }
+  50% { transform: scale(1.13); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-surface .ad-chapter-fill, .v2-surface .ad-option { transition: none; }
+}

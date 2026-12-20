@@ -15,6 +15,13 @@ export type LinePayApiResponse<T> = {
   info?: T;
 };
 
+export type LinePayPaymentRequestOptions = {
+  extra?: {
+    branchName?: string;
+    branchId?: string;
+  };
+};
+
 export type LinePayPaymentRequestInfo = {
   transactionId: string;
   paymentAccessToken?: string;
@@ -28,6 +35,10 @@ export const V2_LINE_PAY_ORDER_PATTERN = /^V2-[A-Z]{4}-[AT]-\d+-[0-9a-f]{32}$/;
 export const V2_ORDER_COOKIE_NAME = '__Host-kiwimu-v2-order';
 export const V2_PENDING_ORDER_COOKIE_NAME = '__Host-kiwimu-v2-pending-order';
 export { V2_REPORT_PRICE_TWD, V2_REPORT_CURRENCY } from '../shared/v2Product.js';
+// Shown in the LINE Pay merchant console (交易紀錄 → 分店名稱). This LINE Pay
+// merchant is shared with shop.kiwimu.com, so the branch tells MBTI orders apart.
+export const V2_LINE_PAY_BRANCH_NAME = 'Kiwimu MBTI';
+export const V2_LINE_PAY_BRANCH_ID = 'mbti';
 const V2_ORDER_COOKIE_MAX_AGE_SECONDS = 90 * 24 * 60 * 60;
 const V2_PENDING_ORDER_COOKIE_MAX_AGE_SECONDS = 30 * 60;
 
@@ -157,8 +168,37 @@ export function clearV2PendingOrderCookie() {
   return `${V2_PENDING_ORDER_COOKIE_NAME}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 }
 
+const DEFAULT_APP_BASE_URL = 'https://kiwimu.com';
+
+function isAllowedAppOrigin(candidate: string): string | null {
+  try {
+    const parsed = new URL(candidate);
+    const host = parsed.hostname.toLowerCase();
+    const isLocalHost = host === 'localhost' || host === '127.0.0.1';
+    if (isLocalHost && (parsed.protocol === 'http:' || parsed.protocol === 'https:')) {
+      return parsed.origin;
+    }
+    if (parsed.protocol !== 'https:') return null;
+    if (host === 'kiwimu.com' || host.endsWith('.kiwimu.com')) {
+      return parsed.origin;
+    }
+    const vercelHost = process.env.VERCEL_URL?.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '').toLowerCase();
+    if (vercelHost && host === vercelHost) {
+      return parsed.origin;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export function buildAppBaseUrl(requestOrigin?: string) {
-  return process.env.APP_BASE_URL || requestOrigin || 'http://localhost:5173';
+  const configured = process.env.APP_BASE_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, '');
+  }
+  const safeOrigin = typeof requestOrigin === 'string' ? isAllowedAppOrigin(requestOrigin.trim()) : null;
+  return safeOrigin || DEFAULT_APP_BASE_URL;
 }
 
 export function isLinePaySuccessCode(returnCode: string) {

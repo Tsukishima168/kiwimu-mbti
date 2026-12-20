@@ -14,10 +14,27 @@ const gtagSafe = (command: string, ...args: unknown[]): void => {
 
 const SITE_ID = 'mbti_lab';
 
-const withSiteId = (properties: Record<string, any>) => ({
-    site_id: SITE_ID,
-    ...properties,
-});
+// GA4 會把事件上的 source／medium／campaign 等欄位當成「流量來源」，整個工作階段的來源會被改掉
+// （2026-12-17 追蹤報告：約 97 次造訪因 quiz_start 的 source 變成 direct）。這裡統一改名再送出。
+const RESERVED_TRAFFIC_KEYS: Record<string, string> = {
+    source: 'trigger_source',
+    medium: 'trigger_medium',
+    campaign: 'trigger_campaign',
+    campaign_id: 'trigger_campaign_id',
+    term: 'trigger_term',
+    content: 'trigger_content',
+};
+
+/** 把會蓋掉 GA4 流量來源的欄位改名成 trigger_*；其他欄位原樣保留。所有直接呼叫 gtag('event') 的地方都要先過這裡。 */
+export const renameReservedTrafficKeys = (properties: Record<string, any> = {}) => {
+    const safe: Record<string, any> = {};
+    Object.entries(properties).forEach(([key, value]) => {
+        safe[RESERVED_TRAFFIC_KEYS[key] ?? key] = value;
+    });
+    return safe;
+};
+
+const withSiteId = (properties: Record<string, any>) => ({ site_id: SITE_ID, ...renameReservedTrafficKeys(properties) });
 
 // ==================== Types ====================
 
@@ -479,10 +496,18 @@ export const trackProfileUpdate = (
 /**
  * Track page view (custom)
  */
+// index.html 的 gtag('config') 已經替「著陸頁」自動送了一筆 page_view；各頁掛載時又會呼叫 trackPageView，
+// 著陸那一頁因此被算兩次（2026-12-18 實測）。每次載入只略過第一次呼叫，之後的站內切頁照常送。
+let landingPageViewSkipped = false;
+
 export const trackPageView = (
     pageName: string,
     referrer?: string
 ) => {
+    if (!landingPageViewSkipped) {
+        landingPageViewSkipped = true;
+        return;
+    }
     const eventData = {
         page_name: pageName,
         referrer: referrer || document.referrer,

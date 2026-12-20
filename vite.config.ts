@@ -40,12 +40,12 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: 'prompt',
         injectRegister: false,
-        includeAssets: ['kiwimu_favicon.png', 'robots.txt', 'sitemap.xml'],
+        includeAssets: ['kiwimu_favicon.png', 'apple-touch-icon-kiwimu.png', 'pwa-192x192.png', 'pwa-512x512.png', 'robots.txt', 'sitemap.xml'],
         manifest: {
           name: 'Kiwimu MBTI 人格測驗',
           short_name: 'Kiwimu MBTI',
           description: '透過 MBTI 測驗深刻了解自己。Kiwimu 16 型人格化身，每型對應獨特的甜點風味與情緒主題。',
-          theme_color: '#121212',
+          theme_color: '#1F2F1F',
           background_color: '#F5F0E8',
           display: 'standalone',
           orientation: 'portrait',
@@ -55,17 +55,17 @@ export default defineConfig(({ mode }) => {
           categories: ['lifestyle', 'entertainment'],
           icons: [
             {
-              src: 'pwa-192x192.png',
+              src: 'pwa-192x192.png?v=kiwimu',
               sizes: '192x192',
               type: 'image/png',
             },
             {
-              src: 'pwa-512x512.png',
+              src: 'pwa-512x512.png?v=kiwimu',
               sizes: '512x512',
               type: 'image/png',
             },
             {
-              src: 'pwa-512x512.png',
+              src: 'pwa-maskable-kiwimu.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

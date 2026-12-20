@@ -1,3 +1,4 @@
+import { renameReservedTrafficKeys } from './analytics';
 export const SITE_ID = 'mbti_lab' as const;
 export const DEFAULT_UTM_SOURCE = 'mbti-lab';
 
@@ -60,7 +61,7 @@ export function trackEvent(eventName: string, params: Record<string, any> = {}) 
 
   (window as any).gtag('event', eventName, {
     site_id: SITE_ID,
-    ...params,
+    ...renameReservedTrafficKeys(params),
   });
 }
 

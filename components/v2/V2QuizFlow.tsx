@@ -4,6 +4,8 @@ import { calculateResults, getVariant } from '../../utils/logic';
 import { getResultData } from '../../constants';
 import { setLastV2PrototypeResult } from '../../utils/v2Access';
 import { trackAction } from '../../utils/userDataCollector';
+import { trackSsoEvent } from '../../utils/supabaseAuthBridge';
+import { recordMbtiResult } from '../../utils/attribution';
 import { trackPageView, trackScreenEngagement } from '../../utils/analytics';
 import { applyRuntimeSeo } from '../../utils/seo';
 import { v2QuizSeo } from '../../utils/publicPageSeo';
@@ -187,12 +189,16 @@ export default function V2QuizFlow({ user }: V2QuizFlowProps) {
         variant,
         source: 'v2_quiz_tw_40',
       });
+      // Write the type into the shared .kiwimu.com kw_attr cookie so map/shop
+      // orders can record mbti_type. V1 does this in App.tsx; V2 never did.
+      recordMbtiResult(`${type}-${variant}`);
       queueMbtiCompleted({
         answers: nextAnswers,
         questionBank: QUESTIONS,
         quizVersion: 'v2-tw-40',
       });
       clearQuizDraft();
+      if (user) trackSsoEvent('quiz_completed', { version: 'v2-tw-40' });
       // Hand off in-place instead of reloading the page. A full navigation here
       // threw away ~1.65MB of already-parsed JS and put a blank frame between
       // the resolving panel and the report, right at the emotional payoff.
@@ -319,13 +325,13 @@ export default function V2QuizFlow({ user }: V2QuizFlowProps) {
               </span>
             </span>
           </div>
-          <div className="ad-chapter-track" role="progressbar" aria-label="作答進度" aria-valuemin={0} aria-valuemax={totalQuestions} aria-valuenow={answers.length}>
+          <div className="ad-chapter-track" role="progressbar" aria-label="作答進度" aria-valuemin={0} aria-valuemax={totalQuestions} aria-valuenow={answers.length} aria-valuetext={`已完成 ${answers.length} 題，共 ${totalQuestions} 題`}>
             <span className="ad-chapter-fill" style={{ width: `${chapterProgress}%` }} />
           </div>
         </div>
 
         {/* Question */}
-        <div className="ad-question-wrap">
+        <div key={currentIndex} className="ad-question-wrap">
           <h2 ref={questionHeading} tabIndex={-1} className="ad-question-text">
             {question.text}
           </h2>
@@ -335,7 +341,13 @@ export default function V2QuizFlow({ user }: V2QuizFlowProps) {
         {errorMessage ? <p className="ad-quiz-error" role="alert">{errorMessage}</p> : null}
 
         {/* Options */}
-        <div className="ad-option-grid">
+        <div className="ad-option-grid" role="group" aria-label="選擇答案" onKeyDown={event => {
+          if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+          if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+          event.preventDefault();
+          const options = event.currentTarget.querySelectorAll('button');
+          options[event.key === 'ArrowDown' ? 1 : 0]?.focus();
+        }}>
           {question.options.map((option, idx) => (
             <button
               key={idx}
