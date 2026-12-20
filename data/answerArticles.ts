@@ -286,7 +286,7 @@ export const answerArticles: AnswerArticle[] = [
       {
         question: '有酒精嗎？小孩可以吃嗎？',
         answer:
-          '經典款常有微量咖啡酒，奶酒款酒感更明顯；若要給小孩或不喝酒者，請選無酒款或事先詢問。',
+          '經典款常有微量咖啡酒，奶酒款酒感更明顯；若要給小孩或不喝酒者，請先透過 LINE 官方帳號 @kiwimu 詢問無酒款。',
       },
       {
         question: '可以放幾天？',
@@ -298,7 +298,7 @@ export const answerArticles: AnswerArticle[] = [
       eyebrow: 'MOON MOON TIRAMISU',
       title: '已經想好要挑哪一款提拉米蘇了嗎？',
       summary:
-        '月島甜點提供經典微醺與茶香等提拉米蘇款式，可以直接線上預訂自取或宅配，也能先看完整菜單與價目。',
+        '月島甜點提供經典微醺與茶香等提拉米蘇款式，可以線上預訂到店自取，也能先看完整菜單與價目。',
       primary: {
         label: '前往月島線上預訂',
         href: 'https://shop.kiwimu.com/?from=mbti_answers_tiramisu',
