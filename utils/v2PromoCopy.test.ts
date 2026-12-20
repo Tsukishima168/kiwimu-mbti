@@ -16,7 +16,7 @@ const FIRST_CLOSED = Date.parse('2027-01-01T00:00:00.000+08:00');
 const PREVIOUS_END = Date.parse('2026-12-01T00:00:00.000+08:00');
 const source = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
-describe('V1 result page lines (ResultLegacyDump.tsx 1318 / 1349)', () => {
+describe('V1 result page lines (ResultLegacyDump.tsx 1333 / 1364)', () => {
   it('switches the offer line at the boundary and restores the original text afterwards', () => {
     expect(v1ResultV2OfferLine(LAST_OPEN)).toBe('第 01 章免費試讀；完整報告限時免費（原價 NT$99，至 2026/12/31），登入後保存在「我的報告」。');
     expect(v1ResultV2OfferLine(FIRST_CLOSED)).toBe('第 01 章免費試讀；完整報告 NT$99，購買後可在「我的報告」回看。');
@@ -31,8 +31,8 @@ describe('V1 result page lines (ResultLegacyDump.tsx 1318 / 1349)', () => {
     const lines = source('../components/ResultLegacyDump.tsx').split('\n');
     expect(lines.filter(line => line.includes('v1ResultV2OfferLine()'))).toHaveLength(1);
     expect(lines.filter(line => line.includes('v1ResultV2TrialNote()'))).toHaveLength(1);
-    expect(lines.findIndex(line => line.trim() === '{v1ResultV2OfferLine()}')).toBe(1318);
-    expect(lines.findIndex(line => line.trim() === '{v1ResultV2TrialNote()}')).toBe(1349);
+    expect(lines.findIndex(line => line.trim() === '{v1ResultV2OfferLine()}')).toBe(1333);
+    expect(lines.findIndex(line => line.trim() === '{v1ResultV2TrialNote()}')).toBe(1364);
     expect(lines.join('\n')).not.toContain('購買後可在「我的報告」回看');
   });
 });
