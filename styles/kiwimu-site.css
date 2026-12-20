@@ -86,3 +86,14 @@
 :lang(zh) :is(main.fade-in, main.explore-quiz, main.explore-result) [style*="Space Grotesk"] {
   font-family: 'Space Grotesk', 'Inter', 'Noto Sans TC', sans-serif !important;
 }
+
+/*
+ * 手機導覽列「更多 ＋」（共用 rail 套件的規則不在此改，只在本站覆寫）。
+ * 套件讓 .ku-universe-rail__more 可折行，320px 寬、字稍寬（系統字、字級放大）時「更多 ＋」會折成兩行，
+ * 導覽列變高，而展開選單（開啟時符號變窄不折行）仍貼在原高度，與導覽列重疊。
+ * 不折行，並讓最後一欄至少 72px，這樣 320px 下收合／展開兩種狀態導覽列高度一致。
+ */
+@media (max-width: 640px) {
+  .ku-universe-rail__nav:not(.ku-universe-rail__nav--more-current) { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(72px, .72fr); }
+  .ku-universe-rail__more { flex-wrap: nowrap; white-space: nowrap; }
+}
