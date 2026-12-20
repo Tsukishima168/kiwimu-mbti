@@ -1,5 +1,8 @@
 
 import { sessionCache } from '../utils/sessionCache';
+import { dessertOrderUrl } from '../utils/dessertOrder';
+import { getAuthSupabaseClient } from '../utils/supabaseAuthBridge';
+import { useMemberBalance } from '../utils/useMemberBalance';
 import React, { useRef, useState, useEffect } from 'react';
 import type { AppUser } from '../types';
 import { MbtiResultData, Score } from '../types';
@@ -188,6 +191,18 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
   const identitySuffix = resultAT;
   const identityChinese = resultAT === 'A' ? '堅定型' : '動盪型';
   const fullResultType = `${resultData.id}-${identitySuffix}`;
+  const balance = useMemberBalance(getAuthSupabaseClient(), user?.uid);
+  const [dessert, setDessert] = useState<Parameters<typeof dessertOrderUrl>[1]>(null);
+  useEffect(() => {
+    const abort = new AbortController();
+    setDessert(null);
+    fetch('https://shop.kiwimu.com/api/menu/mbti/' + encodeURIComponent(resultData.id), {signal: abort.signal})
+      .then(response => response.ok ? response.json() : null)
+      .then(value => { if (!abort.signal.aborted && value?.success) setDessert(value.data); })
+      .catch(() => { /* The full menu remains available. */ });
+    return () => abort.abort();
+  }, [resultData.id]);
+  const orderUrl = dessertOrderUrl(fullResultType, dessert);
   const exploreUrl = `/explore?from=mbti_result_explore&source=v1_result&mbti_type=${resultData.id}&variant=${identitySuffix}`;
   const v2ReportUrl = `/read/${fullResultType}?from=mbti_result_v2&source=v1_result`;
   // R3: 站內跨站連結不用 UTM，改用單一 from 參數；mbti 類型改由 kw_attr cookie（R4）攜帶。
@@ -1231,7 +1246,7 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
                 {
                   id: 'passport',
                   number: '03',
-                  title: '回護照看今日任務',
+                  title: balance === null ? '回護照看今日任務' : `回護照看任務 · 會員點數 ${balance} P`,
                   subtitle: 'MEMBER PASSPORT',
                   description: '在家先做線上任務，到店再繼續集章；下次從護照查看紀錄',
                   url: passportUrl,
@@ -1244,9 +1259,9 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
                   title: '訂購靈魂甜點',
                   subtitle: 'ORDER DESSERT',
                   description: '線上預訂你的專屬甜點，到店取貨享受美味',
-                  url: `https://map.kiwimu.com/menu?from=mbti_result_dessert&mbti=${fullResultType}`,
+                  url: orderUrl,
                   external: true,
-                  onClick: () => trackOutboundClick('DESSERT_BOOKING', 'navigation', { destination_type: 'order_menu', entry_surface: 'result_dessert_card', section: 'zh-result-cta', mbti_type: resultData.id, url: `https://map.kiwimu.com/menu?from=mbti_result_dessert&mbti=${fullResultType}` }),
+                  onClick: () => trackOutboundClick('DESSERT_BOOKING', 'navigation', { destination_type: orderUrl.startsWith('https://shop.') ? 'shop_product' : 'order_menu', entry_surface: 'result_dessert_card', section: 'zh-result-cta', mbti_type: resultData.id, url: orderUrl }),
                 },
                 {
                   id: 'moon-map',

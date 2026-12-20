@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/react";
+import { publicPage } from "./utils/publicPage";
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
@@ -34,6 +36,10 @@ root.render(
       />
     )}
     <App />
+    {publicPage(window.location.href, document.cookie) && <Analytics beforeSend={event => {
+      const url = publicPage(event.url, document.cookie);
+      return url ? { ...event, url } : null;
+    }} />}
     {!isOgRenderRoute && <PwaUpdateNotice />}
   </React.StrictMode>
 );
