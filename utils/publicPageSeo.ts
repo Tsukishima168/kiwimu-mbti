@@ -141,7 +141,7 @@ export const buildV2TypeFaqs = (fullType: string, title: string): Array<{ questi
     },
     {
       question: `${fullType} 對應的月島靈魂甜點買得到嗎？`,
-      answer: `對應品項於台南市安南區月島甜點（本原街一段97巷168號，電話 06 247 5468）門市與 shop.kiwimu.com 上架，季節品項以當週菜單為準，亦可透過 LINE@ @kiwimu 詢問。`,
+      answer: `對應品項於台南市安南區月島甜點（本原街一段97巷168號，電話 06-247-5468）門市與 shop.kiwimu.com 上架，季節品項以當週菜單為準，亦可透過 LINE@ @kiwimu 詢問。`,
     },
   ];
 };
