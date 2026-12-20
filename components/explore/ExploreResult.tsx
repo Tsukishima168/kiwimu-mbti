@@ -4,6 +4,7 @@ import { exploreV2PriceLine } from '../../utils/v2PromoCopy';
 import { ExplorePersonality } from '../../data/questions-explore';
 import { Language } from '../../contexts/LanguageContext';
 import { trackButtonClick } from '../../utils/analytics';
+import { recordMbtiResult } from '../../utils/attribution';
 import { getStateAsset } from '../../data/kiwimuVisualAssets';
 import KiwimuVisual from '../visuals/KiwimuVisual';
 
@@ -59,15 +60,16 @@ export default function ExploreResult({ language, mbtiType, suffix, personality,
   const fullType = `${mbtiType}-${suffix}`;
   const stateAsset = getStateAsset(personality.stateGroup);
   const v2ReportUrl = `/read/${fullType}?from=mbti_explore_result&source=v15_result`;
-  const passportUrl = 'https://passport.kiwimu.com/?screen=passport&tab=hub&from=mbti_explore_result';
+  const dessertMenuUrl = `https://map.kiwimu.com/menu?from=mbti_explore_result&mbti=${encodeURIComponent(fullType)}`;
+  const passportUrl = `https://passport.kiwimu.com/?screen=passport&tab=hub&from=mbti_explore_result&mbti=${encodeURIComponent(fullType)}`;
   const [shareBusy, setShareBusy] = useState(false);
   const [shareMessage, setShareMessage] = useState('');
   const [manualShare, setManualShare] = useState(false);
   const copy = {
-    zh: { failed: '無法自動分享，請複製下方連結。', shared: '已開啟分享。', v2: `試讀 ${fullType} 的 V2 報告`, passport: '回會員護照看今日任務', busy: '正在準備分享…' },
-    en: { failed: 'Sharing is unavailable. Copy the link below.', shared: 'Shared.', v2: `Preview the ${fullType} V2 report`, passport: 'See today’s tasks in Passport', busy: 'Preparing to share…' },
-    ja: { failed: '共有できませんでした。下のリンクをコピーしてください。', shared: '共有しました。', v2: `${fullType}のV2レポートを試し読み`, passport: '会員パスポートで今日のタスクを見る', busy: '共有を準備しています…' },
-    ko: { failed: '공유할 수 없습니다. 아래 링크를 복사해 주세요.', shared: '공유했습니다.', v2: `${fullType} V2 보고서 미리 보기`, passport: '회원 패스포트에서 오늘의 할 일 보기', busy: '공유 준비 중…' },
+    zh: { failed: '無法自動分享，請複製下方連結。', shared: '已開啟分享。', dessert: `看 ${fullType} 的靈魂甜點與菜單`, v2: `試讀 ${fullType} 的 V2 報告`, passport: '回會員護照看今日任務', busy: '正在準備分享…' },
+    en: { failed: 'Sharing is unavailable. Copy the link below.', shared: 'Shared.', dessert: `See ${fullType} soul dessert & menu`, v2: `Preview the ${fullType} V2 report`, passport: 'See today’s tasks in Passport', busy: 'Preparing to share…' },
+    ja: { failed: '共有できませんでした。下のリンクをコピーしてください。', shared: '共有しました。', dessert: `${fullType}のソウルスイーツとメニューを見る`, v2: `${fullType}のV2レポートを試し読み`, passport: '会員パスポートで今日のタスクを見る', busy: '共有を準備しています…' },
+    ko: { failed: '공유할 수 없습니다. 아래 링크를 복사해 주세요.', shared: '공유했습니다.', dessert: `${fullType} 소울 디저트와 메뉴 보기`, v2: `${fullType} V2 보고서 미리 보기`, passport: '회원 패스포트에서 오늘의 할 일 보기', busy: '공유 준비 중…' },
   }[language];
   const shareUrl = new URL('/explore', window.location.origin);
   shareUrl.searchParams.set('v', quizVersion.toLowerCase());
@@ -82,6 +84,7 @@ export default function ExploreResult({ language, mbtiType, suffix, personality,
           : "'Inter', sans-serif";
 
   useEffect(() => {
+    recordMbtiResult(fullType);
     const w = window as Window & { gtag?: (...args: unknown[]) => void };
     if (typeof w.gtag === 'function') {
       w.gtag('event', 'explore_complete', {
@@ -92,7 +95,7 @@ export default function ExploreResult({ language, mbtiType, suffix, personality,
         quiz_version: quizVersion,
       });
     }
-  }, []);
+  }, [fullType, mbtiType, personality.state, quizVersion, suffix]);
 
   const handleShare = async () => {
     if (shareBusy) return;
@@ -183,6 +186,9 @@ export default function ExploreResult({ language, mbtiType, suffix, personality,
           </button>
           {shareMessage ? <p role="status" style={{ fontSize: 14, lineHeight: 1.7, color: tk.ink }}>{shareMessage}</p> : null}
           {manualShare ? <a href={shareUrl.toString()} style={{ fontSize: 14, lineHeight: 1.7, overflowWrap: 'anywhere', color: tk.ink }}>{shareUrl.toString()}</a> : null}
+          <a href={dessertMenuUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackButtonClick('explore_result_to_dessert', 'explore_result', dessertMenuUrl)} style={{ display: 'block', padding: '16px 24px', background: tk.acid, border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 700, fontSize: 15, textDecoration: 'none', textAlign: 'center' as const }}>
+            {copy.dessert}
+          </a>
           <a href="/" onClick={() => trackButtonClick('explore_result_to_v1', 'explore_result', '/')} style={{ display: 'block', padding: '16px 24px', background: 'transparent', border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 600, fontSize: 14, textDecoration: 'none', textAlign: 'center' as const }}>
             {resultCopy.fullQuizButton}
           </a>
