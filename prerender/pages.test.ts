@@ -80,6 +80,10 @@ describe('prerendered public pages', () => {
       expect(typePage.full).toContain('"@type":"BreadcrumbList"');
       expect(typePage.full).toContain('"@type":"FAQPage"');
       expect(typePage.html).toContain(`${fullType} 常見問題`);
+      expect(typePage.html).toContain('@kiwimu');
+      for (const path of ['shop.kiwimu.com/', 'map.kiwimu.com/menu']) {
+        expect(typePage.html).toContain(`https://${path}?from=mbti_type_page&amp;mbti=${fullType.slice(0, 4)}`);
+      }
     }
   });
 
