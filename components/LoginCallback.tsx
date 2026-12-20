@@ -1,82 +1,89 @@
-
 import React, { useEffect, useState } from 'react';
-import { auth } from '../firebase';
-import { signInWithCustomToken } from 'firebase/auth';
+import { getAuthSupabaseClient, restoreAuthSessionFromUrl } from '../utils/supabaseAuthBridge';
+import { trackLoginCallback, trackLoginFailure } from '../utils/analytics';
+import { trackAction } from '../utils/userDataCollector';
+import { loginFailureMessage } from '../utils/loginFailureMessage';
 
-interface LoginCallbackProps {
-    onLoginSuccess: () => void;
-}
-
-const LoginCallback: React.FC<LoginCallbackProps> = ({ onLoginSuccess }) => {
-    const [status, setStatus] = useState('Processing LINE login...');
+/**
+ * Supabase OAuth callback handler.
+ * We explicitly exchange the PKCE code here so callback failures surface as
+ * real auth errors instead of a silent timeout.
+ */
+const LoginCallback: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        const processLogin = async () => {
-            const params = new URLSearchParams(window.location.search);
-            const code = params.get('code');
-            const state = params.get('state');
+        const supabase = getAuthSupabaseClient();
+        if (!supabase) {
+            setError(loginFailureMessage());
+            return;
+        }
 
-            if (!code) {
-                setError('No code found in URL');
+        let active = true;
+        const fail = (message: string) => {
+            if (!active) return;
+            trackLoginCallback('error', 'google', {
+                path: window.location.pathname,
+                error_message: message,
+            });
+            trackLoginFailure('google', message, {
+                path: window.location.pathname,
+                stage: 'callback',
+            });
+            trackAction('login_callback_error', {
+                provider: 'google',
+                path: window.location.pathname,
+                error: message,
+            });
+            setError(loginFailureMessage(message));
+        };
+
+        const finalize = async () => {
+            const restore = await restoreAuthSessionFromUrl();
+            if (restore.error) {
+                fail(restore.error);
                 return;
             }
 
-            try {
-                setStatus('Verifying with LINE...');
-
-                // Call our Vercel Serverless Function
-                const response = await fetch(`/api/line-auth?code=${code}`);
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(data.error || 'Failed to exchange token');
-                }
-
-                setStatus('Signing into Firebase...');
-                await signInWithCustomToken(auth, data.customToken);
-
-                // Login success
-                // Login success
-
-                // Log user to Google Sheets uses the user object from auth
-                const currentUser = auth.currentUser;
-                if (currentUser) {
-                    try {
-                        await fetch('/api/save-user', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                uid: currentUser.uid,
-                                email: currentUser.email, // Might be null for LINE flow depending on claims
-                                displayName: currentUser.displayName,
-                                method: 'line'
-                            })
-                        });
-                    } catch (logError) {
-                        console.error('Failed to log user', logError);
-                    }
-                }
-
-                onLoginSuccess();
-
-            } catch (err: any) {
-                console.error('LINE Login Error:', err);
-                setError(err.message || 'Login failed');
+            const { data, error: sessionError } = await supabase.auth.getSession();
+            if (sessionError) {
+                fail(sessionError.message);
+                return;
             }
+
+            if (!data.session) {
+                fail('登入逾時，請重新嘗試');
+                return;
+            }
+
+            trackLoginCallback('restored', 'google', {
+                path: window.location.pathname,
+                provider: data.session.user.app_metadata?.provider || 'google',
+            });
+            trackAction('login_callback_restored', {
+                provider: data.session.user.app_metadata?.provider || 'google',
+                path: window.location.pathname,
+            });
         };
 
-        processLogin();
-    }, [onLoginSuccess]);
+        void finalize();
+
+        return () => {
+            active = false;
+        };
+    }, []);
 
     if (error) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-screen bg-kiwi-bg p-6 text-center">
-                <div className="bg-white p-8 rounded-xl shadow-lg">
-                    <h2 className="text-xl font-bold text-red-600 mb-4">Login Failed</h2>
+            <div className="flex flex-col items-center justify-center min-h-screen bg-kiwi-paper p-6 text-center">
+                <div className="bg-white p-8 rounded-xl shadow-lg max-w-md">
+                    <h2 className="text-xl font-bold text-red-600 mb-4">登入失敗</h2>
                     <p className="text-gray-700 mb-6">{error}</p>
-                    <button onClick={() => window.location.href = '/'} className="px-4 py-2 bg-kiwi-green text-white rounded">
-                        Return to Home
+                    <button
+                        onClick={() => window.location.href = '/'}
+                        className="px-6 py-3 bg-kiwi-dark text-white rounded-lg font-medium hover:bg-black transition-all"
+                    >
+                        返回首頁
                     </button>
                 </div>
             </div>
@@ -84,9 +91,9 @@ const LoginCallback: React.FC<LoginCallbackProps> = ({ onLoginSuccess }) => {
     }
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-kiwi-bg">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-kiwi-paper">
             <div className="text-xl font-display tracking-widest animate-pulse">
-                {status}
+                登入中...
             </div>
         </div>
     );

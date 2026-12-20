@@ -1,5 +1,6 @@
 
 import { Question, MbtiResultData } from './types';
+import { KIWIMU_DESSERT_CATALOG, getIdentityAsset } from './data/kiwimuVisualAssets';
 
 export const QUESTIONS: Question[] = [
   // --- E vs I ---
@@ -299,7 +300,7 @@ export const QUESTIONS: Question[] = [
     imageUrl: "https://picsum.photos/seed/pendulum_swing/800/400",
     dimensionPair: 'JP',
     options: [
-      { label: "懸著不決會讓我焦慮，營願快點拍板結果再調整。", value: 'J' },
+      { label: "懸著不決會讓我焦慮，寧願快點拍板結果再調整。", value: 'J' },
       { label: "能多留幾個選項就多留幾個，不到最後一刻不想把話說死。", value: 'P' }
     ]
   },
@@ -392,8 +393,8 @@ export const QUESTIONS: Question[] = [
     imageUrl: "https://picsum.photos/seed/foggy_mountain_path/800/400",
     dimensionPair: 'AT',
     options: [
-      { label: "倾向先樂觀看待：「真的發生再說，到時候再處理。」", value: 'A' },
-      { label: "會先在腦中演一輪最糟的劇本，預預想各種備案。", value: 'Turbulent' }
+      { label: "傾向先樂觀看待：「真的發生再說，到時候再處理。」", value: 'A' },
+      { label: "會先在腦中演一輪最糟的劇本，預想各種備案。", value: 'Turbulent' }
     ]
   },
   {
@@ -446,44 +447,17 @@ export const DIMENSION_EXPLANATIONS = [
   }
 ];
 
-const MBTI_IMAGE_MAP: Record<string, string> = {
-  INTJ: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438026/mbti_INTJ_sitgas.png",
-  INTP: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438026/mbti_INTP_n89sv2.png",
-  ENTJ: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438025/mbti_ENTJ_jrtdic.png",
-  ENTP: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438025/mbti_ENTP_iikzmh.png",
-  INFJ: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438024/mbti_INFJ_fvjxy5.png",
-  INFP: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438023/mbti_INFP_j2qekb.png",
-  ENFJ: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438023/mbti_ENFJ_fdpmlb.png",
-  ENFP: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438022/mbti_ENFP_dcbmdx.png",
-  ISTJ: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438022/mbti_ISTJ_m3uc4m.png",
-  ISFJ: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438021/mbti_ISFJ_zjjqq6.png",
-  ESTJ: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438021/mbti_ESTJ_r8crof.png",
-  ESFJ: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438021/mbti_ESFJ_jzjd3v.png",
-  ISTP: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438020/mbti_ISTP_ajlimj.png",
-  ISFP: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438020/mbti_ISFP_xdgb6x.png",
-  ESTP: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438020/mbti_ESTP_rfs53m.png",
-  ESFP: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438020/mbti_ESFP_hsuas1.png",
+/** 角色插畫背後色塊：依網路上最常見的四象限分類（NT / NF / SJ / SP） */
+export const MBTI_BG_COLORS: Record<string, string> = {
+  INTJ: "#F3E5F5", INTP: "#F3E5F5", ENTJ: "#F3E5F5", ENTP: "#F3E5F5",
+  INFJ: "#E8F5E9", INFP: "#E8F5E9", ENFJ: "#E8F5E9", ENFP: "#E8F5E9",
+  ISTJ: "#E3F2FD", ISFJ: "#E3F2FD", ESTJ: "#E3F2FD", ESFJ: "#E3F2FD",
+  ISTP: "#FFF3E0", ISFP: "#FFF3E0", ESTP: "#FFF3E0", ESFP: "#FFF3E0",
 };
 
-// 請將以下的 Placeholder URL 替換成您實際的圖片網址
-const DESSERT_IMAGES: Record<string, string> = {
-  BASQUE_CLASSIC: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866456/BASQUE_CLASSIC_c6fb92.webp",
-  MILLE_CREPE_LEMON: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866456/MILLE_CREPE_LEMON_dcxrgr.webp",
-  TIRAMISU_BAILEYS: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866456/TIRAMISU_BAILEYS_vkzkxr.webp",
-  TIRAMISU_YUZU: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866456/TIRAMISU_YUZU_pu1r82.webp",
-  BASQUE_TEA: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866455/BASQUE_TEA_izkwws.webp",
-  CHIFFON_HOKKAIDO: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866455/CHIFFON_HOKKAIDO_kff8rv.webp",
-  CHIFFON_LEMON: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866455/CHIFFON_LEMON_ppn6t3.webp",
-  MILLE_CREPE_STRAWBERRY: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866455/MILLE_CREPE_STRAWBERRY_s6bf22.webp",
-  MILLE_CREPE_CLASSIC: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866454/MILLE_CREPE_CLASSIC_ofjcvq.webp",
-  PUDDING_CLASSIC: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866453/PUDDING_CLASSIC_fm8hng.webp",
-  BASQUE_SALTED_EGG: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866453/BASQUE_SALTED_EGG_cwc3ah.webp",
-  CHIFFON_BERRY: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866454/CHIFFON_BERRY_wlmqgd.webp",
-  TIRAMISU_CLASSIC: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866454/TIRAMISU_CLASSIC_puzwyg.webp",
-  TIRAMISU_MATCHA: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866453/TIRAMISU_MATCHA_wz4qxo.webp",
-  MILLE_CREPE_CHOCO: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866454/MILLE_CREPE_CHOCO_dtlgov.webp",
-  CHIFFON_FRUIT: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1767866453/CHIFFON_FRUIT_fswhqh.webp",
-};
+const DESSERT_IMAGES = Object.fromEntries(
+  Object.entries(KIWIMU_DESSERT_CATALOG).map(([id, asset]) => [id, asset.src]),
+) as Record<keyof typeof KIWIMU_DESSERT_CATALOG, string>;
 
 // A/T Variant Map to create 32 distinct personalities
 const VARIANT_NUANCES: Record<string, { A: string; T: string }> = {
@@ -554,7 +528,7 @@ const VARIANT_NUANCES: Record<string, { A: string; T: string }> = {
 };
 
 export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResultData => {
-  const characterImageUrl = MBTI_IMAGE_MAP[type] || `https://picsum.photos/seed/mbti_${type}/800/1000`;
+  const characterImageUrl = getIdentityAsset(type)?.src || `https://picsum.photos/seed/mbti_${type}/800/1000`;
 
   const getBgColor = (t: string) => {
     if (['INTJ', 'INTP', 'ENTJ', 'ENTP'].includes(t)) return '#F3E5F5';
@@ -587,7 +561,7 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
       characterImage: characterImageUrl, dessert: { name: "北海道經典巴斯克", description: "極致的濃度直達靈魂核心，理智與感官的完美角力。", imageUrl: DESSERT_IMAGES.BASQUE_CLASSIC, ctaLink: "https://linktr.ee/moon_moon_dessert" }
     },
     "INTP": {
-      id: "INTP", title: "邏輯解構者", summary: "沈迷於宇宙奧秘的思考者，腦洞無邊無際。", quote: "「比起答案，我更喜歡那些無解的問題。」", keywords: ["好奇", "邏輯", "解構", "真理"], bgColor: getBgColor("INTP"),
+      id: "INTP", title: "邏輯解構者", summary: "沉迷於宇宙奧秘的思考者，腦洞無邊無際。", quote: "「比起答案，我更喜歡那些無解的問題。」", keywords: ["好奇", "邏輯", "解構", "真理"], bgColor: getBgColor("INTP"),
       coreAnalysis: "你是思想的遊牧民族。你的大腦24小時都在運作，試圖找出萬物背後的原理。你不在乎世俗的成功標準，只在乎思維是否足夠清晰、邏輯是否足夠優美。你常被認為活在自己的世界裡，但那是因為你的世界比現實更有趣。",
       dimensionAnalysis: { EI: "內向 (I) 讓你專注於內在邏輯。", SN: "直覺 (N) 讓你看到抽象關聯。", TF: "思考 (T) 是你唯一的準則。", JP: "感知 (P) 讓你保持開放與靈活。", AT: "對自我懷疑的處理機制。" },
       strengths: ["分析能力", "創新思維", "客觀公正", "學習力強"],
@@ -600,16 +574,16 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
       relationships: {
         style: "理性的浪漫。喜歡能和你進行智力辯論的伴侶，對於過度情緒化的關係感到棘手。",
         strengths: "你很真實，不玩心理遊戲。在關係中你給予伴侶極大的自由空間，並總是能提供獨特的觀點。",
-        advice: "你的沈默常被誤解為冷漠。試著用語言表達你的感受，即使這對你來說很彆扭。情感邏輯和數學邏輯是不一樣的。"
+        advice: "你的沉默常被誤解為冷漠。試著用語言表達你的感受，即使這對你來說很彆扭。情感邏輯和數學邏輯是不一樣的。"
       },
       socialStyle: "在感興趣的話題上滔滔不絕，其他時間隱形。", growthAdvice: "試著與現實世界建立一點連結，哪怕只是從整理房間開始。",
       soulQuestions: ["你是否用「邏輯」作為擋箭牌，來逃避處理混亂的情感？", "如果真理會傷害到你愛的人，你還會堅持說出來嗎？", "你活在腦中很久了，要不要出來曬曬太陽？"],
-      characterImage: characterImageUrl, dessert: { name: "檸檬柚子千層", description: "結構細膩且層次分明，在深度思考中尋求一絲清亮。", imageUrl: DESSERT_IMAGES.MILLE_CREPE_LEMON, ctaLink: "https://linktr.ee/moon_moon_dessert" }
+      characterImage: characterImageUrl, dessert: { name: "檸檬柚子千層蛋糕", description: "結構細膩且層次分明，在深度思考中尋求一絲清亮。", imageUrl: DESSERT_IMAGES.MILLE_CREPE_LEMON, ctaLink: "https://linktr.ee/moon_moon_dessert" }
     },
     "ENTJ": {
       id: "ENTJ", title: "天生指揮官", summary: "你是天生的統帥。擁有宏大的願景與鐵一般的意志。", quote: "「不可能這個詞，只存在於愚人的字典裡。」", keywords: ["野心", "戰略", "果斷", "權力"], bgColor: getBgColor("ENTJ"),
       coreAnalysis: "你是天生的領袖。在大腦中，一切事物都被轉化為實現目標的資源。你對低效與混亂有著天然的厭惡，總是渴望在充滿挑戰的環境中建立秩序。你不僅看見森林，你還規劃了整座森林的採伐與重生路徑。",
-      dimensionAnalysis: { EI: "外向 (E) 賦予你奪取主導權的衝動。", SN: "直覺 (N) 是你的長遠戰略指南。", TF: "思考 (T) 是你最強大的武器。", JP: "判斷 (J) 讓你的決策果斷如雷。", AT: "身份維度影響你對壓力的耐受度。" },
+      dimensionAnalysis: { EI: "外向 (E) 賦予你奪取主導權的衝動。", SN: "直覺 (N) 是你的長遠戰略指南。", TF: "思考 (T) 是你最強大的武器。", JP: "判斷 (J) 讓你的決策果斷如雷。", AT: "身分維度影響你對壓力的耐受度。" },
       strengths: ["決策力", "戰略", "自信", "效率"],
       blindSpots: ["冷酷", "傲慢", "缺乏耐心", "忽視情感"],
       career: {
@@ -622,7 +596,7 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
         strengths: "你對關係有明確的規劃，願意投入資源讓彼此的生活更好。你是伴侶最堅強的靠山，沒有什麼難題是你無法解決的。",
         advice: "不要把伴侶當成下屬。在工作上你需要贏，但在感情中你需要愛。試著展現你的脆弱，這不會削弱你的力量，反而會增加你的魅力。"
       },
-      socialStyle: "強勢且直接。討厭浪費時間的閒聊。", growthAdvice: "學會聆聽沈默的聲音，那裡藏著你忽略的情感細節。",
+      socialStyle: "強勢且直接。討厭浪費時間的閒聊。", growthAdvice: "學會聆聽沉默的聲音，那裡藏著你忽略的情感細節。",
       soulQuestions: ["你征服了世界，然後呢？", "如果愛意味著必須示弱，你還敢愛嗎？", "你是否把「效率」看得比「人性」更重要？"],
       characterImage: characterImageUrl, dessert: { name: "奶酒提拉米蘇", description: "微醺的權力展演，苦甜之間盡是掌控局勢的餘韻。", imageUrl: DESSERT_IMAGES.TIRAMISU_BAILEYS, ctaLink: "https://linktr.ee/moon_moon_dessert" }
     },
@@ -665,7 +639,7 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
       },
       socialStyle: "溫和但有距離感，只對少數人敞開。", growthAdvice: "接受這世界的不完美，包括你自己在內，完美主義是你的牢籠。",
       soulQuestions: ["你總是在照顧別人的情緒，但上一次你真正被「接住」是什麼時候？", "你的孤獨感，是因為沒人懂你，還是因為你關上了門不讓人進來？", "如果這世界不需要被拯救，你的人生目標會變成什麼？"],
-      characterImage: characterImageUrl, dessert: { name: "茶香巴斯克", description: "沈穩的茶韻撫平外界的嘈雜，帶你潛入最深的內在宇宙。", imageUrl: DESSERT_IMAGES.BASQUE_TEA, ctaLink: "https://linktr.ee/moon_moon_dessert" }
+      characterImage: characterImageUrl, dessert: { name: "蜜香紅茶千層", description: "茶香在每一層奶霜之間靜靜流淌。你不是那種喧嘩的人——你是讓人回家後才想起來的那道餘韻。", imageUrl: DESSERT_IMAGES.MILLE_CREPE_LEMON, ctaLink: "https://linktr.ee/moon_moon_dessert" }
     },
     "INFP": {
       id: "INFP", title: "治癒系詩人", summary: "溫柔的理想主義者，內心藏著整座宇宙。", quote: "「即使在陰溝裡，我也在仰望星空。」", keywords: ["夢幻", "真誠", "共情", "自由"], bgColor: getBgColor("INFP"),
@@ -675,7 +649,7 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
       blindSpots: ["不切實際", "容易受傷", "缺乏執行力", "逃避衝突"],
       career: {
         style: "你需要創意與自由，無法忍受官僚與僵化的體制。工作必須符合你的個人價值觀。",
-        advice: "你的熱情來得快去得也快，容易陷入「想得太多，做得太少」的循環。試著建立微小的日常紀律，讓靈感能夠落地。不要因為職場的現實面而感到幻滅，學習在不完美的一環境中守護你的初心，而不是逃避。",
+        advice: "你的熱情來得快去得也快，容易陷入「想得太多，做得太少」的循環。試著建立微小的日常紀律，讓靈感能夠落地。不要因為職場的現實面而感到幻滅，學習在不完美的環境中守護你的初心，而不是逃避。",
         suitableJobs: ["作家", "藝術家", "心理學家", "編輯"]
       },
       relationships: {
@@ -685,7 +659,7 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
       },
       socialStyle: "安靜的觀察者，熟了之後是瘋子。", growthAdvice: "不要等到感覺對了才行動，行動會帶來感覺。",
       soulQuestions: ["你愛的是這個人，還是你想像中愛情的樣子？", "如果不逃避衝突，最壞的結果真的是世界末日嗎？", "你的善良是否有底線？"],
-      characterImage: characterImageUrl, dessert: { name: "北海道十勝戚風", description: "輕盈柔軟的著陸點，在銳利的世界裡提供一場溫柔的安放。", imageUrl: DESSERT_IMAGES.CHIFFON_HOKKAIDO, ctaLink: "https://linktr.ee/moon_moon_dessert" }
+      characterImage: characterImageUrl, dessert: { name: "焦糖烤布丁戚風", description: "輕盈的蛋糕體裡藏著一顆焦糖的溫熱核心。你溫柔得像雲，卻比所有人都更真實地活著。", imageUrl: DESSERT_IMAGES.CHIFFON_BERRY, ctaLink: "https://linktr.ee/moon_moon_dessert" }
     },
     "ENFJ": {
       id: "ENFJ", title: "光輝導師", summary: "天生的導師與激勵者，散發溫暖的光芒。", quote: "「你的潛力，是我最想守護的寶藏。」", keywords: ["熱情", "領導", "利他", "影響"], bgColor: getBgColor("ENFJ"),
@@ -705,7 +679,7 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
       },
       socialStyle: "社交場合的黏合劑，照顧到每一個人。", growthAdvice: "花點時間獨處，問問自己：如果沒有觀眾，你還是誰？",
       soulQuestions: ["你總是拯救別人，但誰來拯救你？", "當你脫下這層光鮮亮麗的外衣，你喜歡裡面的自己嗎？", "你是否在用「幫助別人」來逃避面對自己的空虛？"],
-      characterImage: characterImageUrl, dessert: { name: "檸檬蘋果戚風", description: "明亮如陽光的清新力量，溫暖並照亮每一個被遺忘的角落。", imageUrl: DESSERT_IMAGES.CHIFFON_LEMON, ctaLink: "https://linktr.ee/moon_moon_dessert" }
+      characterImage: characterImageUrl, dessert: { name: "摩卡焦糖提拉米蘇", description: "Tiramisu 在義大利文是「帶我向上」。你天生就是那個讓人感到被托舉的存在。摩卡的深沉，是你給予的溫度。", imageUrl: DESSERT_IMAGES.TIRAMISU_BAILEYS, ctaLink: "https://linktr.ee/moon_moon_dessert" }
     },
     "ENFP": {
       id: "ENFP", title: "熱血追夢人", summary: "充滿熱情的可能性探險家，永遠在追逐新奇。", quote: "「生活要麼是一場大膽的冒險，要麼什麼都不是。」", keywords: ["活力", "創意", "連結", "自由"], bgColor: getBgColor("ENFP"),
@@ -725,11 +699,11 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
       },
       socialStyle: "派對的靈魂人物，人來瘋。", growthAdvice: "學會拒絕，你的能量是有限的；學會停留，深度需要時間累積。",
       soulQuestions: ["你換了這麼多方向，究竟是在追尋夢想，還是在逃避困難？", "如果熱情退去，你還願意承諾堅持到底嗎？", "你總是激勵別人，但誰來激勵你？"],
-      characterImage: characterImageUrl, dessert: { name: "草莓莓果千層", description: "層次繽紛且富有生命力，裝滿奇奇怪怪且閃亮的靈感碎片。", imageUrl: DESSERT_IMAGES.MILLE_CREPE_STRAWBERRY, ctaLink: "https://linktr.ee/moon_moon_dessert" }
+      characterImage: characterImageUrl, dessert: { name: "十勝水果派對千層", description: "層次繽紛且富有生命力，裝滿奇奇怪怪且閃亮的靈感碎片。", imageUrl: DESSERT_IMAGES.MILLE_CREPE_STRAWBERRY, ctaLink: "https://linktr.ee/moon_moon_dessert" }
     },
     // --- 守護者 (Sentinels) ---
     "ISTJ": {
-      id: "ISTJ", title: "守序捍衛者", summary: "可靠現實的基石，維護秩序的沈默守護者。", quote: "「承諾就是契約，事實勝於雄辯。」", keywords: ["責任", "細節", "傳統", "秩序"], bgColor: getBgColor("ISTJ"),
+      id: "ISTJ", title: "守序捍衛者", summary: "可靠現實的基石，維護秩序的沉默守護者。", quote: "「承諾就是契約，事實勝於雄辯。」", keywords: ["責任", "細節", "傳統", "秩序"], bgColor: getBgColor("ISTJ"),
       coreAnalysis: "你是社會的基石。你誠實、直接、盡忠職守。你相信事實、數據與經過驗證的方法，而不是空泛的理論。你做事井井有條，對細節有著驚人的記憶力。你不喜歡變動，因為那代表著不可控的風險。",
       dimensionAnalysis: { EI: "內向 (I) 讓你專注內在標準。", SN: "實感 (S) 讓你腳踏實地。", TF: "思考 (T) 讓你客觀公正。", JP: "判斷 (J) 讓你計畫周全。", AT: "對責任的焦慮感。" },
       strengths: ["誠實", "負責", "細心", "遵守規範"],
@@ -823,7 +797,7 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
       relationships: {
         style: "需要大量空間。不喜歡黏膩與過多的情感交流，喜歡一起並肩作戰或體驗活動。",
         strengths: "你不黏人，尊重伴侶的隱私，並且總能在危機時刻挺身而出解決問題。你的愛表現在行動上，而非言語。",
-        advice: "不要把「需要空間」當作逃避溝通的藉口。伴侶無法讀懂你的沈默，偶爾的主動關心能避免讓對方感到被冷落。"
+        advice: "不要把「需要空間」當作逃避溝通的藉口。伴侶無法讀懂你的沉默，偶爾的主動關心能避免讓對方感到被冷落。"
       },
       socialStyle: "極簡社交，廢話耐受度低。", growthAdvice: "試著敞開心扉，情感的交會能帶來驚喜；不要用「理性」來逃避感受。",
       soulQuestions: ["你總是修得好東西，但你修得好關係嗎？", "你追求的自由，是真正的自由，還是只是不想承擔責任？", "如果這一次不能重來，你會更謹慎還是更瘋狂？"],
@@ -885,9 +859,9 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
         strengths: "你非常大方且熱情，總是不遺餘力地讓伴侶開心。你是最佳的玩伴，也是最溫暖的安慰者。",
         advice: "不要只聽好聽話，也試著去聽聽伴侶的逆耳忠言。當困難來臨時，不要選擇忽視，一起面對問題會讓關係更緊密。"
       },
-      socialStyle: "我在哪裡，哪裡就是派對。", growthAdvice: "表面光鮮亮麗很好，但內在的厚度能讓你走得更遠；深度不代表沈重，而是根基。",
+      socialStyle: "我在哪裡，哪裡就是派對。", growthAdvice: "表面光鮮亮麗很好，但內在的厚度能讓你走得更遠；深度不代表沉重，而是根基。",
       soulQuestions: ["當派對結束，人群散去，你能面對孤獨嗎？", "你追求物質的享受，是在填補內心的什麼空洞？", "如果這輩子只能專注做一件事，那會是什麼？"],
-      characterImage: characterImageUrl, dessert: { name: "綜合水果戚風", description: "點亮全場的色彩盛宴，將每一刻都轉化為永恆的快樂慶典。", imageUrl: DESSERT_IMAGES.CHIFFON_FRUIT, ctaLink: "https://linktr.ee/moon_moon_dessert" }
+      characterImage: characterImageUrl, dessert: { name: "檸檬巴斯克", description: "帶著焦糖外殼登場，酸亮得不留退路。你不需要宣告自己來了——整個場域早已感受到你的存在。", imageUrl: DESSERT_IMAGES.BASQUE_CLASSIC, ctaLink: "https://linktr.ee/moon_moon_dessert" }
     },
     "DEFAULT": {
       id: type, title: "邊界探索者", summary: "在黑白之間探索無限可能的適應者。", quote: "「在黑白之間，你看見了無限的灰階。」", keywords: ["適應", "多面", "潛力", "流動"], bgColor: getBgColor(type),
@@ -895,7 +869,7 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
       dimensionAnalysis: {
         EI: "在獨處與社交之間尋找平衡。", SN: "既看見了樹木，也看見了森林。", TF: "理智與感性交織運作。", JP: "擁有原則，但也懂得隨遇而安。", AT: "在變動中重塑自我。"
       },
-      strengths: ["強大的環境適應力", "快速學習能力", "高度的心理韌性"], blindSpots: ["偶爾陷入身份認同的迷惘"],
+      strengths: ["強大的環境適應力", "快速學習能力", "高度的心理韌性"], blindSpots: ["偶爾陷入身分認同的迷惘"],
       career: { style: "靈活多樣的工作型態。", advice: "找到你的核心錨點，別讓流動變成了漂流。", suitableJobs: ["顧問", "自由職業者", "產品經理"] },
       relationships: { style: "追求動態平衡的伴侶關係。", strengths: "極強的包容力與寬容度。", advice: "學習定義你的「核心底線」。" },
       socialStyle: "視情況調整社交模式。", growthAdvice: "擁抱複雜性，你不需要急著定義自己。",
@@ -918,4 +892,23 @@ export const getResultData = (type: string, variant: 'A' | 'T' = 'A'): MbtiResul
   }
 
   return baseData;
+};
+
+export const SOUL_ANCHOR_MAP: Record<string, any> = {
+  INTJ: { name: "北海道經典巴斯克", series: "巴斯克", quad: "經典", alt: ["檸檬巴斯克", "鹹蛋黃巴斯克"], drinkA: "美式咖啡", drinkT: "經典拿鐵", hook: "極致的濃度直達靈魂核心，是理智與感官的完美角力。", hookEn: "An intense depth that reaches the soul's core — the perfect duel between logic and sensation.", hookJa: "魂の核心に直接届く究極の濃厚さ——理性と感覚の完璧な対峙。", hookKo: "영혼의 핵심을 꿰뚫는 극도의 깊이 — 이성과 감각의 완벽한 대결." },
+  INTP: { name: "檸檬柚子千層蛋糕", series: "千層", quad: "亮色", alt: ["蜜香紅茶千層", "十勝水果派對千層"], drinkA: "日本柚子美式", drinkT: "薄荷茶", hook: "結構細膩且層次分明，適合在深度思考中尋求一絲清亮。", hookEn: "Delicately structured and luminously layered — a clear note of brightness in deep thought.", hookJa: "繊細な構造と鮮やかな層——深い思索の中にある一筋の清明さ。", hookKo: "섬세한 구조와 선명한 층 — 깊은 사유 속 한 줄기 청명함." },
+  ENTJ: { name: "奶酒提拉米蘇", series: "提拉米蘇", quad: "深色", alt: ["經典提拉米蘇", "抹茶提拉米蘇"], drinkA: "美式咖啡", drinkT: "焙茶拿鐵", hook: "微醺的權力展演，苦甜之間盡是掌控局勢的餘韻。", hookEn: "A mildly intoxicating exercise of power — the lingering aftertaste of commanding the moment.", hookJa: "ほろ酔いの権力のパフォーマンス——苦甘の間に漂う、場を制した余韻。", hookKo: "은근하게 취하는 권력의 연출 — 쓰고 달콤한 사이에 남는 상황을 장악한 여운." },
+  ENTP: { name: "柚子蘋果提拉米蘇", series: "提拉米蘇", quad: "亮色", alt: ["奶酒提拉米蘇", "抹茶提拉米蘇"], drinkA: "日本柚子美式", drinkT: "烤布丁拿鐵", hook: "打破常規的驚喜風味，在每一次味覺挑戰中看見邊界。", hookEn: "Rule-breaking flavors that surprise — pushing every boundary with each provocative bite.", hookJa: "常識を覆す驚きの風味——味覚への挑戦ごとに、限界が見えてくる。", hookKo: "규칙을 깨는 놀라운 맛 — 매번의 도전에서 경계를 발견한다." },
+  INFJ: { name: "蜜香紅茶千層", series: "千層", quad: "深色", alt: ["檸檬柚子千層蛋糕", "經典十勝原味千層"], drinkA: "博士茶", drinkT: "抹茶拿鐵", hook: "茶香靜靜滲入每一層，你是讓人回家後才想起來的那道餘韻。", hookEn: "Tea quietly seeps through every layer — you're the kind of person people only remember on the way home.", hookJa: "茶の香りがそっと各層に染み渡る——あなたは、帰り道でふと思い出されるような存在。", hookKo: "차향이 조용히 모든 층에 스며든다 — 당신은 집에 돌아가는 길에야 비로소 떠오르는 그런 사람." },
+  INFP: { name: "焦糖烤布丁戚風", series: "戚風", quad: "暖色", alt: ["莓果戚風蛋糕", "經典十勝原味千層"], drinkA: "博士茶", drinkT: "花草茶", hook: "輕盈如詩，焦糖的溫熱藏在柔軟深處，是你內心最真實的那份溫柔。", hookEn: "Light as a poem, with caramel warmth hidden in the soft depth — the truest tenderness at your core.", hookJa: "詩のように軽やかで、柔らかな深みに焦げ糖の温かさが宿る——あなたの内側にある、最も真実の優しさ。", hookKo: "시처럼 가볍고, 부드러운 깊이에 감춰진 캐러멜의 온기 — 당신 마음속 가장 진실한 온도." },
+  ENFJ: { name: "摩卡焦糖提拉米蘇", series: "提拉米蘇", quad: "深色", alt: ["奶酒提拉米蘇", "柚子蘋果提拉米蘇"], drinkA: "美式咖啡", drinkT: "焙茶拿鐵", hook: "提拉米蘇的義文是「帶我向上」——你天生就是讓人感到被托舉的引力核心。", hookEn: "Tiramisu means \"lift me up\" in Italian — you are the gravity that pulls people upward.", hookJa: "ティラミスのイタリア語は「私を持ち上げて」——あなたは生まれながらに、人を上へ引き上げる引力の核心。", hookKo: "티라미수는 이탈리아어로 '나를 끌어올려줘' — 당신은 태어날 때부터 사람들을 위로 끌어올리는 인력의 중심." },
+  ENFP: { name: "十勝水果派對千層", series: "千層", quad: "果香", alt: ["檸檬柚子千層蛋糕", "蜜香紅茶千層"], drinkA: "日本柚子美式", drinkT: "花草茶", hook: "層次繽紛且富有生命力，裝滿奇奇怪怪且閃亮的靈感碎片。", hookEn: "Layers alive with color and vitality — bursting with strange, shimmering sparks of inspiration.", hookJa: "色彩豊かな層が命を宿し、奇妙で輝くインスピレーションの欠片で満たされている。", hookKo: "색채와 생명력으로 가득 찬 층 — 기묘하고 반짝이는 영감의 파편들로 넘쳐난다." },
+  ISTJ: { name: "經典十勝原味千層", series: "千層", quad: "經典", alt: ["巧克力布朗尼千層", "蜜香紅茶千層"], drinkA: "美式咖啡", drinkT: "經典拿鐵", hook: "結構的絕對精準與對承諾的執著，最值得信賴的味覺基石。", hookEn: "Absolute structural precision and an unwavering commitment — the most trustworthy cornerstone of taste.", hookJa: "絶対的な構造の精度と約束への執着——最も信頼できる味覚の礎。", hookKo: "절대적인 구조의 정밀함과 약속에 대한 집착 — 가장 신뢰할 수 있는 미각의 초석." },
+  ISFJ: { name: "經典烤布丁", series: "單品", quad: "經典", alt: ["本口味目前為最佳配對"], drinkA: "蕎麥茶", drinkT: "烤布丁拿鐵", hook: "安全感的終極錨點，最純粹、最直接的溫柔安撫與回歸。", hookEn: "The ultimate anchor of comfort — pure, direct, and gently drawing you back to what matters.", hookJa: "安心感の究極のアンカーポイント——最も純粋でシンプルな、やさしい慰めと帰還。", hookKo: "안정감의 궁극적인 닻 — 가장 순수하고 직접적인 따뜻한 위로와 귀환." },
+  ESTJ: { name: "鹹蛋黃巴斯克", series: "巴斯克", quad: "深色", alt: ["北海道經典巴斯克", "檸檬巴斯克"], drinkA: "美式咖啡", drinkT: "焙茶拿鐵", hook: "鋼鐵意志與濃郁核心的結合，穩健中帶有不容忽視的力量。", hookEn: "Iron will fused with a rich core — steady strength that refuses to be overlooked.", hookJa: "鋼鉄の意志と濃厚なコアの融合——無視できない力を内包した、安定感。", hookKo: "강철 의지와 풍부한 핵심의 결합 — 무시할 수 없는 힘을 품은 안정감." },
+  ESFJ: { name: "莓果戚風蛋糕", series: "戚風", quad: "果香", alt: ["焦糖烤布丁戚風", "蜜香紅茶千層"], drinkA: "日本柚子美式", drinkT: "經典拿鐵", hook: "溫和友善的包覆感，與摯愛分享這份純粹快樂的本質。", hookEn: "Warm and gently enveloping — sharing pure, simple joy with those who matter most.", hookJa: "温かく友好的な包み込む感覚——大切な人と分かち合う純粋な喜びの本質。", hookKo: "따뜻하고 친근한 포근함 — 소중한 사람과 나누는 순수한 행복의 본질." },
+  ISTP: { name: "經典提拉米蘇", series: "提拉米蘇", quad: "經典", alt: ["抹茶提拉米蘇", "柚子蘋果提拉米蘇"], drinkA: "美式咖啡", drinkT: "焙茶拿鐵", hook: "冷靜大膽的口感平衡，無需多言的硬派實力展現。", hookEn: "A cool, bold balance of flavor — quiet competence that needs no announcement.", hookJa: "冷静で大胆な味わいのバランス——多言を要しない、硬派な実力の表れ。", hookKo: "냉철하고 대담한 맛의 균형 — 굳이 말하지 않아도 드러나는 묵직한 실력." },
+  ISFP: { name: "抹茶提拉米蘇", series: "提拉米蘇", quad: "深色", alt: ["經典提拉米蘇", "奶酒提拉米蘇"], drinkA: "日本柚子美式", drinkT: "花草茶", hook: "細膩美感的微苦回甘，用最溫柔的方式對抗世界的喧囂。", hookEn: "A delicately beautiful bittersweet finish — the gentlest resistance to the world's noise.", hookJa: "繊細な美意識が生む微かな苦みと甘みの余韻——最もやさしい方法で、世界の喧騒に抗う。", hookKo: "섬세한 미감의 은은한 쓴맛과 단맛 — 세상의 소음에 가장 부드럽게 맞서는 방식." },
+  ESTP: { name: "巧克力布朗尼千層", series: "千層", quad: "深色", alt: ["經典十勝原味千層", "蜜香紅茶千層"], drinkA: "西西里美式", drinkT: "焙茶拿鐵", hook: "極致感官的爆發體驗，追求速度與最直白的生命熱情。", hookEn: "A full-throttle sensory explosion — speed, intensity, and the most unfiltered passion for living.", hookJa: "感覚の極限への爆発的な体験——スピードと、最も率直な生への情熱の追求。", hookKo: "극도의 감각적 폭발 — 속도와 가장 직접적인 삶의 열정을 추구한다." },
+  ESFP: { name: "檸檬巴斯克", series: "巴斯克", quad: "亮色", alt: ["北海道經典巴斯克", "鹹蛋黃巴斯克"], drinkA: "日本柚子美式", drinkT: "烤布丁拿鐵", hook: "帶著焦糖外殼登場，酸亮得不留退路——你出現的地方，就是全場最亮的角落。", hookEn: "Entering with a caramelized crust and a bold lemon punch — wherever you show up, that's the brightest spot in the room.", hookJa: "焦げ糖の外殻を纏い、酸っぱく鮮やかに颯爽と登場——あなたがいるところが、会場で最も輝く角。", hookKo: "캐러멜 외피를 두르고 새콤하게 등장하는 당신 — 당신이 있는 곳이 바로 그 공간에서 가장 빛나는 구석." }
 };

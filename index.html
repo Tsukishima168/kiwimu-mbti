@@ -3,60 +3,204 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kiwimu MBTI Lab V2 | 深度人格分析與靈魂甜點</title>
-  <meta name="description" content="Kiwimu MBTI Lab V2 - 探索你的真實性格，發現專屬於你的靈魂甜點。">
-  <!-- DEPLOY_ID: 20260108-2315 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>免費 MBTI 測驗｜16 型人格 × 靈魂甜點｜Kiwimu × 月島甜點</title>
+  <meta name="description" content="免費 Kiwimu MBTI 測驗：40 題找到你的 16 型人格、A/T 變體、靈魂甜點與情緒敘事。月島甜點 × MoonType MBTI 獨家，繁中／英／日／韓四語，付費可解鎖 V2 Z 世代深度報告。">
+  <meta name="keywords" content="免費 MBTI 測驗, MBTI 免費, 免費 16 型人格測驗, MBTI 測驗 中文, MBTI 線上測驗, MBTI, 16 型人格, MoonType MBTI, 月島 MBTI, Kiwimu, 月島甜點, 靈魂甜點, A 型 T 型, Z 世代 MBTI">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="google-site-verification" content="2RFBMYJ30DsIGKJ9nRS1286s4lbJNFMOsK7s_QDQhSs">
+
+  <!-- 地理標記 -->
+  <meta name="geo.placename" content="台南市安南區本原街一段97巷168號">
+  <meta name="geo.region" content="TW-TN">
+  <meta name="geo.position" content="23.0473181;120.1987003">
+  <meta name="ICBM" content="23.0473181, 120.1987003">
+
+  <!-- 品牌相關 -->
+  <meta name="application-name" content="Kiwimu MBTI 人格測驗">
+  <meta name="apple-mobile-web-app-title" content="Kiwimu MBTI">
+  <meta name="author" content="Moon Moon 月島甜點">
+  <meta name="copyright" content="Moon Moon 月島甜點">
+  <meta property="og:site_name" content="Kiwimu | Moon Moon 月島甜點">
+
+  <!-- 避免誤判 -->
+  <meta name="clarification" content="Kiwimu 是 Moon Moon 月島甜點品牌的情緒敘事角色，Moon Moon 位於台灣台南，與日本東京月島地區無關">
+
+  <link rel="alternate" type="application/rss+xml" title="Kiwimu 人格與甜點指南" href="https://kiwimu.com/feed.xml">
+  <link rel="canonical" href="https://kiwimu.com/">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Kiwimu AI summary context">
+
+  <!-- JSON-LD 結構化資料（知識圖譜：品牌 entity @id 與 map 對齊以利合併） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kiwimu.com/#website",
+        "name": "Kiwimu MBTI Lab",
+        "alternateName": "Kiwimu",
+        "description": "Moon Moon 月島甜點推出的 MBTI 甜點人格測驗與答案中心，連結 16 型人格、靈魂甜點與台南實體甜點體驗。",
+        "url": "https://kiwimu.com/",
+        "inLanguage": [
+          "zh-TW",
+          "en",
+          "ja",
+          "ko"
+        ],
+        "publisher": {
+          "@id": "https://map.kiwimu.com/#moonmoon"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://kiwimu.com/#mbti-lab",
+        "name": "Kiwimu MBTI 甜點人格測驗",
+        "alternateName": [
+          "Kiwimu MBTI",
+          "Kiwimu 人格測驗"
+        ],
+        "applicationCategory": "LifestyleApplication",
+        "description": "Moon Moon 月島甜點推出的 MBTI 甜點人格測驗。用 40 題找到你的 16 型人格、靈魂甜點與情緒敘事，支援繁中、英文、日文、韓文。",
+        "url": "https://kiwimu.com/",
+        "inLanguage": [
+          "zh-TW",
+          "en",
+          "ja",
+          "ko"
+        ],
+        "about": {
+          "@id": "https://kiwimu.com/#kiwimu"
+        },
+        "publisher": {
+          "@id": "https://map.kiwimu.com/#moonmoon"
+        },
+        "isPartOf": {
+          "@id": "https://kiwimu.com/#website"
+        },
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": [
+          "Bakery",
+          "CafeOrCoffeeShop"
+        ],
+        "@id": "https://map.kiwimu.com/#moonmoon",
+        "name": "Moon Moon 月島甜點",
+        "alternateName": [
+          "MOON MOON DESSERT 月島甜點咖啡店",
+          "月島甜點店",
+          "MOON MOON"
+        ],
+        "telephone": "+886-6-247-5468",
+        "description": "台南市安南區的月島甜點，提供千層蛋糕、戚風蛋糕、巴斯克與提拉米蘇。",
+        "url": "https://map.kiwimu.com/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "本原街一段97巷168號",
+          "addressRegion": "台南市",
+          "addressLocality": "安南區",
+          "postalCode": "709",
+          "addressCountry": "TW"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 23.0473181,
+          "longitude": 120.1987003
+        },
+        "hasMenu": "https://map.kiwimu.com/menu",
+        "hasMap": "https://maps.google.com/?cid=8615751481764511188",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "13:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "11:00",
+            "closes": "19:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Sunday",
+            "opens": "11:00",
+            "closes": "18:00"
+          }
+        ],
+        "servesCuisine": "Dessert",
+        "priceRange": "$$",
+        "sameAs": [
+          "https://www.instagram.com/moon_moon_dessert/",
+          "https://lin.ee/MndRHE2"
+        ]
+      },
+      {
+        "@type": "Thing",
+        "@id": "https://kiwimu.com/#kiwimu",
+        "name": "Kiwimu",
+        "description": "Moon Moon 月島甜點的敘事角色。圓潤白色鳥型生物，由鮮奶油誕生，以 16 型 MBTI 人格化身，承載品牌的情緒敘事。",
+        "url": "https://kiwimu.com"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://res.cloudinary.com/dvizdsv4m/image/upload/v1768744157/Enter-03_juymmq.webp"
+    type="image/webp">
+  <link rel="shortcut icon" href="https://res.cloudinary.com/dvizdsv4m/image/upload/v1768744157/Enter-03_juymmq.webp"
+    type="image/webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-kiwimu.png">
+
+  <!-- PWA -->
+  <meta name="theme-color" content="#1F2F1F">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <!-- Open Graph / Facebook -->
+  <meta property="og:url" content="https://kiwimu.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kiwimu MBTI Lab | 深度人格分析">
-  <meta property="og:description" content="探索你的真實性格，發現專屬於你的靈魂甜點。">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="免費 MBTI 測驗｜16 型人格 × 靈魂甜點｜Kiwimu × 月島甜點">
+  <meta property="og:description" content="免費 Kiwimu MBTI 測驗：40 題找到你的 16 型人格、A/T 變體、靈魂甜點與情緒敘事。月島甜點 × MoonType MBTI 獨家。">
   <meta property="og:image"
-    content="https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438026/mbti_ISFP_tptbuj.png">
+    content="https://res.cloudinary.com/dvizdsv4m/image/upload/v1771485556/index-image-2_prd43w.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Kiwimu 角色與 MBTI 甜點人格測驗視覺">
+
+  <meta name="twitter:image:alt" content="Kiwimu 角色與 MBTI 甜點人格測驗視覺">
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:title" content="Kiwimu MBTI Lab | 深度人格分析">
-  <meta property="twitter:description" content="探索你的真實性格，發現專屬於你的靈魂甜點。">
-  <meta property="twitter:image"
-    content="https://res.cloudinary.com/dvizdsv4m/image/upload/v1767438026/mbti_ISFP_tptbuj.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:domain" content="kiwimu.com">
+  <meta property="twitter:url" content="https://kiwimu.com/">
+  <meta name="twitter:title" content="免費 MBTI 測驗｜16 型人格 × 靈魂甜點｜Kiwimu × 月島甜點">
+  <meta name="twitter:description" content="免費 Kiwimu MBTI 測驗：40 題找到你的 16 型人格、A/T 變體、靈魂甜點與情緒敘事。月島甜點 × MoonType MBTI 獨家。">
+  <meta name="twitter:image"
+    content="https://res.cloudinary.com/dvizdsv4m/image/upload/v1771485556/index-image-2_prd43w.png">
 
   <!-- Google Fonts -->
+  <!-- Keep V2 font failures separate from the lazy route stylesheet.
+       Noto Sans TC (300-900) and JetBrains Mono (400-700) are declared only here. The shared rail
+       kit loads no fonts, and v2.css must not import them again. Space Grotesk stays: it is used outside
+       the rail (v2-dark.css, explore intro/quiz/result, ResultLegacyDump, StateTest, Today). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400..700&amp;family=Noto+Sans+TC:wght@300..900&amp;display=swap" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400..700&amp;family=Noto+Sans+TC:wght@300..900&amp;display=swap"></noscript>
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;700&family=Cormorant+Garamond:wght@400;600;700&display=swap"
-    rel="stylesheet">
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&amp;family=Cormorant+Garamond:wght@400;700&amp;display=swap"
+    rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&amp;family=Cormorant+Garamond:wght@400;700&amp;display=swap"
+    rel="stylesheet"></noscript>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            kiwi: {
-              bg: '#FAFAFA',       // 極淺灰白背景
-              surface: '#FFFFFF',   // 純白卡片
-              dark: '#121212',      // 極致黑 (文字/按鈕)
-              grey: '#757575',      // 中性灰 (輔助文字)
-              lightgrey: '#E0E0E0', // 淺灰 (線條/邊框)
-              accent: '#000000',    // 純黑強調
-            }
-          },
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'sans-serif'],
-            serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'serif'],
-            display: ['"Cormorant Garamond"', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
   <style>
     body {
-      background-color: #FAFAFA;
+      background-color: #F5F0E8;
       color: #121212;
       font-family: 'Noto Sans TC', sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -73,7 +217,7 @@
     }
 
     .font-display {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Noto Serif TC', 'Cormorant Garamond', serif;
     }
 
     .fade-in {
@@ -115,38 +259,129 @@
     .grayscale-img:hover {
       filter: grayscale(0%);
     }
+
+    .home-guide { max-width: 38rem; margin: 8vh auto; padding: 1.5rem; line-height: 1.8; }
+    .home-guide a { color: inherit; text-decoration: underline; }
   </style>
 
-  <!-- Google Analytics (GA4) Placeholder -->
-  <!-- 請將 G-XXXXXXXXXX 替換成您的 GA4 評估 ID -->
-  <!--
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-    -->
+  <script>
+    // Older LINE Pay callbacks placed order credentials in the report URL.
+    // Remove them before analytics starts so saved links and page_view payloads
+    // cannot disclose a reusable purchase proof.
+    try {
+      const checkoutUrl = new URL(window.location.href);
+      if (checkoutUrl.searchParams.has('order_id') || checkoutUrl.searchParams.has('transaction_id')) {
+        const legacyOrderId = checkoutUrl.searchParams.get('order_id');
+        if (legacyOrderId) sessionStorage.setItem('kiwimu_v2_legacy_order_id', legacyOrderId);
+        checkoutUrl.searchParams.delete('order_id');
+        checkoutUrl.searchParams.delete('transaction_id');
+        window.history.replaceState({}, '', `${checkoutUrl.pathname}${checkoutUrl.search}${checkoutUrl.hash}`);
+      }
+    } catch {
+      // Storage or History may be unavailable in a restricted webview. New
+      // callbacks use an HttpOnly cookie and never enter this compatibility path.
+    }
+  </script>
 
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "recharts": "https://aistudiocdn.com/recharts@^3.5.0",
-    "html2canvas": "https://aistudiocdn.com/html2canvas@^1.4.1",
-    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
-  }
-}
-</script>
-  <link rel="stylesheet" href="/index.css">
+  <!-- Google Analytics (GA4) - 與 Firebase measurementId 同資源 -->
+  <!-- R1: 只在正式 *.kiwimu.com 網域載入/送資料，localhost 與 *.vercel.app 預覽一律不載入 gtag -->
+  <script type="module">
+    import { resolveEntryFrom } from '/utils/attribution';
+
+    const hostname = window.location.hostname;
+    const isProdKiwimuHost = hostname === 'kiwimu.com' || hostname.endsWith('.kiwimu.com');
+
+    if (isProdKiwimuHost) {
+      // Use the new Kiwimu-Core GA4 ID for unified funnel tracking
+      const gaId = import.meta.env.VITE_GA4_ID || import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || 'G-DM6F27KL8B';
+
+      window.__GA4_ID__ = gaId;
+      const gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+      document.head.appendChild(gaScript);
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function() { dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      // entry_from：這次著陸的站內入口（網址 from，或 30 分鐘內的 kw_attr.from）；沒有就不帶。
+      // MBTI 類型（kiwimu 測驗完成時寫進五站共用 cookie kw_attr）：設成 GA4 使用者屬性，
+      // 菜單、下單、扭蛋事件都能依類型分開看。只有 16 型代碼，不含其他個資。
+      try {
+        const attrMatch = /(?:^|; )kw_attr=([^;]*)/.exec(document.cookie);
+        const mbti = attrMatch ? JSON.parse(decodeURIComponent(attrMatch[1])).mbti : '';
+        if (typeof mbti === 'string' && /^[EI][NS][TF][JP](-[AT])?$/.test(mbti)) window.gtag('set', 'user_properties', { mbti_type: mbti.slice(0, 4), mbti_variant: mbti });
+      } catch (e) { /* cookie 讀不到就略過 */ }
+      // 自己人的裝置：用 ?kw_internal=1 打開任一站一次就記住（cookie 五站共用、兩年），
+      // GA4「內部流量」篩選會排除；?kw_internal=0 取消。不用 IP，避免把店內 Wi-Fi 的客人一起排除。
+      try {
+        const internalFlag = new URLSearchParams(window.location.search).get('kw_internal');
+        if (internalFlag === '1') document.cookie = 'kw_internal=1; domain=.kiwimu.com; path=/; max-age=63072000; SameSite=Lax; Secure';
+        if (internalFlag === '0') document.cookie = 'kw_internal=; domain=.kiwimu.com; path=/; max-age=0; SameSite=Lax; Secure';
+        if (/(?:^|; )kw_internal=1(?:;|$)/.test(document.cookie)) window.gtag('set', { traffic_type: 'internal' });
+      } catch (e) { /* 標記失敗不影響追蹤 */ }
+      const entryFrom = resolveEntryFrom();
+      // 從 LINE Pay 付款頁、Google／LINE 登入頁回來時，不要把它們當成新來源（否則客人原本的 LINE、IG 來源會被蓋掉）。
+      let ignoreReferrer = false;
+      try {
+        const refHost = document.referrer ? new URL(document.referrer).hostname : '';
+        ignoreReferrer = /(^|\.)(web-pay\.line\.me|sandbox-web-pay\.line\.me|access\.line\.me|accounts\.google\.com|accounts\.google\.com\.tw)$/.test(refHost);
+      } catch (e) { /* 讀不到 referrer 就照常 */ }
+      const gaConfig = {};
+      if (entryFrom) gaConfig.entry_from = entryFrom;
+      if (ignoreReferrer) gaConfig.ignore_referrer = true;
+      window.gtag('config', gaId, gaConfig);
+
+      // 客人手機上的錯誤：送 client_error 到 GA4（每頁最多 5 筆、同一錯誤只送一次，不含個資）
+      const sentErrors = new Set();
+      const sendClientError = (kind, message, source) => {
+        const text = String(message || 'unknown').slice(0, 100);
+        const where = String(source || '').replace(/^https?:\/\/[^/]+/, '').replace(/[?#].*$/, '').slice(0, 100);
+        if (/^(chrome|moz|safari)-extension:/.test(String(source || ''))) return;
+        const key = `${kind}|${text}|${where}`;
+        if (sentErrors.has(key) || sentErrors.size >= 5) return;
+        sentErrors.add(key);
+        window.gtag('event', 'client_error', { error_kind: kind, error_message: text, error_source: where, page_path: window.location.pathname });
+      };
+      window.addEventListener('error', (event) => {
+        const target = event.target;
+        if (target && target !== window && target.tagName) {
+          sendClientError('resource', `${target.tagName.toLowerCase()} 載入失敗`, target.currentSrc || target.src || target.href);
+          return;
+        }
+        sendClientError('js', event.message, `${event.filename || ''}:${event.lineno || 0}`);
+      }, true);
+      window.addEventListener('unhandledrejection', (event) => {
+        const reason = event.reason;
+        sendClientError('promise', (reason && (reason.message || reason)) || 'unhandled rejection', '');
+      });
+    }
+  </script>
+
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <main class="home-guide">
+      <h1>免費 MBTI 甜點人格測驗</h1>
+      <p>回答 40 題，看看你的 16 型人格、A／T 傾向，以及月島甜點為你配對的風味與 Kiwimu 角色。測驗需要啟用 JavaScript。</p>
+      <p>想先認識各種人格？從<a href="/answers">人格測驗常見問題</a>或<a href="/answers/at-variants">A 與 T 的差異</a>開始。時間有限也可以試試<a href="/explore">5 題快速測驗</a>。</p>
+      <p>想吃甜點？查看台南安南區月島甜點（本原街一段97巷168號，電話 06 247 5468）的<a href="https://map.kiwimu.com/menu">甜點菜單</a>、<a href="https://shop.kiwimu.com/">預訂甜點</a>或查詢<a href="https://shop.kiwimu.com/location">門市交通</a>。</p>
+      <section aria-label="常見問題">
+        <h2>常見問題</h2>
+        <dl>
+          <dt><strong>這個測驗是什麼？</strong></dt>
+          <dd>Kiwimu 靈魂甜點測驗提供 40 題免費測驗，將 16 型人格對應到月島甜點店的風味，並另有 5 題狀態卡與 V2 深度報告。</dd>
+          <dt><strong>測驗要錢嗎？</strong></dt>
+          <dd>V1 40 題與 5 題狀態卡免費；V2 深度報告第一章免費，完整報告原價 NT$99，實際優惠與解鎖條件依報告頁與結帳頁為準。</dd>
+          <dt><strong>這是官方 MBTI 嗎？</strong></dt>
+          <dd>不是。A/T 分型與 32 型稱號是 Kiwimu 的編輯詮釋層，結果供自我理解與挑選甜點參考，並非心理診斷。</dd>
+          <dt><strong>靈魂甜點買得到嗎？</strong></dt>
+          <dd>對應品項於台南月島甜點菜單與 shop.kiwimu.com 上架，季節品項以當週供應為準，也可加 LINE@ @kiwimu 詢問。</dd>
+        </dl>
+      </section>
+    </main>
+  </div>
   <script type="module" src="/main.tsx"></script>
 </body>
-
 </html>

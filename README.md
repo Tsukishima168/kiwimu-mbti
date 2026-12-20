@@ -1,25 +1,31 @@
-# Kiwimu MBTI Lab v5
+## 冷啟動快照 · 2026-03-10
 
-## Project Status
-This project uses:
-- **Frontend**: React + Vite
-- **Styling**: TailwindCSS
-- **Authentication**: Firebase Auth (Google & LINE)
-- **Deployment**: Vercel
+### 當前狀態
+- GA4 埋點：已部署
+- Resend：已串接（noreply@kiwimu.com）
+- SOC 三層：完成
+- LINE Pay：MVP flow + 訂單紀錄已建，待補正式 env / rotate key
 
-## Deployment
-Latest update: LINE Login integration.
+### 分支狀態
+- main：production
+- feat/mbti-v2：進行中
+- feat/admin-polish：進行中
 
-## Setup
-1. Clone repository
-2. `npm install`
-3. `npm run dev`
-
-## Environment Variables
-Required for deployment:
-- `VITE_LINE_CHANNEL_ID`
-- `VITE_LINE_REDIRECT_URI`
-- `LINE_CHANNEL_ID`
-- `LINE_CHANNEL_SECRET`
-- `LINE_REDIRECT_URI`
-- `FIREBASE_SERVICE_ACCOUNT`
+### 環境變數清單
+- GEMINI_API_KEY
+- VITE_FIREBASE_API_KEY
+- VITE_FIREBASE_AUTH_DOMAIN
+- VITE_FIREBASE_PROJECT_ID
+- VITE_FIREBASE_STORAGE_BUCKET
+- VITE_FIREBASE_MESSAGING_SENDER_ID
+- VITE_FIREBASE_APP_ID
+- VITE_FIREBASE_MEASUREMENT_ID
+- VITE_LINE_LIFF_ID
+- VITE_GA4_ID
+- LINE_PAY_CHANNEL_ID
+- LINE_PAY_CHANNEL_SECRET
+- LINE_PAY_BASE_URL
+- LINE_PAY_API_VERSION
+- APP_BASE_URL
+- SUPABASE_USER_URL
+- SUPABASE_USER_SERVICE_ROLE_KEY

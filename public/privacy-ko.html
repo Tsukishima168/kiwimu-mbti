@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개인정보 보호정책 | KIWIMU MBTI Lab</title>
+    <link rel="canonical" href="https://kiwimu.com/privacy-ko.html">
+    <link rel="alternate" hreflang="zh-TW" href="https://kiwimu.com/privacy.html">
+    <link rel="alternate" hreflang="en" href="https://kiwimu.com/privacy-en.html">
+    <link rel="alternate" hreflang="ja" href="https://kiwimu.com/privacy-ja.html">
+    <link rel="alternate" hreflang="ko" href="https://kiwimu.com/privacy-ko.html">
+    <link rel="alternate" hreflang="x-default" href="https://kiwimu.com/privacy.html">
+    <meta name="description" content="Kiwimu 성격 테스트의 개인정보 수집, 이용, 보호 방법과 이용자의 권리를 안내합니다.">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kiwimu.com/privacy-ko.html">
+    <meta property="og:title" content="개인정보 보호정책 | KIWIMU MBTI Lab">
+    <meta property="og:description" content="Kiwimu 성격 테스트의 개인정보 수집, 이용, 보호 방법과 이용자의 권리를 안내합니다.">
+    <meta property="og:image" content="https://kiwimu.com/pwa-512x512.png">
+    <meta property="og:image:alt" content="Kiwimu">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="https://kiwimu.com/pwa-512x512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --kiwi-bg: #FAFAFA;
+            --kiwi-surface: #FFFFFF;
+            --kiwi-dark: #121212;
+            --kiwi-grey: #757575;
+            --kiwi-lightgrey: #E0E0E0;
+            --kiwi-link: #06C755;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.85;
+            color: var(--kiwi-dark);
+            background: var(--kiwi-bg);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: var(--kiwi-surface);
+            border-bottom: 1px solid var(--kiwi-lightgrey);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            color: var(--kiwi-dark);
+            text-decoration: none;
+        }
+        .back {
+            font-size: 0.875rem;
+            color: var(--kiwi-grey);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .back:hover { color: var(--kiwi-link); }
+        .main {
+            flex: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 24px 56px;
+            width: 100%;
+        }
+        .page-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0 0 8px;
+            color: var(--kiwi-dark);
+        }
+        .updated {
+            font-size: 0.875rem;
+            color: var(--kiwi-grey);
+            margin-bottom: 32px;
+        }
+        h2 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin: 28px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--kiwi-dark);
+            color: var(--kiwi-dark);
+        }
+        h2:first-of-type { margin-top: 0; }
+        p { margin: 12px 0; }
+        ul {
+            margin: 12px 0;
+            padding-left: 1.5rem;
+        }
+        li { margin: 6px 0; }
+        a {
+            color: var(--kiwi-link);
+            text-decoration: none;
+        }
+        a:hover { text-decoration: underline; }
+        .footer {
+            background: var(--kiwi-surface);
+            border-top: 1px solid var(--kiwi-lightgrey);
+            padding: 24px;
+            margin-top: auto;
+        }
+        .footer-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .legal-links {
+            font-size: 0.875rem;
+            margin-bottom: 12px;
+        }
+        .legal-links a {
+            color: var(--kiwi-grey);
+            margin: 0 8px;
+        }
+        .legal-links a:hover { color: var(--kiwi-link); }
+        .copyright {
+            font-size: 0.8125rem;
+            color: var(--kiwi-grey);
+        }
+        .summary-box {
+            background: var(--kiwi-surface);
+            border: 1px solid var(--kiwi-lightgrey);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+            font-size: 0.9375rem;
+        }
+        .summary-box strong { color: var(--kiwi-dark); }
+        .detail-label {
+            font-size: 0.8125rem;
+            color: var(--kiwi-grey);
+            margin: 24px 0 8px;
+            letter-spacing: 0.02em;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="logo">KIWIMU MBTI Lab</a>
+            <a href="/" class="back">← 홈으로 돌아가기</a>
+        </div>
+    </header>
+    <main class="main">
+        <h1 class="page-title">개인정보 보호정책</h1>
+        <p class="updated">최종 업데이트: 2026년 1월 8일</p>
+
+        <div class="summary-box">
+            <strong>요약:</strong>로그인 후, 귀하의 테스트 결과는 안전하게 저장되어 언제든지 검토하고, 다른 시기의 자신과 비교하며, 장기적인 변화를 추적할 수 있습니다. 이 기록은 귀하의 소유이며 타인에게 판매하지 않으며, 언제든지 삭제를 요청할 수 있습니다. 질문이 있으시면 LINE이나 Linktree를 통해 문의해 주십시오.
+        </div>
+        <p class="detail-label">아래는 참조용 전체 텍스트입니다.</p>
+
+        <h2>1. 기록을 위해 어떤 정보를 저장합니까?</h2>
+        <p>로그인 후 자신의 테스트 기록을 유지하고 장기적으로 검토할 수 있도록 당사는 다음을 저장합니다:</p>
+        <ul>
+            <li><strong>로그인 계정</strong>: Google로 로그인할 때 제공되는 이름, Email 및 계정 식별자는 본인을 확인하고 기록을 유지하는 데 사용됩니다.</li>
+            <li><strong>귀하의 테스트 결과</strong>: 귀하의 MBTI 결과 및 관련 분석은 나중에 검토하고 비교할 수 있도록 저장됩니다 (로그인하지 않은 경우 장치에만 저장되고 업로드되지 않습니다).</li>
+            <li><strong>로그인 시간 및 방법</strong>: 사용 내역 및 계정 보안을 위해 사용됩니다.</li>
+        </ul>
+        <p>로그인하지 않고도 테스트를 이용할 수 있지만 기기 간 기록 및 장기 추적 기능은 없습니다. 위 사항의 저장은 귀하의 동의 및 서비스 요구 사항에 기반합니다.</p>
+
+        <h2>2. 정보의 용도</h2>
+        <p>사용자의 경험 및 기록을 위해서만 사용됩니다:</p>
+        <ul>
+            <li>완전한 테스트 결과와 분석을 제공하고 언제든지 검토하고 장기적으로 추적할 수 있도록 함</li>
+            <li>저희 LINE을 추가하신 경우, 이벤트 또는 할인 알림을 받을 수 있습니다 (언제든지 취소 가능)</li>
+            <li>서비스 품질 개선을 위해 익명으로 통계를 작성할 수 있습니다</li>
+        </ul>
+
+        <h2>3. 기록의 저장 및 보호 방법</h2>
+        <ul>
+            <li>로그인 및 계정은 <strong>Supabase Auth</strong>에 의해 안전하게 관리되며 귀하의 기록은 HTTPS 암호화를 통해 전송됩니다.</li>
+            <li>당사는 귀하가 "기록을 유지하고 검토할" 필요가 있는 기간 동안만 보관합니다. 계정을 삭제하거나 삭제를 요청하는 경우, 법률에 달리 규정되지 않는 한 합리적인 기간 내에 삭제됩니다.</li>
+            <li>당사는 귀하의 개인 데이터를 타인에게 판매하지 않습니다.</li>
+        </ul>
+
+        <h2>3-1. 기록의 보관 위치</h2>
+        <p>당사는 Supabase, Google, Cloudinary 등의 클라우드 서비스를 사용하여 로그인 및 기록을 저장합니다. 이러한 서비스는 해외에서 운영될 수 있으며, 당사는 안전 기준을 갖춘 서비스 제공자를 선택합니다. 이 서비스를 사용하면 이 사항을 이해하고 동의하는 것으로 간주됩니다.</p>
+
+        <h2>4. 기록을 보관하기 위해 사용하는 서비스</h2>
+        <p>로그인 및 기록의 저장은 다음 서비스를 통해 수행되며 각각 고유한 개인 정보 보호 정책이 있습니다:</p>
+        <ul>
+            <li><strong>Supabase</strong>: 사용자 인증 및 세션 관리용 <a href="https://supabase.com/privacy" target="_blank" rel="noopener">개인정보 보호정책</a></li>
+            <li><strong>Google</strong>: Google 로그인 본인 확인용 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">개인정보 보호정책</a></li>
+            <li><strong>Cloudinary</strong>: 이미지 저장 및 최적화용 <a href="https://cloudinary.com/privacy" target="_blank" rel="noopener">개인정보 보호정책</a></li>
+        </ul>
+
+        <h2>5. 쿠키 (Cookies)</h2>
+        <p>당사는 귀하의 로그인 상태를 기억하기 위해 쿠키를 사용하므로 다음에 다시 로그인하지 않고도 자신의 기록을 볼 수 있습니다. 브라우저 설정에서 비활성화할 수 있지만 기록 및 장기 추적 기능을 사용하지 못할 수 있습니다.</p>
+
+        <h2>6. 귀하의 권리</h2>
+        <p>귀하의 기록은 귀하의 소유입니다. 언제든지 조회, 수정 또는 삭제할 수 있으며 이벤트 알림도 취소할 수 있습니다. 당사는 법정 기한 내에 답변을 드릴 것입니다. 당사는 귀하의 개인 데이터를 판매하지 않습니다. 귀하가 거주하는 지역의 법률이 다른 권리를 부여하는 경우 그 또한 존중합니다.</p>
+        <p>권리를 행사하려면 LINE 또는 Linktree를 통해 문의하십시오.</p>
+
+        <h2>7. 미성년자 보호</h2>
+        <p>이 서비스는 13세 미만의 어린이를 대상으로 하지 않습니다. 18세 미만인 경우 부모 또는 보호자의 동의하에 사용하십시오.</p>
+
+        <h2>8. 정책 변경</h2>
+        <p>규정이나 서비스 조정에 따라 이 페이지를 업데이트할 수 있으며 중요한 변경 사항은 웹사이트에 공지됩니다. 계속 사용하면 업데이트된 내용에 동의하는 것으로 간주됩니다.</p>
+
+        <h2>9. 문의하기</h2>
+        <p>이 정책에 관해 질문이 있으시면 다음 방법을 통해 문의하십시오:</p>
+        <ul>
+            <li><strong>LINE 官方帳號</strong>：<a href="https://lin.ee/r19wTnY" target="_blank" rel="noopener">https://lin.ee/r19wTnY</a></li>
+            <li><strong>Linktree</strong>：<a href="https://linktr.ee/moon_moon_dessert" target="_blank" rel="noopener">https://linktr.ee/moon_moon_dessert</a></li>
+        </ul>
+    </main>
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="legal-links">
+                <a href="/privacy-ko.html">개인정보 보호정책</a>
+                <a href="/terms-ko.html">이용 약관</a>
+            </div>
+            <p class="copyright">© 2026 KIWIMU MBTI Lab. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

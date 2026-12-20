@@ -4,119 +4,234 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>隱私權政策 | KIWIMU MBTI Lab</title>
+    <link rel="canonical" href="https://kiwimu.com/privacy.html">
+    <link rel="alternate" hreflang="zh-TW" href="https://kiwimu.com/privacy.html">
+    <link rel="alternate" hreflang="en" href="https://kiwimu.com/privacy-en.html">
+    <link rel="alternate" hreflang="ja" href="https://kiwimu.com/privacy-ja.html">
+    <link rel="alternate" hreflang="ko" href="https://kiwimu.com/privacy-ko.html">
+    <link rel="alternate" hreflang="x-default" href="https://kiwimu.com/privacy.html">
+    <meta name="description" content="瞭解 Kiwimu 人格測驗如何收集、使用與保護個人資料，以及如何行使你的權利。">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kiwimu.com/privacy.html">
+    <meta property="og:title" content="隱私權政策 | KIWIMU MBTI Lab">
+    <meta property="og:description" content="瞭解 Kiwimu 人格測驗如何收集、使用與保護個人資料，以及如何行使你的權利。">
+    <meta property="og:image" content="https://kiwimu.com/pwa-512x512.png">
+    <meta property="og:image:alt" content="Kiwimu">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="https://kiwimu.com/pwa-512x512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            line-height: 1.8;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            color: #333;
-            background: #f9f7f5;
+        :root {
+            --kiwi-bg: #FAFAFA;
+            --kiwi-surface: #FFFFFF;
+            --kiwi-dark: #121212;
+            --kiwi-grey: #757575;
+            --kiwi-lightgrey: #E0E0E0;
+            --kiwi-link: #06C755;
         }
-        h1 { font-size: 28px; margin-bottom: 10px; }
-        h2 { font-size: 20px; margin-top: 30px; border-bottom: 2px solid #000; padding-bottom: 5px; }
-        p { margin: 15px 0; }
-        ul { margin: 10px 0; padding-left: 25px; }
-        .updated { color: #666; font-size: 14px; }
-        a { color: #06C755; text-decoration: none; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.85;
+            color: var(--kiwi-dark);
+            background: var(--kiwi-bg);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: var(--kiwi-surface);
+            border-bottom: 1px solid var(--kiwi-lightgrey);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            color: var(--kiwi-dark);
+            text-decoration: none;
+        }
+        .back {
+            font-size: 0.875rem;
+            color: var(--kiwi-grey);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .back:hover { color: var(--kiwi-link); }
+        .main {
+            flex: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 24px 56px;
+            width: 100%;
+        }
+        .page-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0 0 8px;
+            color: var(--kiwi-dark);
+        }
+        .updated {
+            font-size: 0.875rem;
+            color: var(--kiwi-grey);
+            margin-bottom: 32px;
+        }
+        h2 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin: 28px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--kiwi-dark);
+            color: var(--kiwi-dark);
+        }
+        h2:first-of-type { margin-top: 0; }
+        p { margin: 12px 0; }
+        ul {
+            margin: 12px 0;
+            padding-left: 1.5rem;
+        }
+        li { margin: 6px 0; }
+        a {
+            color: var(--kiwi-link);
+            text-decoration: none;
+        }
         a:hover { text-decoration: underline; }
+        .footer {
+            background: var(--kiwi-surface);
+            border-top: 1px solid var(--kiwi-lightgrey);
+            padding: 24px;
+            margin-top: auto;
+        }
+        .footer-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .legal-links {
+            font-size: 0.875rem;
+            margin-bottom: 12px;
+        }
+        .legal-links a {
+            color: var(--kiwi-grey);
+            margin: 0 8px;
+        }
+        .legal-links a:hover { color: var(--kiwi-link); }
+        .copyright {
+            font-size: 0.8125rem;
+            color: var(--kiwi-grey);
+        }
+        .summary-box {
+            background: var(--kiwi-surface);
+            border: 1px solid var(--kiwi-lightgrey);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+            font-size: 0.9375rem;
+        }
+        .summary-box strong { color: var(--kiwi-dark); }
+        .detail-label {
+            font-size: 0.8125rem;
+            color: var(--kiwi-grey);
+            margin: 24px 0 8px;
+            letter-spacing: 0.02em;
+        }
     </style>
 </head>
 <body>
-    <h1>隱私權政策</h1>
-    <p class="updated">最後更新日期：2026 年 1 月 8 日</p>
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="logo">KIWIMU MBTI Lab</a>
+            <a href="/" class="back">← 返回首頁</a>
+        </div>
+    </header>
+    <main class="main">
+        <h1 class="page-title">隱私權政策</h1>
+        <p class="updated">最後更新日期：2026 年 1 月 8 日</p>
 
-    <h2>1. 資料收集範圍</h2>
-    <p>當您使用 KIWIMU MBTI Lab 服務時，我們可能會收集以下資訊：</p>
-    <ul>
-        <li><strong>登入資訊</strong>：透過 Google 或 LINE 登入時，我們會取得您的姓名、Email 地址及使用者識別碼（UID）。</li>
-        <li><strong>測驗結果</strong>：您的 MBTI 人格類型測驗結果（僅儲存在您的瀏覽器本地，不會上傳至伺服器）。</li>
-        <li><strong>使用記錄</strong>：登入時間、登入方式（Google / LINE）。</li>
-    </ul>
+        <div class="summary-box">
+            <strong>簡單說：</strong>登入後，您的測驗結果會安全保存，方便您隨時回看、對比不同時期的自己，做長期追蹤。這些記錄是您的，我們不會賣給任何人，您也可以隨時要求刪除。若有疑問，透過 LINE 或 Linktree 找我們即可。
+        </div>
+        <p class="detail-label">以下為完整條文，供您查閱。</p>
 
-    <h2>2. 資料使用目的</h2>
-    <p>我們收集的資料將用於：</p>
-    <ul>
-        <li>提供完整的測驗結果與分析</li>
-        <li>發送優惠券與活動通知（透過 LINE 官方帳號）</li>
-        <li>改善服務品質與使用者體驗</li>
-        <li>統計分析（匿名化處理）</li>
-    </ul>
+        <h2>1. 為了您的記錄，我們會保存什麼</h2>
+        <p>為了讓您登入後能擁有自己的測驗記錄並長期回看，我們會保存：</p>
+        <ul>
+            <li><strong>登入用帳號</strong>：您用 Google 登入時提供的姓名、Email、帳號識別，用來辨識是您本人並為您保留記錄。</li>
+            <li><strong>您的測驗結果</strong>：您的 MBTI 結果與相關分析，供您之後回看與對比（未登入時若僅存於您裝置，則不會上傳）。</li>
+            <li><strong>登入時間與方式</strong>：用於您的使用紀錄與帳號安全。</li>
+        </ul>
+        <p>不登入也可以玩測驗，但就不會有跨裝置的記錄與長期追蹤功能。上述保存係基於您的同意與服務所需。</p>
 
-    <h2>3. 資料儲存與安全</h2>
-    <ul>
-        <li>您的登入資訊由 <strong>Firebase Authentication</strong> 管理，符合 Google 的安全標準。</li>
-        <li>登入記錄儲存於受保護的 <strong>Google Sheets</strong>，僅限授權人員存取。</li>
-        <li>我們不會將您的個人資料出售給第三方。</li>
-        <li>所有資料傳輸均透過 HTTPS 加密。</li>
-    </ul>
+        <h2>2. 這些資訊的用途</h2>
+        <p>僅用於您自己的體驗與記錄：</p>
+        <ul>
+            <li>讓您有完整的測驗結果與分析，並可隨時回看、長期追蹤自己的變化</li>
+            <li>若您有加我們 LINE，可收到活動或優惠通知（可隨時取消）</li>
+            <li>我們可能以匿名方式統計，用來改善服務品質</li>
+        </ul>
 
-    <h2>4. 第三方服務</h2>
-    <p>本網站使用以下第三方服務，這些服務有各自的隱私權政策：</p>
-    <ul>
-        <li><strong>Google Firebase</strong>：用於使用者認證 <a href="https://firebase.google.com/support/privacy" target="_blank">隱私權政策</a></li>
-        <li><strong>LINE Login</strong>：用於 LINE 帳號登入 <a href="https://line.me/zh-hant/terms/policy/" target="_blank">隱私權政策</a></li>
-        <li><strong>Cloudinary</strong>：用於圖片儲存與優化 <a href="https://cloudinary.com/privacy" target="_blank">隱私權政策</a></li>
-    </ul>
+        <h2>3. 您的記錄如何保存與保護</h2>
+        <ul>
+            <li>登入與帳號由 <strong>Supabase Auth</strong> 安全管理，您的記錄傳輸均透過 HTTPS 加密。</li>
+            <li>我們僅在您需要「有記錄、可回看」的期間內保留；若您刪除帳號或要求刪除，我們會於合理期限內刪除，法律另有規定者除外。</li>
+            <li>我們不會將您的個人資料出售給任何人。</li>
+        </ul>
 
-    <h2>5. Cookies 使用</h2>
-    <p>我們使用 Cookies 來維持您的登入狀態。您可以透過瀏覽器設定停用 Cookies，但這可能影響部分功能。</p>
+        <h2>3-1. 記錄的存放方式</h2>
+        <p>我們使用 Supabase、Google、Cloudinary 等雲端服務來為您保存登入與記錄，這些服務可能於境外運作，我們會選擇具安全標準之服務商。使用本服務即表示您了解並同意此安排。</p>
 
-    <h2>6. 您的權利</h2>
-    <p>您有權：</p>
-    <ul>
-        <li>查詢、修改或刪除您的個人資料</li>
-        <li>隨時取消訂閱我們的通知</li>
-        <li>要求停止使用您的資料</li>
-    </ul>
-    <p>如需行使上述權利，請透過 LINE 官方帳號或 Email 聯繫我們。</p>
+        <h2>4. 我們用來為您保存記錄的服務</h2>
+        <p>登入與記錄的保存會透過以下服務完成，它們各有自己的隱私說明：</p>
+        <ul>
+            <li><strong>Supabase Auth</strong>：用於使用者認證與帳號 session 管理 <a href="https://supabase.com/privacy" target="_blank" rel="noopener">隱私權政策</a></li>
+            <li><strong>Google</strong>：用於 Google 登入身分驗證 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">隱私權政策</a></li>
+            <li><strong>Cloudinary</strong>：用於圖片儲存與優化 <a href="https://cloudinary.com/privacy" target="_blank" rel="noopener">隱私權政策</a></li>
+        </ul>
 
-    <h2>7. 未成年人保護</h2>
-    <p>本服務不針對 13 歲以下兒童。如果您未滿 18 歲，請在家長或監護人同意下使用。</p>
+        <h2>5. Cookies</h2>
+        <p>我們用 Cookies 來記住您的登入狀態，讓您下次不用重複登入即可看到自己的記錄。您可於瀏覽器設定中停用，但可能無法使用記錄與長期追蹤功能。</p>
 
-    <h2>8. 政策變更</h2>
-    <p>我們保留隨時修改本政策的權利。重大變更將在網站上公告，請定期查閱。</p>
+        <h2>6. 您的權利</h2>
+        <p>您的記錄是您的。您隨時可以查詢、更正或刪除，也可以取消活動通知。我們會在法律規定期限內回覆。我們不會出售您的個資；若您所在地區法律賦予其他權利，我們也會尊重。</p>
+        <p>如需行使權利，請透過 LINE 或 Linktree 聯繫我們。</p>
 
-    <h2>9. 聯絡我們</h2>
-    <p>如對本政策有任何疑問，請透過以下方式聯繫：</p>
-    <ul>
-        <li><strong>LINE 官方帳號</strong>：<a href="https://lin.ee/r19wTnY" target="_blank">https://lin.ee/r19wTnY</a></li>
-        <li><strong>Linktree</strong>：<a href="https://linktr.ee/moon_moon_dessert" target="_blank">https://linktr.ee/moon_moon_dessert</a></li>
-    </ul>
+        <h2>7. 未成年人保護</h2>
+        <p>本服務不針對 13 歲以下兒童。如果您未滿 18 歲，請在家長或監護人同意下使用。</p>
 
-    <hr style="margin: 40px 0; border: 0; border-top: 1px solid #ddd;">
+        <h2>8. 政策變更</h2>
+        <p>我們可能因法規或服務調整而更新本頁，重大變更會於網站公告。繼續使用即視為接受更新後內容。</p>
 
-    <h1>使用條款</h1>
-
-    <h2>1. 服務說明</h2>
-    <p>KIWIMU MBTI Lab 提供免費的 MBTI 人格測驗服務。測驗結果僅供參考，不應作為專業心理諮詢或醫療診斷之用。</p>
-
-    <h2>2. 使用者責任</h2>
-    <ul>
-        <li>您必須提供真實且正確的資訊</li>
-        <li>您的帳號僅供個人使用，不得轉讓或分享</li>
-        <li>禁止任何形式的濫用、惡意攻擊或逆向工程</li>
-    </ul>
-
-    <h2>3. 智慧財產權</h2>
-    <p>本網站的所有內容（包括但不限於文字、圖片、設計）均受著作權保護，未經授權不得複製或商業使用。</p>
-
-    <h2>4. 免責聲明</h2>
-    <ul>
-        <li>測驗結果僅供娛樂與自我探索，不保證絕對準確</li>
-        <li>我們不對因使用本服務而產生的任何損失負責</li>
-        <li>服務可能因維護或其他原因暫時中斷</li>
-    </ul>
-
-    <h2>5. 終止服務</h2>
-    <p>我們保留隨時終止或暫停您的帳號或服務的權利，尤其在違反使用條款的情況下。</p>
-
-    <h2>6. 法律管轄</h2>
-    <p>本條款適用中華民國法律。任何爭議應由台灣台北地方法院為第一審管轄法院。</p>
-
-    <p style="text-align: center; margin-top: 50px; color: #999; font-size: 14px;">
-        © 2024 KIWIMU MBTI Lab. All rights reserved.
-    </p>
+        <h2>9. 聯絡我們</h2>
+        <p>如對本政策有任何疑問，請透過以下方式聯繫：</p>
+        <ul>
+            <li><strong>LINE 官方帳號</strong>：<a href="https://lin.ee/r19wTnY" target="_blank" rel="noopener">https://lin.ee/r19wTnY</a></li>
+            <li><strong>Linktree</strong>：<a href="https://linktr.ee/moon_moon_dessert" target="_blank" rel="noopener">https://linktr.ee/moon_moon_dessert</a></li>
+        </ul>
+    </main>
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="legal-links">
+                <a href="/privacy.html">隱私權政策</a>
+                <a href="/terms.html">使用者條款</a>
+            </div>
+            <p class="copyright">© 2026 KIWIMU MBTI Lab. All rights reserved.</p>
+        </div>
+    </footer>
 </body>
 </html>

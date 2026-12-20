@@ -1,0 +1,164 @@
+/* V2 fonts load independently in index.html so font outages cannot reject this lazy stylesheet. */
+
+.v2-root {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, var(--v2-stage, #140d1e) 0 38rem, var(--v2-paper, #f8f8f5) 38rem 100%);
+  color: var(--v2-ink, #1a1a1a);
+  font-family: 'Noto Sans TC', sans-serif;
+  padding: 24px 16px 64px;
+}
+
+.v2-shell {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.v2-panel,
+.v2-dev-strip,
+.v2-empty-panel {
+  border-radius: 24px;
+  box-shadow:
+    0 18px 48px rgba(17, 24, 39, 0.08),
+    0 0 0 1px rgba(17, 24, 39, 0.06);
+}
+
+.v2-panel,
+.v2-empty-panel,
+.v2-dev-strip {
+  background: rgba(248, 248, 245, 0.9);
+}
+
+.v2-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.v2-label {
+  color: var(--v2-muted, #888880);
+}
+
+.v2-panel,
+.v2-empty-panel,
+.v2-dev-strip {
+  padding: 24px;
+}
+
+.v2-empty-title {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+  font-weight: 700;
+  color: var(--v2-ink, #1a1a1a);
+}
+
+.v2-empty-title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: 1.02;
+}
+
+.v2-empty-copy {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.v2-dev-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.v2-dev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.v2-empty-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.kiwimu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--v2-ink, #1a1a1a);
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  border-radius: 999px;
+  box-shadow:
+    0 14px 34px rgba(17, 24, 39, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.28) inset;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 160ms ease, background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.kiwimu-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 18px 40px rgba(17, 24, 39, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.32) inset;
+}
+
+.kiwimu-btn:active {
+  transform: translateY(0);
+}
+
+.kiwimu-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+  transform: none;
+}
+
+.kiwimu-btn-primary {
+  background: var(--v2-ink, #1a1a1a);
+  color: var(--v2-paper, #f8f8f5);
+}
+
+@media (min-width: 768px) {
+  .v2-root {
+    padding: 32px 20px 72px;
+  }
+}
+
+@media (max-width: 767px) {
+  .v2-root {
+    padding: 20px 12px 56px;
+    background:
+      linear-gradient(180deg, var(--v2-stage, #140d1e) 0 32rem, var(--v2-paper, #f8f8f5) 32rem 100%);
+  }
+
+  .v2-shell {
+    gap: 18px;
+  }
+
+  .v2-panel,
+  .v2-dev-strip,
+  .v2-empty-panel {
+    padding: 18px;
+  }
+}
+
+.v2-report-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  height: 2px;
+  background: var(--v2-family, #ffd6b4);
+  opacity: 0.56;
+  transition: width 120ms ease;
+}
