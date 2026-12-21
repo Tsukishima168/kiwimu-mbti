@@ -13,6 +13,8 @@ describe('ExploreResult attribution and dessert CTA wiring', () => {
 
   it('links to dessert menu and passport with mbti_explore_result attribution and mbti type', () => {
     expect(source).toContain('https://map.kiwimu.com/menu?from=mbti_explore_result&mbti=');
+    expect(source).toContain('https://shop.kiwimu.com/?from=mbti_explore_result&mbti=');
+    expect(source).toContain("trackButtonClick('explore_result_to_shop', 'explore_result', shopUrl)");
     expect(source).toContain('https://passport.kiwimu.com/?screen=passport&tab=hub&from=mbti_explore_result&mbti=');
     expect(source).toContain("trackButtonClick('explore_result_to_dessert', 'explore_result', dessertMenuUrl)");
   });

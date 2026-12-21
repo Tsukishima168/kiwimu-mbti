@@ -87,13 +87,18 @@
   font-family: 'Space Grotesk', 'Inter', 'Noto Sans TC', sans-serif !important;
 }
 
-/*
- * 手機導覽列「更多 ＋」（共用 rail 套件的規則不在此改，只在本站覆寫）。
- * 套件讓 .ku-universe-rail__more 可折行，320px 寬、字稍寬（系統字、字級放大）時「更多 ＋」會折成兩行，
- * 導覽列變高，而展開選單（開啟時符號變窄不折行）仍貼在原高度，與導覽列重疊。
- * 最後一欄至少 72px，320px 下收合／展開兩種狀態都是單行、導覽列高度一致。
- * 不強制 nowrap：文字放大到 200% 時要能折行，頁面才不會橫向溢出。
- */
+/* 逛月島與直接購買各自保留入口，窄螢幕的更多按鈕使用圖示和讀屏名稱。 */
 @media (max-width: 640px) {
-  .ku-universe-rail__nav:not(.ku-universe-rail__nav--more-current) { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(72px, .72fr); }
+  aside.ku-universe-rail .ku-universe-rail__nav {
+    grid-template-columns: 1fr .85fr 1fr 1fr minmax(80px, 1fr);
+  }
+  aside.ku-universe-rail .ku-universe-rail__nav > :is(a, button) {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 439px) {
+  aside.ku-universe-rail .ku-universe-rail__nav {
+    grid-template-columns: 1fr .85fr 1fr 1fr 44px;
+  }
+  aside.ku-universe-rail .ku-more-label { display: none; }
 }

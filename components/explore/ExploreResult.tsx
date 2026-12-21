@@ -61,6 +61,7 @@ export default function ExploreResult({ language, mbtiType, suffix, personality,
   const stateAsset = getStateAsset(personality.stateGroup);
   const v2ReportUrl = `/read/${fullType}?from=mbti_explore_result&source=v15_result`;
   const dessertMenuUrl = `https://map.kiwimu.com/menu?from=mbti_explore_result&mbti=${encodeURIComponent(fullType)}`;
+  const shopUrl = `https://shop.kiwimu.com/?from=mbti_explore_result&mbti=${encodeURIComponent(fullType)}`;
   const passportUrl = `https://passport.kiwimu.com/?screen=passport&tab=hub&from=mbti_explore_result&mbti=${encodeURIComponent(fullType)}`;
   const [shareBusy, setShareBusy] = useState(false);
   const [shareMessage, setShareMessage] = useState('');
@@ -188,6 +189,10 @@ export default function ExploreResult({ language, mbtiType, suffix, personality,
           {manualShare ? <a href={shareUrl.toString()} style={{ fontSize: 14, lineHeight: 1.7, overflowWrap: 'anywhere', color: tk.ink }}>{shareUrl.toString()}</a> : null}
           <a href={dessertMenuUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackButtonClick('explore_result_to_dessert', 'explore_result', dessertMenuUrl)} style={{ display: 'block', padding: '16px 24px', background: tk.acid, border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 700, fontSize: 15, textDecoration: 'none', textAlign: 'center' as const }}>
             {copy.dessert}
+          </a>
+          <a href={shopUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackButtonClick('explore_result_to_shop', 'explore_result', shopUrl)}
+            style={{ display: 'block', padding: '16px 24px', border: `1.5px solid ${tk.ink}`, color: tk.ink, textAlign: 'center', textDecoration: 'none', fontWeight: 700 }}>
+            {{ zh: '直接到商城選購', en: 'Shop desserts', ja: 'オンラインショップで選ぶ', ko: '온라인 스토어에서 구매하기' }[language]}
           </a>
           <a href="/" onClick={() => trackButtonClick('explore_result_to_v1', 'explore_result', '/')} style={{ display: 'block', padding: '16px 24px', background: 'transparent', border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 600, fontSize: 14, textDecoration: 'none', textAlign: 'center' as const }}>
             {resultCopy.fullQuizButton}

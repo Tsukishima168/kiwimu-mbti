@@ -331,6 +331,13 @@
       if (entryFrom) gaConfig.entry_from = entryFrom;
       if (ignoreReferrer) gaConfig.ignore_referrer = true;
       window.gtag('config', gaId, gaConfig);
+      const entry = new URLSearchParams(window.location.search);
+      if (/^\/explore\/?$/.test(window.location.pathname) && entry.get('utm_source') === 'table' && entry.get('utm_medium') === 'qr') {
+        window.gtag('event', 'entrance_scan', {
+          site_id: 'mbti_lab', entrance_source: 'table', entrance_medium: 'qr',
+          entrance_campaign: entry.get('utm_campaign') || undefined,
+        });
+      }
 
       // 客人手機上的錯誤：送 client_error 到 GA4（每頁最多 5 筆、同一錯誤只送一次，不含個資）
       const sentErrors = new Set();
