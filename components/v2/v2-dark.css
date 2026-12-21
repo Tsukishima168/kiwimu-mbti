@@ -2388,6 +2388,19 @@
   .v2-surface .ad-compare-scroll { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding: 4px 0 16px; scrollbar-color: var(--moss) var(--bg-1); }
   .ad-compare-scroll .ad-subtype-card { scroll-snap-align: start; }
 }
+/* 短螢幕（手機橫向、iPhone SE、LINE 內建瀏覽器工具列展開）：價格、開始鍵與暫存說明先出現，介紹與數字往後排。 */
+@media (max-width: 700px) and (max-height: 740px) {
+  .ad-welcome-layout { padding-top: var(--space-tight, 12px); gap: 28px; }
+  .ad-welcome-copy { display: flex; flex-direction: column; }
+  .ad-welcome-copy .ad-welcome-intro { order: 2; }
+  .ad-welcome-eyebrow { margin-bottom: 12px; }
+  .ad-welcome-copy h1 { font-size: clamp(24px, 7vw, 32px); line-height: 1.4; margin-bottom: 14px; }
+  .ad-welcome-pricing { margin-top: 0; }
+  .ad-welcome .ad-btn-row { margin-top: 12px; }
+  .ad-welcome-facts { margin: 20px 0 0; }
+  .ad-welcome-lead { margin-top: 20px; }
+}
+.ad-welcome .ad-btn-row > .ad-welcome-draft-note { margin: 0; }
 @media (max-width: 700px) and (max-height: 680px) {
   .v2-surface .ad-question-wrap { min-height: 0; padding-top: 16px; }
 }
