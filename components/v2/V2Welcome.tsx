@@ -16,6 +16,7 @@ export default function V2Welcome({ onStart, knownType, resumeCount, onResume, d
   const restartRef = useRef<HTMLButtonElement>(null);
   const keepRef = useRef<HTMLButtonElement>(null);
   const confirmationId = useId();
+  const draftNoteId = useId();
   useEffect(() => {
     if (focusAction) entryRef.current?.focus();
   }, [focusAction]);
@@ -36,8 +37,8 @@ export default function V2Welcome({ onStart, knownType, resumeCount, onResume, d
           <p className="ad-welcome-eyebrow">{hasDraft ? '繼續未完成的測驗' : '40 個生活情境，認識自己的反應'}</p>
           <h1>{hasDraft ? <>你的進度還在。<br /><em>準備好，就繼續。</em></> : <>你有自己的樣子。<br /><em>也有此刻的狀態。</em></>}</h1>
           {!hasDraft ? <>
-            <p className="ad-welcome-lead">每題選一個比較像你的反應。答完後，看看你如何與人相處、面對工作，以及對應的甜點故事。</p>
-            <dl className="ad-welcome-facts">
+            <p className="ad-welcome-lead ad-welcome-intro">每題選一個比較像你的反應。答完後，看看你如何與人相處、面對工作，以及對應的甜點故事。</p>
+            <dl className="ad-welcome-facts ad-welcome-intro">
               <div><dt>生活情境</dt><dd>{V2_TAIWAN_QUESTIONS.length}<span>題</span></dd></div>
               <div><dt>閱讀視角</dt><dd>32<span>種</span></dd></div>
               <div><dt>你的步調</dt><dd className="ad-welcome-pace">慢慢來</dd></div>
@@ -55,7 +56,10 @@ export default function V2Welcome({ onStart, knownType, resumeCount, onResume, d
           <div className="ad-btn-row">
             {onStart ? (hasDraft
               ? <button ref={restartRef} className="ad-welcome-secondary ad-welcome-restart" type="button" aria-expanded={confirmRestart} aria-controls={confirmRestart ? confirmationId : undefined} onClick={() => confirmRestart ? cancelRestart() : setConfirmRestart(true)}>重新開始 40 題</button>
-              : <button ref={entryRef} className="ad-btn-primary" type="button" onClick={onStart}>開始 40 題探索 <span aria-hidden="true">→</span></button>)
+              : <>
+                <button ref={entryRef} className="ad-btn-primary" type="button" onClick={onStart} aria-describedby={draftNoteId}>開始 40 題探索 <span aria-hidden="true">→</span></button>
+                <p id={draftNoteId} className="ad-welcome-note ad-welcome-draft-note">中途可按「暫停作答」，24 小時內回到這個分頁就能接著答。換手機、換瀏覽器，或從 LINE 開到外部瀏覽器，進度不會跟著過去。</p>
+              </>)
               : <a className="ad-btn-primary" href="/read/quiz">開始 40 題探索 <span aria-hidden="true">→</span></a>}
             {confirmRestart ? <section id={confirmationId} className="ad-restart-confirm" aria-label="確認重新開始" onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); cancelRestart(); } }}>
               <p>重新開始會清除已答的 {resumeCount} 題。要從第 1 題重來嗎？</p>
@@ -66,7 +70,6 @@ export default function V2Welcome({ onStart, knownType, resumeCount, onResume, d
             </section> : null}
             {!hasDraft ? <a className="ad-welcome-secondary" href={onStart ? '/read' : '/explore'}>{onStart ? '了解測驗與報告' : '改做 V1.5 快速測驗'}</a> : null}
           </div>
-          {onStart && !hasDraft ? <p className="ad-welcome-note">中途可按「暫停作答」，回來再繼續。進度只留在此分頁，不會同步到帳號；請在 24 小時內完成。</p> : null}
           {!pricing.promo && import.meta.env.VITE_V2_CHECKOUT_ENABLED !== 'true' ? <p className="ad-welcome-note">目前尚未開放新購買。已購報告可從「我的報告」繼續閱讀。</p> : null}
         </section>
         <aside className="ad-welcome-art" aria-label="Kiwimu 敘事圖鑑選頁">
