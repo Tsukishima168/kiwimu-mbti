@@ -75,6 +75,59 @@ try {
       await page.screenshot({ path: path.join(directory, `report-${width}-text200.png`), fullPage: true });
     } finally { await t.close(); }
   }
+  // V1 結果頁：重測要先確認，取消完全不動；底部工具列在手機至少 44px 且不超出畫面。
+  for (const width of [320, 390, 1280]) {
+    const t = await context(browser, server.url, { viewport: { width, height: 844 } });
+    try {
+      const page = await t.ctx.newPage();
+      await page.addInitScript(() => {
+        window.__events = [];
+        const record = (...args) => window.__events.push(JSON.stringify(args));
+        for (const name of ['gtag', 'fbq']) Object.defineProperty(window, name, { get: () => record, set() {}, configurable: true });
+      });
+      await startQuiz(page, server.url, 'v1');
+      for (let question = 1; question <= 40; question++) {
+        await page.getByText(`${question} / 40`, { exact: true }).waitFor();
+        await page.locator('.classic-quiz-option').first().click();
+      }
+      const retest = page.getByRole('button', { name: '重測', exact: true });
+      await retest.waitFor({ timeout: 20000 });
+      assert.equal(new URL(page.url()).pathname, '/quiz/result');
+      await assertNoOverflow(page);
+      if (width < 768) {
+        for (const button of await retest.locator('xpath=..').locator('button').all()) {
+          const box = await button.boundingBox();
+          assert.ok(box.width >= 44 && box.height >= 44, 'Result actions keep a 44px touch area');
+          assert.ok(box.x >= 0 && box.x + box.width <= width, 'Result actions stay inside the viewport');
+          assert.ok((await button.innerText()).trim(), 'Result actions show what they do');
+        }
+        const banner = page.getByText('你的靈魂配方將在離開後消散').locator('xpath=..');
+        assert.ok(await banner.evaluate(e => e.scrollWidth <= e.clientWidth), 'Banner arrow stays inside its background');
+        const [upper, lower] = [await banner.boundingBox(), await retest.locator('xpath=..').boundingBox()];
+        assert.ok(upper.y + upper.height <= lower.y, 'Banner does not touch the toolbar');
+      }
+      await page.screenshot({ path: path.join(directory, `result-${width}.png`) });
+      const state = () => page.evaluate(() => [location.href, sessionStorage.getItem('last_quiz_result'), sessionStorage.getItem('last_quiz_scores'), window.__events.filter(e => /retest/i.test(e)).length]);
+      const before = await state();
+      assert.ok(before[1], 'A finished quiz keeps its result');
+      const dialog = page.getByRole('dialog', { name: '要重新開始嗎？' });
+      for (const dismiss of [() => page.getByRole('button', { name: '取消', exact: true }).click(), () => page.keyboard.press('Escape'), () => page.keyboard.press('Enter')]) {
+        await retest.focus(); await page.keyboard.press('Enter');
+        await dialog.waitFor({ timeout: 3000 });
+        assert.equal(await page.evaluate(() => document.activeElement?.textContent.trim()), '取消', 'The safe choice is focused first');
+        await page.screenshot({ path: path.join(directory, `retest-${width}.png`) });
+        await dismiss();
+        await dialog.waitFor({ state: 'hidden' });
+        assert.deepEqual(await state(), before, 'Cancelling keeps the result and sends nothing');
+        assert.equal(await retest.evaluate(e => e === document.activeElement), true, 'Focus returns to the retest button');
+      }
+      await retest.click(); await page.getByRole('button', { name: '重新開始', exact: true }).click();
+      await page.getByRole('button', { name: /V1｜經典/ }).waitFor();
+      assert.equal(await page.evaluate(() => sessionStorage.getItem('last_quiz_result')), null);
+      assert.equal(t.errors.length, 0);
+      results.push({ width, version: 'v1-result', retestConfirmed: true, cancelKeepsResult: true, overflow: 0 });
+    } finally { await t.close(); }
+  }
   await writeFile(path.join(directory, 'results.json'), JSON.stringify({ results, mocks: server.effects, realExternalWrites: 0 }, null, 2));
   console.log(`Accessibility: ${results.length} cases passed; artifacts: ${directory}`);
 } finally { await browser.close(); await server.close(); }

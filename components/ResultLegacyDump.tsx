@@ -13,6 +13,7 @@ import { getCelebrityArchetypes } from '../data/celebrityData';
 import html2canvas from 'html2canvas';
 import UserMenu from './UserMenu';
 import { shareResultToLine } from '../utils/liffShare';
+import RetestConfirmDialog from './RetestConfirmDialog';
 import { trackResultDownload, trackResultShare, trackButtonClick, trackResultView } from '../utils/analytics';
 import { MARKETING_EVENTS, trackLINEEvent } from '../utils/marketingPixels';
 import { trackOutboundClick } from '../utils/utmTracking';
@@ -256,6 +257,10 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
       },
     });
   };
+
+  // 看朋友的結果時沒有自己的結果可失去，直接開始；其他情況先確認。
+  const [confirmRetest, setConfirmRetest] = useState(false);
+  const handleRetestClick = () => (isSharedView ? onRetest() : setConfirmRetest(true));
 
   const handleLineShare = async () => {
     trackResultShare('line', `${resultData.id}-${identitySuffix}`, user?.uid);
@@ -579,6 +584,13 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
         <div className="fixed top-[calc(var(--ku-rail-height)+1.5rem)] right-6 z-50">
           <UserMenu user={user ?? null} onLogin={onLogin} onLogout={onLogout} />
         </div>
+      )}
+
+      {confirmRetest && (
+        <RetestConfirmDialog
+          onCancel={() => setConfirmRetest(false)}
+          onConfirm={() => { setConfirmRetest(false); onRetest(); }}
+        />
       )}
 
       {showUnlockModal && (
@@ -1392,13 +1404,13 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
 
         {/* ── LOSS AVERSION BANNER — 匿名用戶才顯示，固定在浮動選單上方 */}
         {!isSharedView && (user == null || user.isAnonymous) && !isArchiveMode && (
-          <div className="fixed bottom-[88px] md:bottom-[100px] left-1/2 transform -translate-x-1/2 z-40 w-max max-w-[90vw]">
+          <div className="fixed bottom-[96px] md:bottom-[100px] left-1/2 transform -translate-x-1/2 z-40 w-max max-w-[90vw]">
             <div
               className="flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-xl cursor-pointer transition-all hover:scale-105 active:scale-95"
               style={{ background: '#D7C678', color: '#000' }}
               onClick={() => { trackButtonClick('login_gate_banner', 'result_floating'); triggerFullReportLogin('floating_banner'); }}
             >
-              <span className="text-[10px] md:text-[11px] font-black tracking-[0.08em] leading-tight whitespace-nowrap">
+              <span className="text-[10px] md:text-[11px] font-black tracking-[0.08em] leading-tight min-[360px]:whitespace-nowrap">
                 ✦ 你的靈魂配方將在離開後消散 — 入籍宇宙永久封存
               </span>
               <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
@@ -1407,15 +1419,17 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
         )}
 
         {/* Floating Menu - compact mobile actions */}
-        <div className="fixed bottom-6 md:bottom-12 left-1/2 transform -translate-x-1/2 bg-black/95 text-white p-1.5 md:p-3 rounded-full shadow-2xl flex items-center justify-between md:justify-center gap-1 md:gap-3 z-50 w-[calc(100vw-32px)] max-w-[430px] md:w-max md:max-w-[95vw] border border-white/10 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02]">
+        <div className="fixed bottom-6 md:bottom-12 left-1/2 transform -translate-x-1/2 bg-black/95 text-white p-1.5 md:p-3 rounded-3xl md:rounded-full shadow-2xl flex items-center justify-between md:justify-center gap-1 md:gap-3 z-50 w-[calc(100vw-32px)] max-w-[430px] md:w-max md:max-w-[95vw] border border-white/10 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02]">
           {/* LINE share */}
-          <button onClick={handleLineShare} className="shrink-0 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-[#06C755] hover:bg-[#05b34c] transition-all duration-300 border border-white/20 hover:scale-110 active:scale-95 shadow-lg" title="LINE 分享" aria-label="LINE 分享">
+          <button onClick={handleLineShare} className="shrink-0 w-12 h-12 flex flex-col md:flex-row gap-1 items-center justify-center rounded-2xl md:rounded-full bg-[#06C755] hover:bg-[#05b34c] transition-all duration-300 border border-white/20 hover:scale-110 active:scale-95 shadow-lg" title="LINE 分享" aria-label="LINE 分享">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 md:w-6 md:h-6"><path d="M12 2C6.48 2 2 5.92 2 10.75c0 3.39 2.21 6.36 5.56 7.82-.16.63-.58 2.24-.66 2.65-.12.65.26 1.07 1 1.07.39 0 .86-.17 3.5-3.04.83.1 1.68.16 2.55.16 5.52 0 10-3.92 10-8.75S19.52 2 12 2zm1.09 11h-2.18c-.28 0-.5-.22-.5-.5v-1.63H8.78c-.28 0-.5-.22-.5-.5V8.87c0-.28.22-.5.5-.5h4.31c.28 0 .5.22.5.5v1.63h1.63c.28 0 .5.22.5.5v1.62c0 .28-.22.5-.5.5z" /></svg>
+            <span className="md:hidden text-xs leading-none tracking-normal font-bold text-black">LINE</span>
           </button>
           <div className="hidden md:block shrink-0 w-[1px] h-4 md:h-6 bg-white/20"></div>
           {/* Retest */}
-          <button onClick={onRetest} className="shrink-0 w-10 h-10 md:w-auto md:h-auto md:px-8 md:py-3 rounded-full hover:bg-gray-800 transition-all duration-300 text-[9px] md:text-[11px] font-bold tracking-[0.05em] md:tracking-[0.2em] uppercase whitespace-nowrap hover:scale-105 active:scale-95 flex items-center justify-center" title="重測" aria-label="重測">
+          <button onClick={handleRetestClick} className="shrink-0 w-12 h-12 md:w-auto md:h-auto md:px-8 md:py-3 rounded-2xl md:rounded-full hover:bg-gray-800 transition-all duration-300 text-[9px] md:text-[11px] font-bold tracking-[0.05em] md:tracking-[0.2em] uppercase whitespace-nowrap hover:scale-105 active:scale-95 flex flex-col md:flex-row gap-1 md:gap-0 items-center justify-center" title="重測" aria-label="重測">
             <svg className="w-4 h-4 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.2"><path strokeLinecap="round" strokeLinejoin="round" d="M3 12a9 9 0 0 1 15.5-6.2M21 12a9 9 0 0 1-15.5 6.2M18.5 3.8V8h-4.2M5.5 20.2V16h4.2" /></svg>
+            <span className="md:hidden text-xs leading-none tracking-normal">重測</span>
             <span className="hidden md:inline">Retest 重測</span>
           </button>
           {/* Archive / 入籍宇宙 */}
@@ -1424,11 +1438,12 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
               <div className="hidden md:block shrink-0 w-[1px] h-4 md:h-6 bg-white/20"></div>
               <button
                 onClick={() => { trackButtonClick(!user || user.isAnonymous ? '入籍宇宙' : '我的甜點館', 'result_floating'); onViewArchive(); }}
-                className="shrink-0 w-10 h-10 md:w-auto md:h-auto md:px-8 md:py-3 rounded-full hover:bg-gray-800 transition-all duration-300 text-[9px] md:text-[11px] font-bold tracking-[0.05em] md:tracking-[0.2em] whitespace-nowrap hover:scale-105 active:scale-95 flex items-center justify-center"
+                className="shrink-0 w-12 h-12 md:w-auto md:h-auto md:px-8 md:py-3 rounded-2xl md:rounded-full hover:bg-gray-800 transition-all duration-300 text-[9px] md:text-[11px] font-bold tracking-[0.05em] md:tracking-[0.2em] whitespace-nowrap hover:scale-105 active:scale-95 flex flex-col md:flex-row gap-1 md:gap-0 items-center justify-center"
                 title={!user || user.isAnonymous ? '入籍 Kiwimu 宇宙，永久保存你的靈魂配方' : '查看我的甜點館'}
                 aria-label={!user || user.isAnonymous ? '入籍宇宙' : '我的甜點館'}
               >
                 <svg className="w-4 h-4 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3l2.2 5.3L20 9l-4.4 3.8 1.3 5.8L12 15.5l-4.9 3.1 1.3-5.8L4 9l5.8-.7L12 3z" /></svg>
+                <span className="md:hidden text-xs leading-none tracking-normal">{!user || user.isAnonymous ? '入籍' : '甜點館'}</span>
                 <span className="hidden md:inline">{!user || user.isAnonymous ? '入籍宇宙 ✦' : '我的甜點館'}</span>
               </button>
             </>
@@ -1448,23 +1463,25 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
           {/* 複製連結 */}
           <button
             onClick={handleCopyShareLink}
-            className="shrink-0 flex items-center justify-center gap-1 md:gap-1.5 w-10 h-10 md:w-auto md:h-auto md:px-6 md:py-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 text-[9px] md:text-[11px] font-bold tracking-[0.05em] md:tracking-[0.15em] uppercase whitespace-nowrap hover:scale-105 active:scale-95"
+            className="shrink-0 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-1.5 w-12 h-12 md:w-auto md:h-auto md:px-6 md:py-3 rounded-2xl md:rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 text-[9px] md:text-[11px] font-bold tracking-[0.05em] md:tracking-[0.15em] uppercase whitespace-nowrap hover:scale-105 active:scale-95"
             title="複製連結分享給朋友"
             aria-label="複製連結"
           >
-            <svg className="w-3 h-3 md:w-4 md:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+            <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+            <span className="md:hidden text-xs leading-none tracking-normal">複製</span>
             <span className="hidden md:inline">複製連結</span>
           </button>
           <div className="hidden md:block shrink-0 w-[1px] h-4 md:h-6 bg-white/20"></div>
           {/* IG Story download — highlighted as primary CTA */}
           <button
             onClick={handleDownloadIG}
-            className="shrink-0 flex items-center justify-center gap-1.5 md:gap-2 w-10 h-10 md:w-auto md:h-auto md:px-5 md:py-3 rounded-full transition-all duration-300 active:scale-95 hover:scale-105 shadow-lg"
+            className="shrink-0 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 w-12 h-12 md:w-auto md:h-auto md:px-5 md:py-3 rounded-2xl md:rounded-full transition-all duration-300 active:scale-95 hover:scale-105 shadow-lg"
             style={{ background: '#D7C678', color: '#000' }}
             title="下載 IG Story 限動圖卡"
             aria-label="下載 IG Story 限動圖卡"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="md:w-5 md:h-5 shrink-0"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>
+            <span className="md:hidden text-xs leading-none tracking-normal font-bold">限動</span>
             <span className="hidden md:inline text-[9px] md:text-[11px] font-black tracking-[0.05em] md:tracking-[0.15em] uppercase whitespace-nowrap">限動</span>
           </button>
         </div>
