@@ -42,6 +42,8 @@ const cases = [
   ['/api/linepay/cancel?mbtiType=ESTJ-A&orderId=test', false],
   ['/api/v2/report', false],
   ['/api/discord/callback?code=test', false],
+  ['/v1', false],
+  ['/v1?from=ig', false],
   ['/', true],
   ['/quiz', true],
   ['/explore', true],
