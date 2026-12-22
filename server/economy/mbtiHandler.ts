@@ -13,6 +13,8 @@ import { getEconomyAdminClient } from './supabaseAdmin.js';
 const MAX_REQUEST_BYTES = 4_096;
 const ATTEMPT_TTL_MS = 2 * 60 * 60 * 1_000;
 const PENDING_CLAIM_TTL_MS = 7 * 24 * 60 * 60 * 1_000;
+// PostgREST: function not found in the schema cache.
+const RPC_NOT_DEPLOYED_CODE = 'PGRST202';
 
 function economyResponse(
   response: VercelResponse,
@@ -92,12 +94,20 @@ export async function handleMbtiEconomyRequest(
       });
 
   if (rpcResult.error) {
-    console.error('[economy] MBTI RPC unavailable', {
+    const details = {
       requestId,
       operation: operation === 'attempt' ? 'issue_attempt' : 'complete_attempt',
       authenticated: Boolean(actorUserId),
       code: rpcResult.error.code || null,
-    });
+    };
+    // The shared RPCs ship with the Shop Economy v2 migration. Until that
+    // migration is applied the function is missing, which means rollout is
+    // off, not that something broke. Keep real failures as errors.
+    if (rpcResult.error.code === RPC_NOT_DEPLOYED_CODE) {
+      console.warn('[economy] MBTI RPC not deployed yet; rollout disabled', details);
+    } else {
+      console.error('[economy] MBTI RPC unavailable', details);
+    }
     return economyResponse(response, 503, requestId, 'ROLLOUT_DISABLED');
   }
 
