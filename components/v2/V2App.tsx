@@ -1298,8 +1298,7 @@ export default function V2App({ user }: V2AppProps) {
             {isReportLoading ? '正在驗證並載入完整報告'
               : currentAccess?.status === 'error' ? '完整報告暫時無法載入'
                 : showPromoOffer ? V2_PROMO_PAYWALL_COPY.title
-                  : currentAccess?.status === 'denied' ? '請確認報告的購買帳號'
-                    : IS_CHECKOUT_ENABLED ? '解鎖這份完整 V2 報告' : '完整報告尚未開放新購買'}
+                  : IS_CHECKOUT_ENABLED ? '解鎖這份完整報告' : '完整報告尚未開放新購買'}
           </h2>
           <p className="ad-paywall-sub">
             {isReportLoading
@@ -1358,7 +1357,7 @@ export default function V2App({ user }: V2AppProps) {
           ) : null}
           {!isReportLoading && (currentAccess?.status === 'error' || (currentAccess?.status === 'denied' && !showPromoOffer)) ? (
             <div className="ad-paywall-actions">
-              {!auth.isLoggedIn && currentAccess.status === 'denied' ? <button type="button" className="ad-btn-primary ad-btn-center" onClick={() => { setReportMessage(''); void loginWithGoogle({ onError: setReportMessage }); }}>登入購買時的帳號 ↗</button> : null}
+              {!auth.isLoggedIn && currentAccess.status === 'denied' ? <button type="button" className="ad-btn-ghost ad-btn-center" onClick={() => { setReportMessage(''); void loginWithGoogle({ onError: setReportMessage }); }}>已經解鎖過？登入原本的帳號 ↗</button> : null}
               <button type="button" className="ad-btn-ghost ad-btn-center" onClick={() => setReportRefresh(value => value + 1)}>重新載入報告</button>
               <a className="ad-btn-ghost ad-btn-center" href="/read/library">查看我的報告 ↗</a>
             </div>
