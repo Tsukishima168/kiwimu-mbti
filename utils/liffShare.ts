@@ -4,6 +4,9 @@ const loadLiff = async () => (await import('@line/liff')).default;
 
 const liffId = import.meta.env.VITE_LINE_LIFF_ID;
 
+// 初始化成功才會有值。按下分享時靠它當場判斷要走 LIFF 還是一般連結，不能先 await。
+let readyLiff: Awaited<ReturnType<typeof loadLiff>> | null = null;
+
 export const initLiff = async () => {
     if (!liffId) {
         console.warn('VITE_LINE_LIFF_ID is not set in environment variables');
@@ -12,6 +15,7 @@ export const initLiff = async () => {
     try {
         const liff = await loadLiff();
         await liff.init({ liffId });
+        readyLiff = liff;
         console.log('LIFF initialized successfully.');
         return true;
     } catch {
@@ -20,13 +24,37 @@ export const initLiff = async () => {
     }
 };
 
+const canUseSharePicker = (liff: NonNullable<typeof readyLiff>): boolean => {
+    try {
+        return liff.isLoggedIn() && liff.isApiAvailable('shareTargetPicker');
+    } catch {
+        return false;
+    }
+};
+
+// 沒有 LIFF 時的退回方式：開 LINE 的文字分享頁（與結果頁解鎖視窗的 LINE 分享同一種連結與文字）。
+const lineTextShareUrl = (mbtiType: string, dessertTitle: string): string => {
+    const shareUrl = `${window.location.origin}?r=${mbtiType}`;
+    const text = `我在 Kiwimu 測出了靈魂甜點「${dessertTitle}」！你是哪種甜點？👉 ${shareUrl}`;
+    return `https://line.me/R/msg/text/?${encodeURIComponent(text)}`;
+};
+
 /**
- * Triggers the LINE Share Target Picker.
+ * Triggers the LINE Share Target Picker, or LINE's text share page when LIFF is
+ * missing or fails. A dismissed picker stays silent.
  * @param {string} mbtiType - The user's MBTI result (e.g., INFP)
  * @param {string} dessertTitle - The recommended dessert name
- * @returns {Promise<boolean>} - True if shared successfully, false otherwise.
+ * @returns {Promise<boolean>} - True only if shared through the picker.
  */
 export const shareResultToLine = async (mbtiType: string, dessertTitle: string): Promise<boolean> => {
+    const fallbackUrl = lineTextShareUrl(mbtiType, dessertTitle);
+    const liff = readyLiff;
+    if (!liff || !canUseSharePicker(liff)) {
+        // 必須在點擊當下同步開啟：iPhone Safari 會擋掉 await 之後的 window.open。被擋就改在本頁開。
+        if (!window.open(fallbackUrl)) window.location.href = fallbackUrl;
+        return false;
+    }
+
     // R7: mbti.kiwimu.com does not resolve (no DNS record) — link to the real,
     // existing kiwimu.com route instead. `from` lets the landing site's
     // kw_attr cookie (R4) record that this visit came from a LINE share.
@@ -104,19 +132,6 @@ export const shareResultToLine = async (mbtiType: string, dessertTitle: string):
     };
 
     try {
-        const liff = await loadLiff();
-        if (!liff.isLoggedIn()) {
-            // For shareTargetPicker to work in external browser, user might need to login,
-            // but usually this is used inside the LINE in-app browser where login is automatic.
-            console.warn("LIFF is not logged in. shareTargetPicker may fail if not in LINE app.");
-        }
-
-        if (!liff.isApiAvailable('shareTargetPicker')) {
-            console.warn('shareTargetPicker is not available in this environment.');
-            // Fallback could be handled by the caller, e.g. copying a link
-            return false;
-        }
-
         const res = await liff.shareTargetPicker([flexMessage]);
         if (res) {
             console.log('Flex message sent successfully');
@@ -127,6 +142,8 @@ export const shareResultToLine = async (mbtiType: string, dessertTitle: string):
         }
     } catch {
         console.warn('LINE sharing unavailable in this browser.');
+        // 這裡已在 await 之後，開新視窗會被擋，改用不會被擋的導頁。
+        window.location.href = fallbackUrl;
         return false;
     }
 };

@@ -33,10 +33,10 @@ const NotFound: React.FC<NotFoundProps> = ({ onHome }) => {
                 <h1 className="text-4xl md:text-6xl font-display font-bold text-kiwi-dark tracking-tighter">
                     404
                 </h1>
-                <h2 className="text-xl md:text-2xl font-serif font-bold text-gray-500 italic">
+                <h2 className="text-xl md:text-2xl font-serif font-bold text-gray-600 italic">
                     {t('not_found_title')}
                 </h2>
-                <p className="text-sm md:text-base text-gray-400 font-mono leading-relaxed whitespace-pre-line">
+                <p className="text-sm md:text-base text-gray-600 font-mono leading-relaxed whitespace-pre-line">
                     {t('not_found_desc')}
                 </p>
             </div>
@@ -44,10 +44,10 @@ const NotFound: React.FC<NotFoundProps> = ({ onHome }) => {
             {/* Action Button */}
             <button
                 onClick={onHome}
-                className="mt-12 group relative px-8 py-3 bg-white text-kiwi-dark border border-kiwi-dark rounded-full font-mono text-xs md:text-sm font-bold tracking-[0.2em] uppercase hover:bg-kiwi-dark hover:text-white transition-all duration-500 shadow-lg hover:shadow-xl hover:-translate-y-1"
+                className="mt-12 group relative min-h-11 px-8 py-3 bg-white text-kiwi-dark border border-kiwi-dark rounded-full font-mono text-xs md:text-sm font-bold tracking-[0.2em] uppercase hover:bg-kiwi-dark hover:text-white transition-all duration-500 shadow-lg hover:shadow-xl hover:-translate-y-1"
             >
                 <span>{t('not_found_button')}</span>
-                <span className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-[10px] text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                <span className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-gray-600 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                     {t('not_found_button_hint')}
                 </span>
             </button>

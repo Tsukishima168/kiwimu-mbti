@@ -31,9 +31,16 @@
             ]
         }
     ],
+    "redirects": [
+        {
+            "source": "/v1",
+            "destination": "/quiz",
+            "permanent": false
+        }
+    ],
     "rewrites": [
         {
-            "source": "/(quiz|quiz/result|quiz/archive|v1)",
+            "source": "/(quiz|quiz/result|quiz/archive)",
             "destination": "/index.html"
         },
         {

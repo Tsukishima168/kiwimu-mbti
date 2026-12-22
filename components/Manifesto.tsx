@@ -58,7 +58,7 @@ const Manifesto: React.FC<ManifestoProps> = ({ onProceed }) => {
                 <div className="pt-8">
                     <button
                         onClick={() => { trackButtonClick('I am ready', 'manifesto'); onProceed(); }}
-                        className="group relative inline-flex items-center justify-center px-16 py-5 border border-black overflow-hidden transition-all hover:bg-black hover:scale-[1.02] active:scale-95 shadow-md hover:shadow-xl"
+                        className="group relative inline-flex items-center justify-center px-6 min-[380px]:px-16 py-5 border border-black overflow-hidden transition-all hover:bg-black hover:scale-[1.02] active:scale-95 shadow-md hover:shadow-xl"
                     >
                         <span className="relative z-10 text-xs font-bold tracking-[0.3em] uppercase group-hover:text-white transition-colors duration-500 whitespace-nowrap">
                             {t('manifesto_ready')}

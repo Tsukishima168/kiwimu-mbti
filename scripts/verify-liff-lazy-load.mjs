@@ -30,6 +30,8 @@ const bundledSdk = readdirSync(path.join(dist, 'assets'))
   .filter((name) => name.endsWith('.js'))
   .map((name) => path.join(dist, 'assets', name))
   .filter((file) => readFileSync(file, 'utf8').includes('LIFF_STORE:'));
-assert.ok(bundledSdk.length, 'Optional LINE SDK must still be included for sharing');
+// Without a LIFF ID the share buttons use LINE's text link, so the bundler may
+// drop the SDK entirely; with an ID it must still ship as an optional chunk.
+if (process.env.VITE_LINE_LIFF_ID) assert.ok(bundledSdk.length, 'Optional LINE SDK must still be included for sharing');
 assert.ok(bundledSdk.every((file) => !visited.has(file)), 'SDK must only be reachable after the guarded action');
 console.log(`LINE SDK build regression: ${visited.size} eager modules checked; ${bundledSdk.length} SDK chunk kept optional`);
