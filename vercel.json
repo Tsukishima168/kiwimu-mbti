@@ -36,6 +36,11 @@
             "source": "/v1",
             "destination": "/quiz",
             "permanent": false
+        },
+        {
+            "source": "/v1/",
+            "destination": "/quiz",
+            "permanent": false
         }
     ],
     "rewrites": [

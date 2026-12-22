@@ -44,6 +44,8 @@ const cases = [
   ['/api/discord/callback?code=test', false],
   ['/v1', false],
   ['/v1?from=ig', false],
+  ['/v1/', false],
+  ['/v1/?from=ig', false],
   ['/', true],
   ['/quiz', true],
   ['/explore', true],
