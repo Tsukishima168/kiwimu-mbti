@@ -65,6 +65,8 @@ function renderPaywall(instant: string, options: { loggedIn: boolean; promoEnded
   const buttons = findAll(tree, node => node.type === 'button');
   return {
     text: textOf(tree),
+    title: textOf(findAll(tree, node => node.props.className === 'ad-paywall-title')[0]),
+    primary: buttons.filter(button => String(button.props.className).includes('ad-btn-primary')),
     freeCta: buttons.filter(button => button.props.onClick === handlers.handlePromoUnlock),
     paidCta: buttons.filter(button => button.props.onClick === handlers.handleCheckout),
   };
@@ -86,7 +88,7 @@ describe('V2 paywall CTA across the promo boundary (rendered from V2App.tsx)', (
     expect(view.paidCta).toHaveLength(0);
     expect(view.text).toContain(V2_PROMO_PAYWALL_COPY.priceNote);
     expect(view.text).not.toContain(`NT$${V2_REPORT_PRICE_TWD} · 單次解鎖`);
-    expect(view.text).not.toContain('登入購買時的帳號');
+    expect(view.text).not.toContain('登入原本的帳號');
   });
 
   it('keeps the free CTA at the previous end of the promo (2026-12-01 00:00 Taipei)', () => {
@@ -103,6 +105,10 @@ describe('V2 paywall CTA across the promo boundary (rendered from V2App.tsx)', (
     expect(textOf(view.paidCta[0])).toBe(`NT$${V2_REPORT_PRICE_TWD} 解鎖這份完整報告`);
     expect(view.text).toContain(`NT$${V2_REPORT_PRICE_TWD} · 單次解鎖`);
     expect(view.text).not.toContain(V2_PROMO_PAYWALL_COPY.priceNote);
+    // 2027-01-01 起的新訪客：標題是解鎖，不是「請確認購買帳號」；主按鈕只有一顆。
+    expect(view.title).toBe('解鎖這份完整報告');
+    expect(view.primary).toHaveLength(1);
+    expect(view.text.includes('已經解鎖過？登入原本的帳號')).toBe(!loggedIn);
   });
 
   it('switches to the paid checkout once the server reports the promo ended, even before the client clock does', () => {
