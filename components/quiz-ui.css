@@ -10,6 +10,8 @@
 .classic-quiz button, .quiz-resume button { touch-action: manipulation; }
 .classic-intro .kw-quiz-entry__quick { display: flex; margin-top: .25rem; }
 .classic-quiz h2 { scroll-margin-top: calc(var(--ku-rail-height, 0px) + 100px); }
+/* 換題時由程式聚焦標題（給讀屏），標題不能操作，不畫外框；按鈕與連結的鍵盤外框照舊。 */
+.classic-quiz h2:focus { outline: none; }
 .classic-quiz-option[aria-pressed='true'] { border-color: #121212; background: #fff; }
 .classic-quiz-option:disabled:not([aria-pressed='true']) { opacity: .55; }
 .quiz-resume {
