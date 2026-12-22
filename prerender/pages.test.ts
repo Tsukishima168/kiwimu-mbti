@@ -105,10 +105,13 @@ describe('prerendered public pages', () => {
     }
   });
 
-  it('sends the old /v1 address to the quiz and touches no other route', () => {
+  it('sends the old /v1 address (with or without trailing slash) to the quiz and touches no other route', () => {
     const redirects: Array<{ source: string; destination: string; permanent: boolean }> = JSON.parse(read('vercel.json')).redirects ?? [];
     // 目的地不帶查詢字串，Vercel 會把原網址的 ?from=… 等參數原樣帶過去。
-    expect(redirects).toEqual([{ source: '/v1', destination: '/quiz', permanent: false }]);
+    expect(redirects).toEqual([
+      { source: '/v1', destination: '/quiz', permanent: false },
+      { source: '/v1/', destination: '/quiz', permanent: false },
+    ]);
   });
 });
 
