@@ -6,8 +6,8 @@
 // ============================================
 const PIXEL_CONFIG = {
   facebook: {
-    enabled: false, // 設為 true 啟用
-    pixelId: '', // 填入 Facebook Pixel ID
+    enabled: true,
+    pixelId: '934673545454888', // moon_moon月島 商家帳號的資料集（公開值，不是密鑰）
   },
   googleAds: {
     enabled: false, // 設為 true 啟用
@@ -62,8 +62,13 @@ declare global {
 }
 
 export function initFacebookPixel() {
-  if (!PIXEL_CONFIG.facebook.enabled || !PIXEL_CONFIG.facebook.pixelId) return;
-  
+  if (!PIXEL_CONFIG.facebook.enabled || !PIXEL_CONFIG.facebook.pixelId || window.fbq) return;
+  // 只在正式網域載入；自己人的裝置與網址帶登入憑證時不載入。
+  const { hostname, href } = window.location;
+  if (hostname !== 'kiwimu.com' && !hostname.endsWith('.kiwimu.com')) return;
+  if (/(?:^|; )kw_internal=1(?:;|$)/.test(document.cookie)) return;
+  if (/[?#&](access_token|refresh_token|code|token|email|phone)=/i.test(href)) return;
+
   // 載入 Facebook Pixel
   (function(f: any, b: any, e: any, v: any, n?: any, t?: any, s?: any) {
     if (f.fbq) return;
@@ -87,17 +92,23 @@ export function initFacebookPixel() {
     'https://connect.facebook.net/en_US/fbevents.js'
   );
 
+  window.fbq.disablePushState = true;
+  // 關閉自動蒐集按鈕文字與表單內容。
+  window.fbq('set', 'autoConfig', false, PIXEL_CONFIG.facebook.pixelId);
   window.fbq('init', PIXEL_CONFIG.facebook.pixelId);
   window.fbq('track', 'PageView');
   
   console.log('✅ Facebook Pixel 已初始化');
 }
 
-export function trackFacebookEvent(eventName: string, params?: any) {
+// 只送事件名稱。人格類型等參數不送給 Meta；測驗也不對應成 Purchase，免得混進真正的訂單。
+export function trackFacebookEvent(eventName: string) {
   if (!PIXEL_CONFIG.facebook.enabled || !window.fbq) return;
-  
-  window.fbq('track', eventName, params);
-  console.log('📊 Facebook 事件:', eventName, params);
+  if (eventName === MARKETING_EVENTS.PAGE_VIEW) return; // 初始化時已送過
+
+  if (eventName === MARKETING_EVENTS.VIEW_RESULT) window.fbq('track', 'ViewContent');
+  else if (eventName === MARKETING_EVENTS.CLICK_LINE_CTA) window.fbq('track', 'Contact');
+  else window.fbq('trackCustom', eventName);
 }
 
 // ============================================
@@ -272,16 +283,7 @@ export function trackMarketingEvent(
 ) {
   // Facebook
   if (PIXEL_CONFIG.facebook.enabled) {
-    const fbEventMap: Record<string, string> = {
-      [MARKETING_EVENTS.START_QUIZ]: 'InitiateCheckout',
-      [MARKETING_EVENTS.COMPLETE_QUIZ]: 'Purchase',
-      [MARKETING_EVENTS.VIEW_RESULT]: 'ViewContent',
-      [MARKETING_EVENTS.CLICK_LINE_CTA]: 'Lead',
-      [MARKETING_EVENTS.CLICK_DESSERT_LINK]: 'AddToCart',
-    };
-    
-    const fbEventName = fbEventMap[eventName] || eventName;
-    trackFacebookEvent(fbEventName, params);
+    trackFacebookEvent(eventName);
   }
   
   // TikTok
@@ -334,11 +336,7 @@ export function createCustomAudience(mbtiType: string, variant: string) {
     timestamp: new Date().toISOString()
   };
   
-  // Facebook 自訂參數
-  if (PIXEL_CONFIG.facebook.enabled && window.fbq) {
-    window.fbq('trackCustom', 'PersonalityType', audienceData);
-  }
-  
+  // 人格類型不送給 Meta（隱私）。
   // TikTok 自訂參數
   if (PIXEL_CONFIG.tiktok.enabled && window.ttq) {
     window.ttq.identify({
