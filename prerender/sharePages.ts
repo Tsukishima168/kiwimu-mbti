@@ -9,7 +9,7 @@ const escapeHtml = (value: string) =>
 /**
  * 分享預覽頁 /s/INFP-T：只給 LINE、FB、IG 等抓預覽的程式看，每一型有自己的圖與標題。
  * vercel.json 只把這些程式從 /?r=INFP-T 轉過來；客人點連結仍直接開首頁的結果，不經過這裡。
- * 萬一有人直接打開，立刻帶回 /?r=。圖片由 V1 原稿角色排版而成（public/assets/share）。
+ * 萬一有人直接打開，立刻帶回 /?r=；網址已帶 r 代表是被轉來的抓取程式，不再跳，免得來回。圖片由 V1 原稿角色排版而成（public/assets/share）。
  */
 export const renderSharePage = (code: string): string => {
   const [type, suffix] = code.split('-') as [string, 'A' | 'T'];
@@ -41,7 +41,7 @@ export const renderSharePage = (code: string): string => {
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="${image}">
-  <script>location.replace('/?r=${code}&from=mbti_result_share')</script>
+  <script>if(!/[?&]r=/.test(location.search))location.replace('/?r=${code}&from=mbti_result_share')</script>
 </head>
 <body><p><a href="${target}">看 ${title} 的結果</a></p></body>
 </html>
