@@ -37,6 +37,15 @@
     ],
     "redirects": [
         {
+            "source": "/",
+            "has": [
+                { "type": "query", "key": "r", "value": "(?<type>[EI][NS][TF][JP]-[AT])" },
+                { "type": "header", "key": "user-agent", "value": ".*(?:facebookexternalhit|Facebot|meta-externalagent|line-poker|Twitterbot|Discordbot|Slackbot|TelegramBot|WhatsApp|LinkedInBot).*" }
+            ],
+            "destination": "/s/:type",
+            "permanent": false
+        },
+        {
             "source": "/v1",
             "destination": "/quiz",
             "permanent": false

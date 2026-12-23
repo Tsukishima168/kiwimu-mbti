@@ -8,6 +8,7 @@ import { v1ReportCopy } from '../i18n/v1Report.generated';
 import { localizeFood, v1CardText } from '../i18n/v1CardText';
 import { trackResultView } from '../utils/analytics';
 import { shareResultToLine } from '../utils/liffShare';
+import { resultShareUrl } from '../utils/shareUrl';
 import { shareWithFeedback } from '../utils/shareFeedback';
 import type { PassportLoginUiOptions } from '../utils/authStorage';
 
@@ -123,8 +124,10 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
     const handleLineShare = async () => {
         const code = `${resultData.id}-${identitySuffix}`;
         await shareResultToLine(code, anchor.name, langKey === 'zh' ? undefined : cardText.lineShare
-            .replace('{dessert}', dessertName).replace('{url}', `${window.location.origin}?r=${code}`));
+            .replace('{dessert}', dessertName).replace('{url}', resultShareUrl(code, 'mbti_line_share')));
     };
+
+    const shareUrl = resultShareUrl(`${resultData.id}-${identitySuffix}`, 'mbti_result_share');
 
     // Handle Native Web Share API
     const handleNativeShare = async () => {
@@ -133,7 +136,7 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
         const outcome = await shareWithFeedback({
             title: t('share_title').replace('{id}', resultData.id).replace('{suffix}', identitySuffix).replace('{title}', i18nContent.title),
             text: t('share_text').replace('{dessert}', dessertName),
-            url: 'https://kiwimu.com/',
+            url: shareUrl,
         });
         setShareBusy(false);
         if (outcome === 'cancelled') return;
@@ -282,7 +285,7 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
 
                 {shareMessage ? <div role="status" className="absolute top-20 left-4 right-4 z-[60] bg-white border border-kiwi-dark p-4 text-sm leading-relaxed text-kiwi-dark">
                     <p>{shareMessage}</p>
-                    {manualShare ? <a href="https://kiwimu.com/" className="underline break-all">https://kiwimu.com/</a> : null}
+                    {manualShare ? <a href={shareUrl} className="underline break-all">{shareUrl}</a> : null}
                 </div> : null}
 
                 {/* Stories Progress Bar */}

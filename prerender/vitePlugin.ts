@@ -42,6 +42,12 @@ export const prerenderPublicPages = (): Plugin => {
             await mkdir(directory, { recursive: true });
             await writeFile(path.join(directory, 'index.html'), renderPage(template, page.seo, page.html));
           }
+          const { renderSharePage, SHARE_CODES } = await server.ssrLoadModule('/prerender/sharePages.ts') as typeof import('./sharePages');
+          for (const code of SHARE_CODES) {
+            const directory = path.join(outDir, 's', code);
+            await mkdir(directory, { recursive: true });
+            await writeFile(path.join(directory, 'index.html'), renderSharePage(code));
+          }
           await writeFile(path.join(outDir, 'feed.xml'), answerFeed());
           await writeFile(path.join(outDir, '404.html'), renderNotFound(template));
           config.logger.info(`prerendered ${pages.length} public pages + 404.html`);
