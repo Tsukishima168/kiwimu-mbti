@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./forest-skin.css";
+@import "./serif-subset.css";
 
 @theme {
   /* kiwi-bg is still used by frozen files (App.tsx, components/ResultLegacyDump.tsx):
@@ -13,7 +14,7 @@
   --color-kiwi-accent: #000000;
   --color-kiwi-gold: #d7c678;
 
-  --font-sans: "Noto Sans TC", sans-serif;
-  --font-serif: "Noto Serif TC", "Cormorant Garamond", serif;
-  --font-display: "Noto Serif TC", "Cormorant Garamond", serif;
+  --font-sans: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Noto Serif TC", serif;
+  --font-display: "Noto Serif TC", serif;
 }
