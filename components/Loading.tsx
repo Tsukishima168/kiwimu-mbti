@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { markFreshResult } from '../utils/freshResult';
 import './quiz-ui.css';
 
 interface LoadingProps {
@@ -15,6 +16,7 @@ const Loading: React.FC<LoadingProps> = ({ onFinished }) => {
       setProgress(prev => {
         if (prev >= 100) {
           clearInterval(interval);
+          markFreshResult();
           onFinished();
           return 100;
         }
