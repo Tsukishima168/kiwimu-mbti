@@ -9,6 +9,7 @@ export const V2UpgradeCard: React.FC<CardProps> = ({
   displayKeywords,
   onPrev,
   onRetest,
+  isArchiveMode,
   i18nContent,
   cardText,
 }) => {
@@ -74,7 +75,7 @@ export const V2UpgradeCard: React.FC<CardProps> = ({
             {cardText.v2.back}
           </button>
         )}
-        {onRetest && (
+        {onRetest && !isArchiveMode && (
           <button onClick={onRetest} className="mt-1 w-full min-h-11 text-xs text-white/70 underline underline-offset-4">
             {cardText.retake}
           </button>

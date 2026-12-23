@@ -465,11 +465,10 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
                 alt={`Kiwimu ${resultData.id}`}
                 crossOrigin="anonymous"
                 style={{
-                  maxWidth: '100%',
-                  width: '100%',
+                  // 下載用的 html2canvas 不支援 object-fit，寬度要照原圖比例，否則角色會被壓扁
+                  width: 'auto',
+                  maxWidth: 'none',
                   height: '100%',
-                  objectFit: 'contain',
-                  objectPosition: 'center bottom',
                   filter: 'saturate(0.96) contrast(1.02)',
                 }}
               />
@@ -495,11 +494,11 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
               style={{
                 display: 'inline-block',
                 marginTop: '44px',
-                padding: '10px 16px',
+                padding: '4px 16px 10px',
                 background: SHARE_EDITORIAL_PALETTE.olive,
                 color: '#F8F7F1',
                 fontSize: '28px',
-                lineHeight: 1,
+                lineHeight: 1.5,
                 letterSpacing: '0.04em',
                 textTransform: 'uppercase',
               }}

@@ -49,7 +49,7 @@ export const localizeFood = (name: string, language: Language): string =>
 
 export const V1_CARD_TEXT = {
   en: {
-    tapNext: 'Tap right to continue',
+    tapNext: 'Tap right to continue', prev: 'Previous card', next: 'Next card', position: 'Card {n} of {total}',
     startOwn: 'Take the quiz yourself',
     retake: 'Retake the quiz',
     rarityNote: 'These percentages are rough estimates with no single official source. They are not statistics from Kiwimu quiz takers.',
@@ -63,7 +63,7 @@ export const V1_CARD_TEXT = {
     },
   },
   ja: {
-    tapNext: '右側をタップして次へ',
+    tapNext: '右側をタップして次へ', prev: '前のカード', next: '次のカード', position: 'カード {n} / {total}',
     startOwn: '自分も診断してみる',
     retake: 'もう一度診断する',
     rarityNote: '割合はおおよその目安で、単一の公式データに基づくものではありません。Kiwimuの診断を受けた方の統計でもありません。',
@@ -77,7 +77,7 @@ export const V1_CARD_TEXT = {
     },
   },
   ko: {
-    tapNext: '오른쪽을 눌러 계속하기',
+    tapNext: '오른쪽을 눌러 계속하기', prev: '이전 카드', next: '다음 카드', position: '카드 {n} / {total}',
     startOwn: '나도 테스트하기',
     retake: '다시 테스트하기',
     rarityNote: '비율은 대략적인 추정치이며 하나의 공식 자료에 근거한 것이 아닙니다. Kiwimu 테스트 참여자의 통계도 아닙니다.',

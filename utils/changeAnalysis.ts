@@ -157,7 +157,7 @@ export function getPersonalityChangeSummary(
     }
 
     if (oldType === newType && oldSuffix !== newSuffix) {
-        return `你的核心人格保持 ${oldType}，但從${oldSuffix === 'A' ? '穩定型' : '敏感型'}轉變為${newSuffix === 'A' ? '穩定型' : '敏感型'}`;
+        return `你的核心人格保持 ${oldType}，但從${oldSuffix === 'A' ? '堅定型' : '動盪型'}轉變為${newSuffix === 'A' ? '堅定型' : '動盪型'}`;
     }
 
     if (oldType !== newType && oldSuffix === newSuffix) {

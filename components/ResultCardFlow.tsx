@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import type { AppUser } from '../types';
 import { MbtiResultData, Score } from '../types';
 import { calculatePercentages } from '../utils/logic';
@@ -43,7 +43,9 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
     isSharedView = false,
     onViewArchive
 }) => {
-    const [activeIndex, setActiveIndex] = useState(0);
+    const [cardIndex, setActiveIndex] = useState(0);
+    const pressStart = useRef<{ x: number; y: number } | null>(null);
+    const activeCardRef = useRef<HTMLDivElement>(null);
     const [hasSkippedGate, setHasSkippedGate] = useState(false);
     const [shareMessage, setShareMessage] = useState('');
     const [shareBusy, setShareBusy] = useState(false);
@@ -167,17 +169,39 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
         cards.push({ id: 'v2_upgrade', component: V2UpgradeCard as any });
     }
 
+    // 登入狀態改變時卡片數量會變，位置不能超出最後一張
+    const activeIndex = Math.min(cardIndex, cards.length - 1);
+
     const handleNext = () => {
         if (activeIndex < cards.length - 1) {
-            setActiveIndex(prev => prev + 1);
+            setActiveIndex(activeIndex + 1);
         }
     };
 
     const handlePrev = () => {
         if (activeIndex > 0) {
-            setActiveIndex(prev => prev - 1);
+            setActiveIndex(activeIndex - 1);
         }
     };
+
+    // 左右方向鍵換頁；換頁後把焦點帶到新卡片，讀屏會念出第幾張。
+    const goTo = useRef({ next: handleNext, prev: handlePrev });
+    goTo.current = { next: handleNext, prev: handlePrev };
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+            if (event.key === 'ArrowRight') goTo.current.next();
+            if (event.key === 'ArrowLeft') goTo.current.prev();
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, []);
+    const shownIndex = useRef(activeIndex);
+    useEffect(() => {
+        if (shownIndex.current === activeIndex) return;
+        shownIndex.current = activeIndex;
+        activeCardRef.current?.focus({ preventScroll: true });
+    }, [activeIndex]);
 
     const commonProps = {
         resultData,
@@ -213,6 +237,9 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
     // 點左邊三分之一回上一張、其他地方到下一張。按鈕與連結照常運作，卡片內容也能上下滑。
     const handleTrackClick = (event: React.MouseEvent<HTMLDivElement>) => {
         if ((event.target as Element).closest('a, button')) return;
+        // 拖曳選字不算點擊
+        const start = pressStart.current;
+        if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10) return;
         const box = event.currentTarget.parentElement!.getBoundingClientRect();
         if (event.clientX - box.left < box.width / 3) handlePrev();
         else handleNext();
@@ -269,8 +296,15 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
                     ))}
                 </div>
 
+                {/* 鍵盤與讀屏用的換頁鈕，聚焦時才顯示 */}
+                <div className="absolute bottom-16 inset-x-4 z-[60] flex justify-between pointer-events-none">
+                    {activeIndex > 0 ? <button type="button" onClick={handlePrev} className="sr-only focus:not-sr-only focus:pointer-events-auto focus:bg-black focus:px-4 focus:py-3 focus:text-sm focus:text-white">{cardText.prev}</button> : <span />}
+                    {activeIndex < cards.length - 1 ? <button type="button" onClick={handleNext} className="sr-only focus:not-sr-only focus:pointer-events-auto focus:bg-black focus:px-4 focus:py-3 focus:text-sm focus:text-white">{cardText.next}</button> : null}
+                </div>
+
                 {/* CSS Transform Slide Track */}
                 <div
+                    onPointerDown={(event) => { pressStart.current = { x: event.clientX, y: event.clientY }; }}
                     onClick={handleTrackClick}
                     className="kw-v1-cards w-full h-full flex transition-transform duration-300 ease-out"
                     style={{ transform: `translateX(-${activeIndex * 100}%)` }}
@@ -278,7 +312,9 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
                     {cards.map((card, index) => {
                         const ActiveComponent = card.component as React.ComponentType<any>;
                         return (
-                            <div key={card.id} inert={index !== activeIndex} className="w-full h-full flex-shrink-0 relative">
+                            <div key={card.id} ref={index === activeIndex ? activeCardRef : undefined} tabIndex={-1} role="group"
+                                aria-label={cardText.position.replace('{n}', String(index + 1)).replace('{total}', String(cards.length))}
+                                inert={index !== activeIndex} className="outline-none w-full h-full flex-shrink-0 relative">
                                 {/* Pass through pointer events correctly; cards need ptr events for scrolling */}
                                 <div className="absolute inset-0 z-30 pointer-events-auto">
                                     <ActiveComponent {...commonProps} />
