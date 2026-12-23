@@ -122,3 +122,20 @@
 }
 @keyframes lm-next { from { opacity: 0; translate: 0 10px; } }
 @keyframes lm-pick { 40% { scale: .975; } }
+
+/* ── 結果揭曉：只在剛做完測驗時播一次（utils/freshResult.ts）。底色像緞帶從中間拉開，再依序露出類型、甜點名、短句、角色圖 ── */
+.kw-reveal { display: contents; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kw-reveal #full-report-container > div:first-child { animation: kw-unwrap .7s cubic-bezier(.65, 0, .2, 1) .15s both; }
+  .kw-reveal #full-report-container > div:first-child > div > * { animation: kw-show .55s cubic-bezier(.2, .75, .25, 1) .65s both; }
+  .kw-reveal #full-report-container > div:first-child > div > h1 { animation-name: kw-type; animation-delay: .8s; }
+  .kw-reveal #full-report-container > div:first-child > div > h2 { animation-delay: 1.15s; }
+  .kw-reveal #full-report-container > div:first-child > div > p { animation-delay: 1.4s; }
+  .kw-reveal #full-report-container img[src]:first-of-type { animation: kw-show .6s ease-out 1.5s both; }
+  /* 英、日、韓的卡片式結果 */
+  .kw-reveal h1.font-display { animation: kw-type .55s cubic-bezier(.2, .75, .25, 1) .25s both; }
+  .kw-reveal h1.font-display + h2 { animation: kw-show .55s ease-out .6s both; }
+}
+@keyframes kw-unwrap { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+@keyframes kw-show { from { opacity: 0; translate: 0 14px; } }
+@keyframes kw-type { from { opacity: 0; scale: .86; } 60% { opacity: 1; scale: 1.03; } }
