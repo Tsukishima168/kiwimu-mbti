@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 describe('optional LINE SDK loading', () => {
   let open: ReturnType<typeof vi.fn>;
   let page: { origin: string; href: string };
-  const lineText = (type: string, dessert: string) => 'https://line.me/R/msg/text/?' + encodeURIComponent(`我在 Kiwimu 測出了靈魂甜點「${dessert}」！你是哪種甜點？👉 https://kiwimu.com?r=${type}`);
+  const lineText = (type: string, dessert: string) => 'https://line.me/R/msg/text/?' + encodeURIComponent(`我在 Kiwimu 測出了靈魂甜點「${dessert}」！你是哪種甜點？👉 https://kiwimu.com/?r=${type}&from=mbti_line_share`);
 
   beforeEach(() => {
     open = vi.fn(() => ({}));
@@ -73,7 +73,7 @@ describe('optional LINE SDK loading', () => {
     await expect(shareResultToLine('ESTJ-A', '測試甜點')).resolves.toBe(true);
     expect(share).toHaveBeenCalledOnce();
     const [message] = share.mock.calls[0][0];
-    expect(message.contents.hero.action.uri).toBe('https://kiwimu.com/?from=mbti_line_share');
+    expect(message.contents.hero.action.uri).toBe('https://kiwimu.com/?r=ESTJ-A&from=mbti_line_share');
     expect(message.contents.footer.contents[0].action.uri).toBe(message.contents.hero.action.uri);
     expect(message.contents.body.contents[1].text).toBe('測試甜點');
     share.mockResolvedValue(undefined);

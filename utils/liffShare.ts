@@ -1,3 +1,5 @@
+import { resultShareUrl } from './shareUrl';
+
 // LIFF may read sessionStorage while its module is evaluated. Load this
 // optional share integration inside a guarded action so it cannot blank the site.
 const loadLiff = async () => (await import('@line/liff')).default;
@@ -34,7 +36,7 @@ const canUseSharePicker = (liff: NonNullable<typeof readyLiff>): boolean => {
 
 // 沒有 LIFF 時的退回方式：開 LINE 的文字分享頁（與結果頁解鎖視窗的 LINE 分享同一種連結與文字）。
 const lineTextShareUrl = (mbtiType: string, dessertTitle: string): string => {
-    const shareUrl = `${window.location.origin}?r=${mbtiType}`;
+    const shareUrl = resultShareUrl(mbtiType, 'mbti_line_share');
     const text = `我在 Kiwimu 測出了靈魂甜點「${dessertTitle}」！你是哪種甜點？👉 ${shareUrl}`;
     return `https://line.me/R/msg/text/?${encodeURIComponent(text)}`;
 };
@@ -62,7 +64,7 @@ export const shareResultToLine = async (mbtiType: string, dessertTitle: string, 
     // R7: mbti.kiwimu.com does not resolve (no DNS record) — link to the real,
     // existing kiwimu.com route instead. `from` lets the landing site's
     // kw_attr cookie (R4) record that this visit came from a LINE share.
-    const siteUrl = 'https://kiwimu.com/?from=mbti_line_share';
+    const siteUrl = resultShareUrl(mbtiType, 'mbti_line_share', 'https://kiwimu.com');
 
     const flexMessage = {
         type: "flex" as const,
@@ -72,11 +74,9 @@ export const shareResultToLine = async (mbtiType: string, dessertTitle: string, 
             size: "kilo" as const,
             hero: {
                 type: "image" as const,
-                // R7: /assets/og-image-mbti.png does not exist (SPA fallback returns
-                // index.html, not an image) — reuse index.html's working og:image.
-                url: "https://res.cloudinary.com/dvizdsv4m/image/upload/v1771485556/index-image-2_prd43w.png",
+                url: `https://kiwimu.com/assets/share/${mbtiType}.jpg`,
                 size: "full" as const,
-                aspectRatio: "20:13" as const,
+                aspectRatio: "40:21" as const,
                 aspectMode: "cover" as const,
                 action: {
                     type: "uri" as const,

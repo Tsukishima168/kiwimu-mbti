@@ -13,6 +13,7 @@ import { getCelebrityArchetypes } from '../data/celebrityData';
 import html2canvas from 'html2canvas';
 import UserMenu from './UserMenu';
 import { shareResultToLine } from '../utils/liffShare';
+import { resultShareUrl } from '../utils/shareUrl';
 import RetestConfirmDialog from './RetestConfirmDialog';
 import { trackResultDownload, trackResultShare, trackButtonClick, trackResultView } from '../utils/analytics';
 import { MARKETING_EVENTS, trackLINEEvent } from '../utils/marketingPixels';
@@ -277,7 +278,7 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
   };
 
   /* Generate share URL for this result type */
-  const getShareUrl = () => `${window.location.origin}?r=${resultData.id}-${identitySuffix}`;
+  const getShareUrl = () => resultShareUrl(`${resultData.id}-${identitySuffix}`, 'mbti_result_share');
 
   /* Copy share link to clipboard with GA4 tracking */
   const handleCopyShareLink = async () => {

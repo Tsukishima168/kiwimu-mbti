@@ -101,7 +101,12 @@ try {
           assert.ok(box.x >= 0 && box.x + box.width <= width, 'Result actions stay inside the viewport');
           assert.ok((await button.innerText()).trim(), 'Result actions show what they do');
         }
-        const banner = page.getByText('你的靈魂配方將在離開後消散').locator('xpath=..');
+        // 保存提示一進頁面不擋角色圖，往下滑過一個畫面才出現
+        const notice = page.getByText('你的靈魂配方將在離開後消散');
+        assert.equal(await notice.count(), 0, 'Save notice stays away while the character is on screen');
+        await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.2));
+        await notice.waitFor({ timeout: 5000 });
+        const banner = notice.locator('xpath=..');
         assert.ok(await banner.evaluate(e => e.scrollWidth <= e.clientWidth), 'Banner arrow stays inside its background');
         const [upper, lower] = [await banner.boundingBox(), await retest.locator('xpath=..').boundingBox()];
         assert.ok(upper.y + upper.height <= lower.y, 'Banner does not touch the toolbar');
