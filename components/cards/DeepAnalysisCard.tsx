@@ -27,6 +27,7 @@ export const DeepAnalysisCard: React.FC<DeepAnalysisProps> = ({
     displayRelAdvice,
     displayRelStrengths,
     langKey = 'zh',
+    cardText,
 }) => {
     const rarityData = getRarityData(resultData.id);
     const rarityMessage = rarityData ? getRarityMessageI18n(rarityData.rank, langKey) : '';
@@ -47,7 +48,7 @@ export const DeepAnalysisCard: React.FC<DeepAnalysisProps> = ({
             <div className="flex-1 overflow-y-auto no-scrollbar scroll-smooth">
 
                 {/* Header */}
-                <div className="px-6 pt-10 pb-8 border-b border-gray-100 bg-[#f8f5f0]">
+                <div className="px-6 pt-16 pb-8 border-b border-gray-100 bg-[#f8f5f0]">
                     <h2 className="text-3xl font-display font-bold text-kiwi-dark tracking-widest uppercase mb-2">Deep Dive</h2>
                     <p className="text-gray-500 font-serif text-sm">{t('deep_analysis_unlock')}</p>
                 </div>
@@ -142,6 +143,7 @@ export const DeepAnalysisCard: React.FC<DeepAnalysisProps> = ({
                                 <p className="text-2xl font-display font-bold text-gray-700">{rarityData.female}%</p>
                             </div>
                         </div>
+                        <p className="mt-8 text-xs leading-relaxed text-gray-600">{cardText.rarityNote}</p>
                     </div>
                 )}
 

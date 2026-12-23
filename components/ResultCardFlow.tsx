@@ -5,6 +5,7 @@ import { calculatePercentages } from '../utils/logic';
 import { SOUL_ANCHOR_MAP } from '../constants';
 import { useLanguage } from '../contexts/LanguageContext';
 import { v1ReportCopy } from '../i18n/v1Report.generated';
+import { localizeFood, v1CardText } from '../i18n/v1CardText';
 import { trackResultView } from '../utils/analytics';
 import { shareResultToLine } from '../utils/liffShare';
 import { shareWithFeedback } from '../utils/shareFeedback';
@@ -15,6 +16,7 @@ import { RadarCard } from './cards/RadarCard';
 import { DessertCard } from './cards/DessertCard';
 import { RegistrationGateCard } from './cards/RegistrationGateCard';
 import { V2UpgradeCard } from './cards/V2UpgradeCard';
+import { DeepAnalysisCard } from './cards/DeepAnalysisCard';
 
 const SHOW_V2_UPGRADE_ENTRY = true;
 
@@ -35,6 +37,7 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
     resultData,
     rawScores,
     user,
+    onRetest,
     onLogin,
     isArchiveMode = false,
     isSharedView = false,
@@ -64,12 +67,14 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
     const i18nContent = reportCopy
         ? {
             title: reportCopy.title,
+            summary: reportCopy.summary,
             quote: reportCopy.quote,
             coreAnalysis: reportCopy.coreAnalysis,
             soulQuestions: reportCopy.soulQuestions.join(' | ')
         }
         : {
             title: resultData.title,
+            summary: resultData.summary,
             quote: resultData.quote,
             coreAnalysis: resultData.coreAnalysis,
             soulQuestions: resultData.soulQuestions.join(' | ')
@@ -110,8 +115,13 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
         window.scrollTo(0, 0);
     }, [resultData.id, user]);
 
+    const cardText = v1CardText(langKey);
+    const dessertName = localizeFood(anchor.name, langKey);
+
     const handleLineShare = async () => {
-        await shareResultToLine(`${resultData.id}-${identitySuffix}`, anchor.name);
+        const code = `${resultData.id}-${identitySuffix}`;
+        await shareResultToLine(code, anchor.name, langKey === 'zh' ? undefined : cardText.lineShare
+            .replace('{dessert}', dessertName).replace('{url}', `${window.location.origin}?r=${code}`));
     };
 
     // Handle Native Web Share API
@@ -120,7 +130,7 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
         setShareBusy(true); setShareMessage(''); setManualShare(false);
         const outcome = await shareWithFeedback({
             title: t('share_title').replace('{id}', resultData.id).replace('{suffix}', identitySuffix).replace('{title}', i18nContent.title),
-            text: t('share_text').replace('{dessert}', anchor.name),
+            text: t('share_text').replace('{dessert}', dessertName),
             url: 'https://kiwimu.com/',
         });
         setShareBusy(false);
@@ -140,14 +150,20 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
 
     if (!isSharedView) cards.push({ id: 'radar', component: RadarCard });
 
-    const showRegistrationGate = !user && !hasSkippedGate && !isArchiveMode;
+    const signedIn = Boolean(user && !user.isAnonymous);
+    const showRegistrationGate = !isSharedView && !signedIn && !hasSkippedGate && !isArchiveMode;
 
     if (showRegistrationGate) {
         cards.push({ id: 'gate', component: RegistrationGateCard as any });
     }
 
+    // 登入後（或看自己的紀錄）才打開完整分析；朋友的分享頁不顯示。
+    if (!isSharedView && (signedIn || isArchiveMode)) {
+        cards.push({ id: 'deep', component: DeepAnalysisCard as any });
+    }
+
     // V2 第一版已上架：登入後、略過 gate 後、或 archive view 都可看到深度報告入口。
-    if (SHOW_V2_UPGRADE_ENTRY && (user || hasSkippedGate || isArchiveMode)) {
+    if (SHOW_V2_UPGRADE_ENTRY && !isSharedView && (signedIn || hasSkippedGate || isArchiveMode)) {
         cards.push({ id: 'v2_upgrade', component: V2UpgradeCard as any });
     }
 
@@ -190,6 +206,16 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
         displayRelAdvice,
         displayRelStrengths,
         langKey,
+        cardText,
+        onRetest,
+    };
+
+    // 點左邊三分之一回上一張、其他地方到下一張。按鈕與連結照常運作，卡片內容也能上下滑。
+    const handleTrackClick = (event: React.MouseEvent<HTMLDivElement>) => {
+        if ((event.target as Element).closest('a, button')) return;
+        const box = event.currentTarget.parentElement!.getBoundingClientRect();
+        if (event.clientX - box.left < box.width / 3) handlePrev();
+        else handleNext();
     };
 
     return (
@@ -243,21 +269,16 @@ export const ResultCardFlow: React.FC<ResultCardFlowProps> = ({
                     ))}
                 </div>
 
-                {/* Tap/Click Navigation Hitboxes */}
-                <div className="absolute inset-x-0 top-16 bottom-24 z-40 flex cursor-pointer">
-                    <div className="w-1/3 h-full" onClick={handlePrev} />
-                    <div className="w-2/3 h-full" onClick={handleNext} />
-                </div>
-
                 {/* CSS Transform Slide Track */}
                 <div
-                    className="w-full h-full flex transition-transform duration-300 ease-out"
+                    onClick={handleTrackClick}
+                    className="kw-v1-cards w-full h-full flex transition-transform duration-300 ease-out"
                     style={{ transform: `translateX(-${activeIndex * 100}%)` }}
                 >
-                    {cards.map((card) => {
+                    {cards.map((card, index) => {
                         const ActiveComponent = card.component as React.ComponentType<any>;
                         return (
-                            <div key={card.id} className="w-full h-full flex-shrink-0 relative">
+                            <div key={card.id} inert={index !== activeIndex} className="w-full h-full flex-shrink-0 relative">
                                 {/* Pass through pointer events correctly; cards need ptr events for scrolling */}
                                 <div className="absolute inset-0 z-30 pointer-events-auto">
                                     <ActiveComponent {...commonProps} />

@@ -22,11 +22,12 @@ const FooterLinks = () => {
   const { language } = useLanguage();
   const langSuffix = language === 'zh' ? '' : `-${language}`;
   const privacyText = language === 'en' ? 'Privacy Policy' : language === 'ja' ? 'プライバシーポリシー' : language === 'ko' ? '개인정보 보호정책' : '隱私權政策';
+  const answersText = language === 'en' ? 'MBTI Answers (Chinese)' : language === 'ja' ? 'MBTI解説（中国語）' : language === 'ko' ? 'MBTI 해설(중국어)' : 'MBTI 答案中心';
   const termsText = language === 'en' ? 'Terms of Use' : language === 'ja' ? '利用規約' : language === 'ko' ? '이용 약관' : '使用者條款';
 
   return (
     <footer className="py-3 text-center text-xs text-gray-400">
-      <a href="/answers" className="hover:text-kiwi-dark transition-colors">MBTI 答案中心</a>
+      <a href="/answers" className="hover:text-kiwi-dark transition-colors">{answersText}</a>
       <span className="mx-2">·</span>
       <a href={`/privacy${langSuffix}.html`} target="_blank" rel="noopener" className="hover:text-kiwi-dark transition-colors">{privacyText}</a>
       <span className="mx-2">·</span>
@@ -672,6 +673,7 @@ const App: React.FC = () => {
     // 優先從 Supabase 載入，fallback 到 constants
     const data = await loadResultData(type, variant) || getResultData(type, variant);
 
+    setIsSharedView(false);
     setScores(scores);
     setResultData(data);
     const resultCached = sessionCache.setItem('last_quiz_result', JSON.stringify(data));
@@ -791,6 +793,8 @@ const App: React.FC = () => {
   };
 
   const handleRetest = () => {
+    // 從朋友的連結開始自己的測驗後，就不再是「看朋友的結果」
+    setIsSharedView(false);
     // 【新增】追蹤重測事件
     trackMarketingEvent(MARKETING_EVENTS.RETEST);
     trackAction('retest', { previousType: resultData?.id });

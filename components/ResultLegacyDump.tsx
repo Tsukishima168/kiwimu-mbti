@@ -218,6 +218,15 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
   const titleLines = splitEditorialTitle(resultData.title);
   const showUnlockModal = unlockEntryPoint !== null;
 
+  // 保存提示等滑過角色圖才出現，不要一進來就蓋住角色。
+  const [pastCharacter, setPastCharacter] = useState(false);
+  useEffect(() => {
+    const onScroll = () => { if (window.scrollY > window.innerHeight * 0.9) setPastCharacter(true); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -581,7 +590,7 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
     <div className="min-h-screen bg-kiwi-paper pb-24 fade-in select-none">
       {/* Floating UserMenu */}
       {onLogin && onLogout && (
-        <div className="fixed top-[calc(var(--ku-rail-height)+1.5rem)] right-6 z-50">
+        <div className="absolute top-[calc(var(--ku-rail-height)+0.75rem)] right-4 z-50 md:fixed md:top-[calc(var(--ku-rail-height)+1.5rem)] md:right-6">
           <UserMenu user={user ?? null} onLogin={onLogin} onLogout={onLogout} />
         </div>
       )}
@@ -663,7 +672,7 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
         <div id="full-report-container" className="bg-white px-2 py-4 md:px-0 md:py-0">
 
           {/* 1. HEADER - 響應式字體與間距 */}
-          <div className="w-full py-12 md:py-20 border-b border-gray-100 transition-colors duration-1000" style={{ backgroundColor: resultData.bgColor }}>
+          <div className="w-full pt-20 pb-12 md:py-20 border-b border-gray-100 transition-colors duration-1000" style={{ backgroundColor: resultData.bgColor }}>
             <div className="max-w-4xl mx-auto px-6 text-center">
               <div className="border border-kiwi-dark px-4 py-1.5 mb-6 md:mb-8 inline-block bg-white shadow-sm">
                 <p className="text-[10px] font-mono tracking-[0.2em] md:tracking-[0.4em] uppercase font-bold text-kiwi-dark">COMPREHENSIVE ANALYSIS 綜合分析</p>
@@ -711,7 +720,7 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
               <h3 className="text-center text-2xl md:text-3xl font-serif font-bold mb-12 md:mb-20 tracking-[0.08em] uppercase text-kiwi-dark">Cognitive Spectrum <br className="md:hidden" /> 認知光譜</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 md:gap-x-20 gap-y-12 md:gap-y-20">
                 <SpectrumBar leftLabel="EXTROVERT (E)" rightLabel="INTROVERT (I)" leftScore={percentages.E} rightScore={percentages.I} leftDesc="在領導與開拓中獲取能量。" rightDesc="在深度反思中沈澱力量。" />
-                <SpectrumBar leftLabel="SENSING (S)" rightLabel="INTUITION (N)" leftScore={percentages.S} rightScore={percentages.N} leftDesc="關注現實Facts與實務。" rightDesc="洞悉Pattern與未來機遇。" />
+                <SpectrumBar leftLabel="SENSING (S)" rightLabel="INTUITION (N)" leftScore={percentages.S} rightScore={percentages.N} leftDesc="關注現實、事實與實務。" rightDesc="洞悉規律與未來機遇。" />
                 <SpectrumBar leftLabel="THINKING (T)" rightLabel="FEELING (F)" leftScore={percentages.T} rightScore={percentages.F} leftDesc="極度理性與目標導向。" rightDesc="關注核心價值與感性連結。" />
                 <SpectrumBar leftLabel="JUDGING (J)" rightLabel="PERCEIVING (P)" leftScore={percentages.J} rightScore={percentages.P} leftDesc="果斷決策，追求確定感。" rightDesc="靈活開放，擁抱彈性。" />
                 <div className="md:col-span-2">
@@ -730,10 +739,13 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
                   <span className="px-4 py-2 md:px-6 bg-kiwi-dark text-white text-[10px] md:text-[11px] font-bold tracking-[0.3em] md:tracking-[0.4em] uppercase shadow-lg" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>{identityChinese}</span>
                 </div>
                 <div className="w-full md:w-2/3">
-                  <h4 className="text-2xl md:text-3xl lg:text-4xl font-serif font-bold mb-6 md:mb-8 text-kiwi-dark">「銳敏、卓越與情緒能量」</h4>
+                  <h4 className="text-2xl md:text-3xl lg:text-4xl font-serif font-bold mb-6 md:mb-8 text-kiwi-dark">{resultAT === 'A' ? '「自信、穩定與心理韌性」' : '「銳敏、卓越與情緒能量」'}</h4>
                   <p className="text-lg md:text-xl lg:text-2xl font-serif text-gray-700 leading-relaxed text-justify">
-                    身為 <span className="font-bold border-b-2 border-kiwi-dark">{resultData.id}-{identitySuffix}</span>，你代表了極高的自我驅動力與特質。在你的世界裡，追求完美並非負擔，而是你與生俱來的使命。雖然你對環境的微小變化與他人的感受有著超乎常人的敏銳度，但也請記得，這種「高度敏感」正是你不斷進步的燃料，讓你在專業領域能達到令人難以企及的深度。
+                    身為 <span className="font-bold border-b-2 border-kiwi-dark">{resultData.id}-{identitySuffix}</span>，{resultAT === 'A' ? '你對自己的判斷有一份穩定的信任。壓力來的時候，你的抗壓性強，通常比較自信，也不輕易焦慮。這份心理韌性，讓你在面對變數時仍能守住自己的步調。' : '你代表了極高的自我驅動力與特質。在你的世界裡，追求完美並非負擔，而是你與生俱來的使命。雖然你對環境的微小變化與他人的感受有著超乎常人的敏銳度，但也請記得，這種「高度敏感」正是你不斷進步的燃料，讓你在專業領域能達到令人難以企及的深度。'}
                   </p>
+                  <ul className="mt-8 space-y-3 text-base md:text-lg font-serif text-gray-700 leading-relaxed">
+                    {(['EI', 'SN', 'TF', 'JP'] as const).map(key => <li key={key} className="border-l-2 border-gray-200 pl-4">{resultData.dimensionAnalysis[key]}</li>)}
+                  </ul>
                 </div>
               </div>
             </div>
@@ -820,6 +832,10 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
                       <h4 className="text-[10px] font-bold tracking-[0.3em] md:tracking-[0.4em] uppercase text-gray-400 mb-4 font-mono">STRATEGIC ADVICE</h4>
                       <p className="text-lg md:text-xl font-serif text-gray-600 leading-relaxed italic">{resultData.career.advice}</p>
                     </div>
+                    <div className="border-l-2 border-kiwi-dark pl-6">
+                      <h4 className="text-[10px] font-bold tracking-[0.3em] md:tracking-[0.4em] uppercase text-gray-400 mb-4 font-mono">SUITABLE ROLES 適合的職業</h4>
+                      <p className="text-lg md:text-xl font-serif text-gray-800 leading-relaxed">{resultData.career.suitableJobs.join('、')}</p>
+                    </div>
                   </div>
                 </section>
                 <section>
@@ -836,8 +852,8 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
                       <p className="text-lg md:text-xl font-serif text-gray-800 leading-relaxed">{resultData.relationships.style}</p>
                     </div>
                     <div className="border-l-2 border-kiwi-dark pl-6">
-                      <h4 className="text-[10px] font-bold tracking-[0.3em] md:tracking-[0.4em] uppercase text-gray-400 mb-4 font-mono">NAVIGATIONAL ADVICE</h4>
-                      <p className="text-lg md:text-xl font-serif text-gray-600 leading-relaxed italic">{resultData.relationships.advice}</p>
+                      <h4 className="text-[10px] font-bold tracking-[0.3em] md:tracking-[0.4em] uppercase text-gray-400 mb-4 font-mono">SOCIAL STYLE 社交風格</h4>
+                      <p className="text-lg md:text-xl font-serif text-gray-600 leading-relaxed italic">{resultData.socialStyle}</p>
                     </div>
                   </div>
                 </section>
@@ -873,7 +889,7 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
 
                   <div className="max-w-2xl mx-auto text-center mb-12 md:mb-16">
                     <p className="text-lg md:text-xl font-serif text-gray-800 mb-4">
-                      在人群中的出現率
+                      在人群中的出現率（概略估計）
                     </p>
 
                     {/* Rarity Bar */}
@@ -914,7 +930,7 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
                   {/* Disclaimer */}
                   <div className="max-w-2xl mx-auto mt-12 p-6 bg-gray-50 border-l-4 border-gray-300">
                     <p className="text-xs md:text-sm text-gray-600 leading-relaxed font-serif">
-                      ⓘ 稀有度是參考指標，用來提供共鳴與視角，不代表稀有=更好，也不代表人格固定不變。數值會因資料來源、地區、年齡與量表不同而有差異。
+                      ⓘ 稀有度是參考指標，用來提供共鳴與視角，不代表稀有=更好，也不代表人格固定不變。數值會因資料來源、地區、年齡與量表不同而有差異。這裡的百分比是概略估計，沒有單一官方來源，也不是 Kiwimu 測驗者的統計。
                     </p>
                   </div>
                 </div>
@@ -1010,6 +1026,10 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
                   ))}
                 </ul>
               </div>
+              <div className="md:col-span-2 border-l-2 border-kiwi-dark pl-6">
+                <h4 className="text-[10px] font-bold tracking-[0.3em] md:tracking-[0.4em] uppercase text-gray-400 mb-4 font-mono">GROWTH ADVICE 成長建議</h4>
+                <p className="text-lg md:text-xl font-serif text-gray-800 leading-relaxed">{resultData.growthAdvice}</p>
+              </div>
             </div>
 
             {/* 10. QUOTE */}
@@ -1082,11 +1102,11 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
                   <div className="soul-drink-section">
                     <p className="soul-drink-label">你的狀態加成飲品推薦</p>
                     <div className={`soul-drink-row ${resultAT === 'A' ? 'active' : ''}`}>
-                      <span className="tracking-widest">A（穩定型）最佳推薦</span>
+                      <span className="tracking-widest">A（堅定型）最佳推薦</span>
                       <span className="font-serif italic mt-1 md:mt-0">{anchor.drinkA}</span>
                     </div>
                     <div className={`soul-drink-row ${resultAT === 'T' ? 'active' : ''}`}>
-                      <span className="tracking-widest">T（敏感型）最佳推薦</span>
+                      <span className="tracking-widest">T（動盪型）最佳推薦</span>
                       <span className="font-serif italic mt-1 md:mt-0">{anchor.drinkT}</span>
                     </div>
                   </div>
@@ -1403,7 +1423,7 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
         </div>
 
         {/* ── LOSS AVERSION BANNER — 匿名用戶才顯示，固定在浮動選單上方 */}
-        {!isSharedView && (user == null || user.isAnonymous) && !isArchiveMode && (
+        {pastCharacter && !isSharedView && (user == null || user.isAnonymous) && !isArchiveMode && (
           <div className="fixed bottom-[96px] md:bottom-[100px] left-1/2 transform -translate-x-1/2 z-40 w-max max-w-[90vw]">
             <div
               className="flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-xl cursor-pointer transition-all hover:scale-105 active:scale-95"

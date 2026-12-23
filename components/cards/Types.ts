@@ -1,3 +1,4 @@
+import type { V1_CARD_TEXT } from '../../i18n/v1CardText';
 import type { AppUser } from '../../types';
 import { MbtiResultData, Score } from '../../types';
 import type { PassportLoginUiOptions } from '../../utils/authStorage';
@@ -18,4 +19,7 @@ export interface CardProps {
     onSkipRegistration?: () => void;
     onLogin?: (options?: PassportLoginUiOptions) => void;
     isArchiveMode?: boolean;
+    isSharedView?: boolean;
+    onRetest?: () => void;
+    cardText: (typeof V1_CARD_TEXT)[keyof typeof V1_CARD_TEXT];
 }

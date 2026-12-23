@@ -3,7 +3,8 @@ import { publicPage } from "./utils/publicPage";
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import KiwimuUniverseRail, { readSupabaseLoginStatus } from './components/KiwimuUniverseRail';
+import { readSupabaseLoginStatus } from './components/KiwimuUniverseRail';
+import LocalizedUniverseRail from './components/LocalizedUniverseRail';
 import { trackEvent } from './utils/crossSiteTracking';
 import { getAuthSupabaseClient } from './utils/supabaseAuthBridge';
 import './styles/tailwind.css';
@@ -27,7 +28,7 @@ const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
     {!isOgRenderRoute && (
-      <KiwimuUniverseRail
+      <LocalizedUniverseRail
         currentSite="kiwimu"
         fromParam="mbti_universe_nav"
         tagCurrentSite
