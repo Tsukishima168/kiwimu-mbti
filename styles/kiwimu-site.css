@@ -106,5 +106,19 @@
 /* 手機按下去要有反應：去掉灰色閃塊、改成輕微變淡；不等雙擊放大判斷 */
 :where(a, button, [role='button'], summary, label) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 @media (hover: none) {
-  :where(a, button, [role='button'], summary):active:not(:disabled) { opacity: .78; }
+  :where(a, button, [role='button'], summary):active:not(:disabled) { opacity: .88; }
 }
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  :where(a, button, [role='button'], summary):active:not(:disabled) { scale: .98; }
+}
+
+/* ── 輕量動態（純 CSS：不加套件、不加 JS；減少動態時全關，不支援的瀏覽器維持靜態） ── */
+@media (prefers-reduced-motion: no-preference) {
+  /* 測驗換題：題目先到、選項跟上 */
+  .classic-quiz-question h2 { animation: lm-next .32s cubic-bezier(.2, .75, .25, 1) both; }
+  .classic-quiz-option { animation: lm-next .32s cubic-bezier(.2, .75, .25, 1) .05s both; }
+  .classic-quiz-option + .classic-quiz-option { animation-delay: .1s; }
+  .classic-quiz-option[aria-pressed='true'] { animation: lm-pick .24s ease-out; }
+}
+@keyframes lm-next { from { opacity: 0; translate: 0 10px; } }
+@keyframes lm-pick { 40% { scale: .975; } }
