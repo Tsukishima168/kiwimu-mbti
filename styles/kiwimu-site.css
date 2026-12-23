@@ -51,7 +51,7 @@
 
 /*
  * 中文補字（Latin 專用字型的堆疊沒有漢字，中文會落到系統字）。
- * JetBrains Mono、Space Grotesk、Inter 都不含漢字；真機沒裝 Noto Sans TC 時，中文落 PingFang TC 而不是站上載入的 Noto Sans TC。
+ * JetBrains Mono、Space Grotesk、Inter 都不含漢字；真機沒裝 Noto Sans TC 時，中文落系統黑體；Noto Sans TC 已不下載，只在裝置本來就有時才會用到。
  * 只在中文介面補：html lang 由 contexts/LanguageContext.tsx 依介面語言設定（zh→zh-TW、ja、ko、en），
  * 所以用 :lang(zh)；日文與韓文介面不受影響（避免日文漢字被換成繁中字形）。
  * "Noto Sans TC" 一律排在原 Latin 字型後面，英數字形與原本逐位元相同。
