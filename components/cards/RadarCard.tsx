@@ -35,7 +35,7 @@ export const RadarCard: React.FC<CardProps> = ({ resultData, percentages, t }) =
 
     return (
         <div className="w-full h-full flex flex-col bg-white overflow-hidden pb-16">
-            <div className="flex-1 overflow-y-auto no-scrollbar px-6 pt-10">
+            <div className="flex-1 overflow-y-auto no-scrollbar px-6 pt-16">
 
                 <div className="text-center mb-6">
                     <h3 className="text-[10px] font-bold tracking-[0.4em] uppercase text-gray-400 mb-2">COGNITIVE SPECTRUM</h3>
@@ -45,7 +45,7 @@ export const RadarCard: React.FC<CardProps> = ({ resultData, percentages, t }) =
                 {/* Radar Chart */}
                 <div className="w-full h-64 mb-8 -ml-2">
                     <ResponsiveContainer width="100%" height="100%">
-                        <RadarChart cx="50%" cy="50%" outerRadius="70%" data={chartData}>
+                        <RadarChart cx="50%" cy="50%" outerRadius="60%" margin={{ left: 24, right: 24 }} data={chartData}>
                             <PolarGrid gridType="polygon" stroke="#f0f0f0" />
                             <PolarAngleAxis dataKey="subject" tick={{ fill: '#888', fontSize: 10, fontWeight: 700, letterSpacing: '0.1em' }} />
                             <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />

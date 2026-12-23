@@ -122,6 +122,7 @@ export const RunDetail: React.FC<RunDetailProps> = ({ run, onBack }) => {
                 rawScores={run.scores}
                 onRetest={() => { }}
                 onOpenConsultant={() => { }}
+                onViewArchive={onBack}
                 isArchiveMode={true}
             />
         </div>

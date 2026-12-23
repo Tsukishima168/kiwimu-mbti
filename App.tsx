@@ -22,11 +22,12 @@ const FooterLinks = () => {
   const { language } = useLanguage();
   const langSuffix = language === 'zh' ? '' : `-${language}`;
   const privacyText = language === 'en' ? 'Privacy Policy' : language === 'ja' ? 'プライバシーポリシー' : language === 'ko' ? '개인정보 보호정책' : '隱私權政策';
+  const answersText = language === 'en' ? 'MBTI Answers (Chinese)' : language === 'ja' ? 'MBTI解説（中国語）' : language === 'ko' ? 'MBTI 해설(중국어)' : 'MBTI 答案中心';
   const termsText = language === 'en' ? 'Terms of Use' : language === 'ja' ? '利用規約' : language === 'ko' ? '이용 약관' : '使用者條款';
 
   return (
     <footer className="py-3 text-center text-xs text-gray-400">
-      <a href="/answers" className="hover:text-kiwi-dark transition-colors">MBTI 答案中心</a>
+      <a href="/answers" className="hover:text-kiwi-dark transition-colors">{answersText}</a>
       <span className="mx-2">·</span>
       <a href={`/privacy${langSuffix}.html`} target="_blank" rel="noopener" className="hover:text-kiwi-dark transition-colors">{privacyText}</a>
       <span className="mx-2">·</span>
@@ -672,6 +673,7 @@ const App: React.FC = () => {
     // 優先從 Supabase 載入，fallback 到 constants
     const data = await loadResultData(type, variant) || getResultData(type, variant);
 
+    setIsSharedView(false);
     setScores(scores);
     setResultData(data);
     const resultCached = sessionCache.setItem('last_quiz_result', JSON.stringify(data));
@@ -791,6 +793,8 @@ const App: React.FC = () => {
   };
 
   const handleRetest = () => {
+    // 從朋友的連結開始自己的測驗後，就不再是「看朋友的結果」
+    setIsSharedView(false);
     // 【新增】追蹤重測事件
     trackMarketingEvent(MARKETING_EVENTS.RETEST);
     trackAction('retest', { previousType: resultData?.id });
@@ -988,7 +992,7 @@ const App: React.FC = () => {
       <div className="antialiased min-h-screen bg-kiwi-bg overflow-x-hidden">
         <div className={`min-h-screen bg-kiwi-bg transition-colors duration-1000 ${stage === 'quiz' ? 'bg-[#fff5e6]' : ''} overflow-x-hidden`}>
           {stage !== 'og-render' && <DiscordLinkGate user={user} onLogin={handleLogin} />}
-          {stage !== 'intro' && stage !== 'manifesto' && stage !== 'og-render' && (
+          {stage !== 'intro' && stage !== 'manifesto' && stage !== 'result' && stage !== 'og-render' && (
             <div className="fixed top-[calc(var(--ku-rail-height)+1.5rem)] right-6 z-50">
               <UserMenu user={user} onLogin={handleLogin} onLogout={handleLogout} />
             </div>

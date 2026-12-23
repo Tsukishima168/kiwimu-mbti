@@ -44,11 +44,15 @@ const lineTextShareUrl = (mbtiType: string, dessertTitle: string): string => {
  * missing or fails. A dismissed picker stays silent.
  * @param {string} mbtiType - The user's MBTI result (e.g., INFP)
  * @param {string} dessertTitle - The recommended dessert name
+ * @param {string} foreignText - Ready-made share text for the en / ja / ko pages
  * @returns {Promise<boolean>} - True only if shared through the picker.
  */
-export const shareResultToLine = async (mbtiType: string, dessertTitle: string): Promise<boolean> => {
-    const fallbackUrl = lineTextShareUrl(mbtiType, dessertTitle);
-    const liff = readyLiff;
+export const shareResultToLine = async (mbtiType: string, dessertTitle: string, foreignText?: string): Promise<boolean> => {
+    const fallbackUrl = foreignText
+        ? `https://line.me/R/msg/text/?${encodeURIComponent(foreignText)}`
+        : lineTextShareUrl(mbtiType, dessertTitle);
+    // 外語介面改用文字分享：分享卡片的內容只有中文。
+    const liff = foreignText ? null : readyLiff;
     if (!liff || !canUseSharePicker(liff)) {
         // 必須在點擊當下同步開啟：iPhone Safari 會擋掉 await 之後的 window.open。被擋就改在本頁開。
         if (!window.open(fallbackUrl)) window.location.href = fallbackUrl;

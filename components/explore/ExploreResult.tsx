@@ -52,8 +52,8 @@ const SHARE_TEXT_BUILDERS: Record<Language, (state: string, core: string) => str
 const VARIANT_LABELS: Record<Language, Record<'A' | 'T', string>> = {
   zh: { A: '堅定型', T: '動盪型' },
   en: { A: 'ASSERTIVE', T: 'TURBULENT' },
-  ja: { A: '自信型', T: '敏感型' },
-  ko: { A: '확신형', T: '격동형' },
+  ja: { A: '自己主張型', T: '慎重型' },
+  ko: { A: '자기주장형', T: '신중형' },
 };
 
 export default function ExploreResult({ language, mbtiType, suffix, personality, quizVersion, resultCopy, onRetest }: Props) {

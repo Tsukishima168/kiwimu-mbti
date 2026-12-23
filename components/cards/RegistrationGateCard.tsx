@@ -84,7 +84,7 @@ export const RegistrationGateCard: React.FC<CardProps> = ({ user, onNext, onLogi
 
                 {/* CTAs */}
                 <div className="space-y-4">
-                    {!user && (
+                    {(!user || user.isAnonymous) && (
                         <button
                             onClick={handleLogin}
                             className="w-full py-4 rounded-md text-xs font-black tracking-[0.2em] uppercase transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg"

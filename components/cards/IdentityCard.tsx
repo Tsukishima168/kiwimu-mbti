@@ -7,13 +7,13 @@ interface IdentityCardProps extends CardProps {
     isSharedView?: boolean;
 }
 
-export const IdentityCard: React.FC<IdentityCardProps> = ({ resultData, identitySuffix, identityLabel, t, i18nContent, displayKeywords, langKey = 'zh', isSharedView = false }) => {
+export const IdentityCard: React.FC<IdentityCardProps> = ({ resultData, identitySuffix, identityLabel, t, i18nContent, displayKeywords, langKey = 'zh', isSharedView = false, cardText }) => {
     const needsLooseLeading = langKey === 'ja' || langKey === 'ko';
     return (
         <div className="w-full h-full flex flex-col bg-white overflow-hidden pb-16">
             <div className="flex-1 overflow-y-auto no-scrollbar">
                 {/* Top Header / Language is handled in the parent container now, or we just show MBTI Type */}
-                <div className="text-center pt-8 pb-4">
+                <div className="text-center pt-16 pb-4">
                     <h1 className="text-5xl md:text-6xl font-display font-bold text-black tracking-tighter mb-2 leading-none">
                         {resultData.id}-{identitySuffix}
                     </h1>
@@ -59,7 +59,7 @@ export const IdentityCard: React.FC<IdentityCardProps> = ({ resultData, identity
 
             {/* Footer prompt to swipe / tap next */}
             <div className="absolute bottom-6 left-0 right-0 text-center animate-pulse pointer-events-none">
-                <p className="text-[10px] font-bold tracking-[0.4em] text-gray-400 uppercase">Tap right to continue</p>
+                <p className="text-[10px] font-bold tracking-[0.4em] text-gray-400 uppercase">{cardText.tapNext}</p>
             </div>
         </div>
     );
