@@ -235,9 +235,9 @@ const Quiz: React.FC<QuizProps> = ({ user, onComplete, onSaveToCloud }) => {
 
             <div className="classic-quiz flex flex-col min-h-screen bg-kiwi-paper">
                 {/* Header */}
-                <div className="fixed top-[var(--ku-rail-height)] left-0 right-0 z-50 bg-kiwi-paper/95 backdrop-blur-sm">
+                <div className="fixed top-[var(--ku-rail-height)] left-0 right-0 z-50 bg-kiwi-paper">
                     <div className="max-w-3xl mx-auto px-6 h-20 flex items-end justify-between pb-4">
-                        <div className="flex items-center gap-4">
+                        <div className="flex min-h-11 items-center gap-4">
                             <h1 className="text-sm font-serif font-bold text-kiwi-dark tracking-[0.08em] uppercase">
                                 Kiwimu Lab
                             </h1>

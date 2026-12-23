@@ -110,14 +110,26 @@ const Intro: React.FC<IntroProps> = ({ onStart, user, onLogin, onViewArchive, on
           className="kw-orbit-frame w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden mt-16 mb-6 relative group cursor-pointer bg-gray-100"
           onClick={() => { trackButtonClick('進入_圓形', 'intro_main'); onStart(); }}
         >
+          {/* 先出 5KB 靜態圖（第一眼就有主圖），動畫疊在上面、載好才蓋過去；減少動態時只留靜態圖 */}
           <img
-            src={reducedMotion ? KIWIMU_LANDING_HERO_THUMB_512_SRC : 'https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3N2cW13djJidTVwZ2YxdnlrcHRwZGFuNmExdGZnbDN4eW85YXZiaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LTRNEJfeVV17OTUEGF/giphy.gif'}
+            src={reducedMotion ? KIWIMU_LANDING_HERO_THUMB_512_SRC : '/assets/hero/kiwimu-still-73d0d57105.webp'}
             alt=""
             width={256}
             height={256}
             className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"
             loading="eager"
+            fetchPriority="high"
           />
+          {!reducedMotion && (
+            <img
+              src="/assets/hero/kiwimu-loop-f81979d9aa.webp"
+              alt=""
+              width={256}
+              height={256}
+              className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"
+              decoding="async"
+            />
+          )}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
             <span className="text-white font-display text-xl tracking-[0.2em] opacity-0 group-hover:opacity-100 transition-opacity duration-300">{t('enter')}</span>
           </div>
@@ -129,7 +141,7 @@ const Intro: React.FC<IntroProps> = ({ onStart, user, onLogin, onViewArchive, on
           {t('kiwimu_universe')}
         </h1>
 
-        <p className="text-xs font-mono text-[#5F6856] mb-2 tracking-[0.3em] uppercase">
+        <p className="text-xs font-mono text-[#5F6856] mb-2 tracking-[0.12em] md:tracking-[0.3em] text-balance uppercase">
           {t('discover_inner_self')}
         </p>
         <p className="text-sm font-serif text-[#5F6856] mb-6 italic leading-relaxed px-4">

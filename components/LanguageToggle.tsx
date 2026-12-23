@@ -26,7 +26,7 @@ const LanguageToggle: React.FC = () => {
                 value={language}
                 onChange={handleChange}
                 name="language"
-                className="appearance-none min-h-11 bg-white/80 hover:bg-white border border-gray-200 hover:border-kiwi-dark text-gray-700 text-sm font-mono font-bold py-2 pl-8 pr-7 rounded-full shadow-sm hover:shadow-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kiwi-dark cursor-pointer tracking-wide"
+                className="appearance-none min-h-11 bg-white/80 hover:bg-white border border-gray-200 hover:border-kiwi-dark text-gray-700 text-base md:text-sm font-mono font-bold py-2 pl-8 pr-7 rounded-full shadow-sm hover:shadow-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kiwi-dark cursor-pointer tracking-wide"
                 aria-label="Select Language"
             >
                 {LANG_OPTIONS.map((opt) => (
