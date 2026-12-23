@@ -260,6 +260,8 @@
       filter: grayscale(0%);
     }
 
+    /* 載入前的文字用系統字型：用 Noto 會先抓 1.8MB 中文字型，把主程式卡到第 6 秒（慢網路實測） */
+    #root > .home-guide { font-family: system-ui, sans-serif; }
     .home-guide { max-width: 38rem; margin: 8vh auto; padding: 1.5rem; line-height: 1.8; }
     .home-guide a { color: inherit; text-decoration: underline; }
   </style>
