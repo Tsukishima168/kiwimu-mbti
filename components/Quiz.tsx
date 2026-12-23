@@ -303,7 +303,7 @@ const Quiz: React.FC<QuizProps> = ({ user, onComplete, onSaveToCloud }) => {
 
                                 {/* Text Area */}
                                 <div className="mb-12 md:mb-16">
-                                    <h2 ref={headingRef} tabIndex={-1} className="text-xl md:text-3xl font-serif font-medium text-kiwi-dark text-center leading-relaxed tracking-wide">
+                                    <h2 key={currentQuestion.id} ref={headingRef} tabIndex={-1} className="text-xl md:text-3xl font-serif font-medium text-kiwi-dark text-center leading-relaxed tracking-wide">
                                         {getQuestionText(currentQuestion)}
                                     </h2>
                                 </div>
@@ -312,7 +312,7 @@ const Quiz: React.FC<QuizProps> = ({ user, onComplete, onSaveToCloud }) => {
                                 <div className="grid gap-5 max-w-xl mx-auto mb-16">
                                     {shuffledOptions.map((option, idx) => (
                                         <button
-                                            key={idx}
+                                            key={`${currentQuestion.id}-${idx}`}
                                             type="button"
                                             disabled={isAnimating}
                                             aria-pressed={selectedValue === option.value}
