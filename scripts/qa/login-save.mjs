@@ -15,7 +15,7 @@ const browser = await launch();
 const server = await localServer(path.join(root, 'dist'));
 const t = await context(browser, server.url);
 const runs = [];
-let failing = false;
+let failing = false, linkFailing = true;
 const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
 await t.ctx.route(`${SUPABASE}/**`, async route => {
   const request = route.request();
@@ -26,6 +26,8 @@ await t.ctx.route(`${SUPABASE}/**`, async route => {
     if (failing) return route.fulfill({ status: 500, headers: cors, json: { message: 'QA' } });
     runs.push(request.postDataJSON());
   }
+  // 分享連結失敗不能讓同一次測驗重存
+  if (url.pathname.endsWith('/share_links') && linkFailing) return route.fulfill({ status: 500, headers: cors, json: { message: 'QA' } });
   return route.fulfill({ status: request.method() === 'POST' ? 201 : 200, headers: cors, json: [] });
 });
 const pending = page => page.evaluate(() => sessionStorage.getItem('pending_quiz_run'));
@@ -55,7 +57,7 @@ try {
   failing = true;
   await signIn();
   await page.getByText('雲端尚未保存').waitFor();
-  assert.ok(await pending(page), '保存失敗要留著下次再存');
+  assert.equal(JSON.parse(await pending(page))?.uid, uid, '保存失敗要留著下次再存，而且記住是誰的');
 
   failing = false;
   await page.reload();

@@ -734,15 +734,14 @@ const App: React.FC = () => {
     }
 
     // 還沒存進帳號的結果先記著，登入後再補存（保存成功就清掉）
-    const pendingRun = JSON.stringify({ type, variant, scores });
-    if (!user || user.isAnonymous) sessionCache.setItem(PENDING_RUN_KEY, pendingRun);
+    if (!user || user.isAnonymous) sessionCache.setItem(PENDING_RUN_KEY, JSON.stringify({ type, variant, scores }));
     else sessionCache.removeItem(PENDING_RUN_KEY);
 
     // Save to cloud in background - don't block UI
     if (user && !user.isAnonymous) {
       saveCompletedTest(type, variant, scores)
         .then(runId => {
-          if (!runId) sessionCache.setItem(PENDING_RUN_KEY, pendingRun);
+          if (!runId) sessionCache.setItem(PENDING_RUN_KEY, JSON.stringify({ type, variant, scores, uid: user.uid }));
           setShowSaveToast({
             show: true,
             success: Boolean(runId),
@@ -788,8 +787,11 @@ const App: React.FC = () => {
   // 未登入時做完測驗，之後在同一個分頁登入：把那次結果存進帳號
   useEffect(() => {
     if (!user || user.isAnonymous || !shouldSyncV1) return;
-    const pending = parsePendingRun(sessionCache.getItem(PENDING_RUN_KEY));
-    if (!pending) return;
+    const pending = parsePendingRun(sessionCache.getItem(PENDING_RUN_KEY), user.uid);
+    if (!pending) {
+      sessionCache.removeItem(PENDING_RUN_KEY);
+      return;
+    }
     // 先拿掉再存，避免畫面重整或重複觸發時存兩次；失敗再放回去
     const raw = JSON.stringify(pending);
     sessionCache.removeItem(PENDING_RUN_KEY);
