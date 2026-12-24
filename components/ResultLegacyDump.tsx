@@ -219,13 +219,21 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
   const titleLines = splitEditorialTitle(resultData.title);
   const showUnlockModal = unlockEntryPoint !== null;
 
-  // 保存提示等滑過角色圖才出現，不要一進來就蓋住角色。
+  // 底部工具列與保存提示等滑過角色圖才出現，回到角色圖時收起，不要蓋住角色。
+  const characterRef = useRef<HTMLDivElement>(null);
   const [pastCharacter, setPastCharacter] = useState(false);
   useEffect(() => {
-    const onScroll = () => { if (window.scrollY > window.innerHeight * 0.9) setPastCharacter(true); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const update = () => {
+      const character = characterRef.current;
+      if (character) setPastCharacter(character.getBoundingClientRect().bottom < window.innerHeight * 0.5);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
   useEffect(() => {
@@ -688,7 +696,7 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
           <div className="max-w-4xl mx-auto px-6 py-12 md:py-20 md:px-12">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 border-b border-gray-100 pb-12 md:pb-20">
               <div className="md:col-span-5">
-                <div className="aspect-[3/4] bg-white relative overflow-hidden border border-gray-100 shadow-xl mx-auto max-w-sm md:max-w-none">
+                <div ref={characterRef} className="aspect-[3/4] bg-white relative overflow-hidden border border-gray-100 shadow-xl mx-auto max-w-sm md:max-w-none">
                   <img src={resultData.characterImage} alt={resultData.id} className="w-full h-full object-cover" />
                 </div>
                 <div className="mt-6 md:mt-8 pt-6 border-t border-gray-100 flex justify-between items-end">
@@ -1438,8 +1446,8 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
           </div>
         )}
 
-        {/* Floating Menu - compact mobile actions */}
-        <div className="fixed bottom-6 md:bottom-12 left-1/2 transform -translate-x-1/2 bg-black/95 text-white p-1.5 md:p-3 rounded-3xl md:rounded-full shadow-2xl flex items-center justify-between md:justify-center gap-1 md:gap-3 z-50 w-[calc(100vw-32px)] max-w-[430px] md:w-max md:max-w-[95vw] border border-white/10 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02]">
+        {/* Floating Menu - compact mobile actions；收起時用 invisible，鍵盤也不會停在看不見的按鈕上 */}
+        <div className={`${pastCharacter ? 'opacity-100' : 'invisible opacity-0'} fixed bottom-6 md:bottom-12 left-1/2 transform -translate-x-1/2 bg-black/95 text-white p-1.5 md:p-3 rounded-3xl md:rounded-full shadow-2xl flex items-center justify-between md:justify-center gap-1 md:gap-3 z-50 w-[calc(100vw-32px)] max-w-[430px] md:w-max md:max-w-[95vw] border border-white/10 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02]`}>
           {/* LINE share */}
           <button onClick={handleLineShare} className="shrink-0 w-12 h-12 flex flex-col md:flex-row gap-1 items-center justify-center rounded-2xl md:rounded-full bg-[#06C755] hover:bg-[#05b34c] transition-all duration-300 border border-white/20 hover:scale-110 active:scale-95 shadow-lg" title="LINE 分享" aria-label="LINE 分享">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 md:w-6 md:h-6"><path d="M12 2C6.48 2 2 5.92 2 10.75c0 3.39 2.21 6.36 5.56 7.82-.16.63-.58 2.24-.66 2.65-.12.65.26 1.07 1 1.07.39 0 .86-.17 3.5-3.04.83.1 1.68.16 2.55.16 5.52 0 10-3.92 10-8.75S19.52 2 12 2zm1.09 11h-2.18c-.28 0-.5-.22-.5-.5v-1.63H8.78c-.28 0-.5-.22-.5-.5V8.87c0-.28.22-.5.5-.5h4.31c.28 0 .5.22.5.5v1.63h1.63c.28 0 .5.22.5.5v1.62c0 .28-.22.5-.5.5z" /></svg>

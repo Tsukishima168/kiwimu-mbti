@@ -832,6 +832,12 @@
   color: var(--t2);
   letter-spacing: 0.01em;
 }
+.ad-hero-v1-name {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--t3);
+}
 .ad-char-reveal {
   width: 130px; height: 130px;
   min-width: 130px;

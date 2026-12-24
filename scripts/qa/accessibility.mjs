@@ -75,7 +75,7 @@ try {
       await page.screenshot({ path: path.join(directory, `report-${width}-text200.png`), fullPage: true });
     } finally { await t.close(); }
   }
-  // V1 結果頁：重測要先確認，取消完全不動；底部工具列在手機至少 44px 且不超出畫面。
+  // V1 結果頁：重測要先確認，取消完全不動；底部工具列滑過角色圖才出現，在手機至少 44px 且不超出畫面。
   for (const width of [320, 390, 1280]) {
     const t = await context(browser, server.url, { viewport: { width, height: 844 } });
     try {
@@ -91,9 +91,18 @@ try {
         await page.locator('.classic-quiz-option').first().click();
       }
       const retest = page.getByRole('button', { name: '重測', exact: true });
-      await retest.waitFor({ timeout: 20000 });
+      const character = page.locator('#full-report-container img').first();
+      await character.waitFor({ timeout: 20000 });
       assert.equal(new URL(page.url()).pathname, '/quiz/result');
       await assertNoOverflow(page);
+      assert.equal(await retest.isVisible(), false, 'Toolbar stays away while the character is on screen');
+      const pastCharacter = () => character.evaluate(e => window.scrollTo(0, window.scrollY + e.getBoundingClientRect().bottom));
+      await pastCharacter();
+      await retest.waitFor({ timeout: 5000 });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await retest.waitFor({ state: 'hidden', timeout: 5000 });
+      await pastCharacter();
+      await retest.waitFor({ timeout: 5000 });
       if (width < 768) {
         for (const button of await retest.locator('xpath=..').locator('button').all()) {
           const box = await button.boundingBox();
@@ -101,10 +110,11 @@ try {
           assert.ok(box.x >= 0 && box.x + box.width <= width, 'Result actions stay inside the viewport');
           assert.ok((await button.innerText()).trim(), 'Result actions show what they do');
         }
-        // 保存提示一進頁面不擋角色圖，往下滑過一個畫面才出現
+        // 保存提示和工具列一樣，角色圖還在畫面上時不出現
         const notice = page.getByText('你的靈魂配方將在離開後消散');
-        assert.equal(await notice.count(), 0, 'Save notice stays away while the character is on screen');
-        await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.2));
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await notice.waitFor({ state: 'detached', timeout: 5000 });
+        await pastCharacter();
         await notice.waitFor({ timeout: 5000 });
         const banner = notice.locator('xpath=..');
         assert.ok(await banner.evaluate(e => e.scrollWidth <= e.clientWidth), 'Banner arrow stays inside its background');
