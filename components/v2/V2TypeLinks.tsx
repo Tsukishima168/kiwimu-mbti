@@ -1,7 +1,7 @@
 import { buildV2TypeFaqs } from '../../utils/publicPageSeo';
 import React from 'react';
 import { V2_VARIANT_SUMMARIES } from '../../data/v2VariantSummaries.generated';
-import { buildV2ReportPath } from '../../utils/v2Routes';
+import { buildV2QuizStartPath, buildV2ReportPath } from '../../utils/v2Routes';
 
 /** 同一型的另一個 A/T，再加上同家族的其他型別。真的連結，讀者和搜尋引擎都能一路走下去。 */
 export const relatedTypes = (fullType: string) => {
@@ -12,7 +12,8 @@ export const relatedTypes = (fullType: string) => {
     .sort((a, b) => Number(b.type === current.type) - Number(a.type === current.type));
 };
 
-export default function V2TypeLinks({ fullType }: { fullType: string }) {
+/** showQuizCta：從搜尋或朋友分享進來的人看得到測驗入口；看自己的結果或已購報告時不顯示。 */
+export default function V2TypeLinks({ fullType, showQuizCta = true }: { fullType: string; showQuizCta?: boolean }) {
   const items = relatedTypes(fullType);
   if (!items.length) return null;
   const code = fullType.slice(0, 4);
@@ -27,6 +28,10 @@ export default function V2TypeLinks({ fullType }: { fullType: string }) {
           <p>{answer}</p>
         </details>
       ))}
+      {showQuizCta ? <div className="ad-type-quiz">
+        <p>想知道自己是哪一型？40 題生活情境，做完就看得到結果。</p>
+        <a className="ad-btn-primary" href={buildV2QuizStartPath()}>我也來測測看 <span aria-hidden="true">→</span></a>
+      </div> : null}
       <ul>
         <li><a href={`https://shop.kiwimu.com/?from=mbti_type_page&mbti=${code}`}>前往月島線上預訂 →</a></li>
         <li><a href={`https://map.kiwimu.com/menu?from=mbti_type_page&mbti=${code}`}>看門市完整菜單 →</a></li>

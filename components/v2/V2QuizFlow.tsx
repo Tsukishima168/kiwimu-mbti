@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { V2_TAIWAN_QUESTIONS } from '../../data/v2TaiwanQuestions.generated';
 import { calculateResults, getVariant } from '../../utils/logic';
 import { getResultData } from '../../constants';
@@ -154,6 +154,18 @@ export default function V2QuizFlow({ user }: V2QuizFlowProps) {
     setFocusWelcomeAction(true);
     setStarted(false);
   };
+
+  // `?start=1`：已在上一頁按過「開始」。用 layout effect，介紹頁不會閃一下。
+  // 有未完成的進度時不自動開始，留在「繼續作答」畫面讓讀者自己選。
+  useLayoutEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('start') !== '1') return;
+    params.delete('start');
+    const query = params.toString();
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+    if (!draft) handleStart();
+    // 只在進站時判斷一次；網址上的 start 已拿掉，重新整理不會再觸發。
+  }, []);
 
   // Warm the report chunk while the last questions are being answered so the
   // hand-off is instant rather than a spinner.

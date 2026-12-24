@@ -1643,7 +1643,7 @@ export default function V2App({ user }: V2AppProps) {
 
       {reportMessage && canReadReport ? <p className="atlas-report-feedback" role="status">{reportMessage}</p> : null}
 
-      {fullType ? <V2TypeLinks fullType={fullType} /> : null}
+      {fullType ? <V2TypeLinks fullType={fullType} showQuizCta={!knownType && !recordedBundle && !canReadReport} /> : null}
 
       {/* ── DEV STRIP ────────────────────────────────────────── */}
       {IS_DEV ? (

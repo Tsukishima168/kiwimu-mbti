@@ -72,6 +72,23 @@ async function assertPhoto(page) {
   await assertNoOverflow(page);
 }
 try {
+  // /read and type pages open question 1 in one tap; an existing draft still stops at resume.
+  for (const [entry, link] of [['/read', /開始 40 題探索/], ['/read/INFJ-A', /我也來測測看/]]) {
+    const t = await fixture({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    // Visitors get no paid report; people who can already read theirs are not asked to take the quiz.
+    await t.ctx.route('**/api/v2/report', route => route.fulfill({ status: 403, json: { ok: false, code: 'ACCESS_DENIED' } }));
+    const page = await t.ctx.newPage();
+    await page.goto(server.url + entry);
+    await page.getByRole('link', { name: link }).click();
+    await page.locator('.ad-question-text').waitFor();
+    assert.equal(new URL(page.url()).search, '', `${entry}: the start flag must not stay in the address`);
+    await page.locator('.ad-option').first().click();
+    await page.waitForFunction(() => Boolean(sessionStorage.getItem('kiwimu_v2_quiz_draft_v1') || localStorage.getItem('kiwimu_v2_quiz_draft_v1')));
+    await page.goto(server.url + '/read/quiz?start=1');
+    await page.locator('.atlas-quiz-resume').waitFor();
+    assert.equal(await page.locator('.ad-question-text').count(), 0, `${entry}: a draft must never be skipped`);
+  }
+
   // Start/pause/resume/restart must preserve work, including when storage fails.
   for (const [name, viewport, blocked, enlarge] of [
     ['controls-mobile', { width: 390, height: 844 }, false, false],
