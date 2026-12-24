@@ -61,13 +61,19 @@ declare global {
   }
 }
 
+/** 只在正式網域載入行銷像素；排除內部裝置（kw_internal）與含敏感參數的網址。 */
+function isTrackingAllowedOnCurrentPage(): boolean {
+  if (typeof window === 'undefined') return false;
+  const { hostname, href, search } = window.location;
+  if (hostname !== 'kiwimu.com' && !hostname.endsWith('.kiwimu.com')) return false;
+  if (/(?:^|; )kw_internal=1(?:;|$)/.test(document.cookie) || /[?&]kw_internal=1(?:&|$)/.test(search)) return false;
+  if (/[?#&](access_token|refresh_token|code|token|email|phone)=/i.test(href)) return false;
+  return true;
+}
+
 export function initFacebookPixel() {
   if (!PIXEL_CONFIG.facebook.enabled || !PIXEL_CONFIG.facebook.pixelId || window.fbq) return;
-  // 只在正式網域載入；自己人的裝置與網址帶登入憑證時不載入。
-  const { hostname, href } = window.location;
-  if (hostname !== 'kiwimu.com' && !hostname.endsWith('.kiwimu.com')) return;
-  if (/(?:^|; )kw_internal=1(?:;|$)/.test(document.cookie)) return;
-  if (/[?#&](access_token|refresh_token|code|token|email|phone)=/i.test(href)) return;
+  if (!isTrackingAllowedOnCurrentPage()) return;
 
   // 載入 Facebook Pixel
   (function(f: any, b: any, e: any, v: any, n?: any, t?: any, s?: any) {
@@ -230,6 +236,7 @@ export function trackTikTokEvent(eventName: string, params?: any) {
 export function initLINETag() {
   if (!PIXEL_CONFIG.line.enabled || !PIXEL_CONFIG.line.tagId) return;
   if ((window as any)._lt) return; // 已注入過（StrictMode 重複掛載時避免重複送 pv）
+  if (!isTrackingAllowedOnCurrentPage()) return;
   
   // 載入 LINE Tag
   const script = document.createElement('script');

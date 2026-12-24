@@ -14,7 +14,11 @@ import {
   V2_REPORT_CURRENCY,
   V2_REPORT_PRICE_TWD,
 } from '../../linePay.js';
-import { createLinePayOrder, updateLinePayOrder } from '../../linePayOrderStore.js';
+import {
+  createLinePayOrder,
+  hasConfirmedLinePayOrderForUser,
+  updateLinePayOrder,
+} from '../../linePayOrderStore.js';
 import {
   jsonBodySize,
   requestOriginMatchesHost,
@@ -22,6 +26,8 @@ import {
 import { getVerifiedV2User } from '../../v2Account.js';
 import { isV2PaymentReceiptReady } from '../../v2PaymentReceipt.js';
 import { isV2MerchantNotificationReady } from '../../v2MerchantNotification.js';
+import { hasV2PromoUnlock } from '../../v2PromoStore.js';
+import { isV2FreePromoActive } from '../../../shared/v2Promo.js';
 
 function getOrigin(req: VercelRequest) {
   const proto = (req.headers['x-forwarded-proto'] as string) || 'https';
@@ -42,6 +48,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
   if (!requestOriginMatchesHost(req)) {
     return res.status(403).json({ ok: false, error: 'Forbidden origin' });
+  }
+  if (isV2FreePromoActive()) {
+    return res.status(409).json({
+      ok: false,
+      code: 'FREE_PROMO_ACTIVE',
+      error: '目前為免費領取期間，請直接領取完整報告，不需要付款。',
+    });
   }
   if (jsonBodySize(req.body) > 4_096) {
     return res.status(413).json({ ok: false, error: 'Request body too large' });
@@ -69,6 +82,26 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(422).json({ ok: false, code: 'VERIFIED_EMAIL_REQUIRED', error: 'A verified email is required' });
   }
   const userUid = identity.user.id;
+  // 防止已付費或已免費領取的帳號在多分頁或競態下被重複扣款
+  const [alreadyPaid, alreadyPromo] = await Promise.all([
+    hasConfirmedLinePayOrderForUser(userUid, mbtiType),
+    hasV2PromoUnlock(userUid, mbtiType),
+  ]);
+  if (alreadyPaid === undefined || alreadyPromo === undefined) {
+    return res.status(503).json({
+      ok: false,
+      code: 'STORE_UNAVAILABLE',
+      error: '目前無法確認帳號解鎖狀態，請稍後再試。',
+    });
+  }
+  if (alreadyPaid || alreadyPromo) {
+    return res.status(409).json({
+      ok: false,
+      code: 'ALREADY_UNLOCKED',
+      error: '這個帳號已經解鎖這份報告，不需要重複購買。',
+    });
+  }
+
   if (!await isV2PaymentReceiptReady() || !await isV2MerchantNotificationReady()) {
     return res.status(503).json({ ok: false, code: 'NOTIFICATIONS_UNAVAILABLE', error: 'Checkout is not ready yet' });
   }
