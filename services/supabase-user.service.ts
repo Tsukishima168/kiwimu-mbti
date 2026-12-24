@@ -220,8 +220,8 @@ export const saveTestRunToSupabase = async (
       });
 
     if (linkError) {
+      // 測驗本身已經存好了；回報失敗會讓前端重試、同一次測驗存兩筆。
       console.error('[Supabase] saveTestRunToSupabase (share_link) error:', linkError.message);
-      return false;
     }
     return true;
   } catch (err) {
