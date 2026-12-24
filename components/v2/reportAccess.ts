@@ -40,9 +40,9 @@ export function reportAccessFailure(error: unknown): { status: 'denied' | 'error
     return {
       status: 'denied',
       message: error.status === 401
-        ? '登入已失效，請重新登入購買時的帳號。原付款不需要重付。'
+        ? '登入已失效，請重新登入取得報告時的帳號。已付過款的不需要重付。'
         : '買過或免費解鎖過的報告，用當時的帳號登入就能讀，不需要重付；當時沒登入就付款的，請用原本付款的手機或電腦開啟。',
     };
   }
-  return { status: 'error', message: '完整報告暫時無法載入，請重新載入。你的付款紀錄會保留，不需要重新付款。' };
+  return { status: 'error', message: '完整報告暫時無法載入，請重新載入。你的解鎖紀錄會保留，不需要重新付款。' };
 }

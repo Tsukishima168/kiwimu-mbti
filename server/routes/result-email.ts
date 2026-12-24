@@ -19,7 +19,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!key || !from) return res.status(503).json({ ok: false, code: 'EMAIL_UNAVAILABLE' });
   const fullCode = `${type}-${variant}`;
   // No client-provided recipient, subject, HTML, or URLs reach the mail provider.
-  const text = `你的 Kiwimu 測驗已完成。\n\n人格類型：${fullCode}\n\n回到 Kiwimu：https://kiwimu.com/\n已購 V2 報告：https://kiwimu.com/read/library\n\n這是一份自我探索的閱讀提示。已購報告請用購買時的同一個帳號登入查看。`;
+  const text = `你的 Kiwimu 測驗已完成。\n\n人格類型：${fullCode}\n\n回到 Kiwimu：https://kiwimu.com/\n已取得的 V2 報告：https://kiwimu.com/read/library\n\n這是一份自我探索的閱讀提示。已取得的報告，請用取得時的同一個帳號登入查看。`;
   const day = new Date().toISOString().slice(0, 10);
   const dedupe = createHash('sha256').update(`quiz-result/${identity.user.id}/${fullCode}/${day}`).digest('hex');
   try {

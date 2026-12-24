@@ -75,7 +75,7 @@ export default function V2Welcome({ onStart, knownType, resumeCount, onResume, d
             </section> : null}
             {!hasDraft ? <a className="ad-welcome-secondary" href={onStart ? '/read' : '/explore'}>{onStart ? '了解測驗與報告' : '改做 V1.5 快速測驗'}</a> : null}
           </div>
-          {!pricing.promo && import.meta.env.VITE_V2_CHECKOUT_ENABLED !== 'true' ? <p className="ad-welcome-note">目前尚未開放新購買。已購報告可從「我的報告」繼續閱讀。</p> : null}
+          {!pricing.promo && import.meta.env.VITE_V2_CHECKOUT_ENABLED !== 'true' ? <p className="ad-welcome-note">目前尚未開放新購買。已取得的報告可從「我的報告」繼續閱讀。</p> : null}
         </section>
         <aside className="ad-welcome-art" aria-label="Kiwimu 敘事圖鑑選頁">
           {scene ? <KiwimuScenePlate asset={scene} title={getV2VariantSummary(scene.fullType)?.title} priority indexLabel="圖鑑選頁" /> : null}

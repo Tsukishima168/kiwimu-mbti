@@ -26,6 +26,11 @@ const Intro: React.FC<IntroProps> = ({ onStart, user, onLogin, onViewArchive, on
     ko: { choose: '나에게 맞는 탐색 선택', v1: 'V1｜기본 성격', v1Detail: '40문항 · 테스트와 결과 무료', v1Start: 'V1 시작', v2: 'V2｜이야기 탐색', v2Detail: '40가지 일상 상황 · 01장 무료', v2Start: 'V2 시작', quick: '가볍게 시작하기: V1.5 오늘의 상태 5문항', note: '지금의 마음으로 답하고, 나를 이해하는 출발점으로 삼아 보세요.' },
   }[language];
 
+  // 手機上中英（日）各一行、行內不斷字；md 以上維持單行。先找第一個非英文字，不用舊版 Safari 不支援的 lookbehind。
+  const subtitleText = t('discover_inner_self');
+  const splitAt = /^[A-Za-z]/.test(subtitleText) ? subtitleText.search(/ [^\x00-\x7F]/) : -1;
+  const subtitle = splitAt > 0 ? [subtitleText.slice(0, splitAt), subtitleText.slice(splitAt + 1)] : [subtitleText];
+
   return (
     <main className="classic-intro flex flex-col items-center justify-center min-h-screen bg-kiwi-paper p-6 fade-in relative overflow-hidden">
 
@@ -142,7 +147,12 @@ const Intro: React.FC<IntroProps> = ({ onStart, user, onLogin, onViewArchive, on
         </h1>
 
         <p className="text-xs font-mono text-[#5F6856] mb-2 tracking-[0.12em] md:tracking-[0.3em] text-balance uppercase">
-          {t('discover_inner_self')}
+          {subtitle.map((part, index) => (
+            <React.Fragment key={part}>
+              {index > 0 ? ' ' : null}
+              <span className="block whitespace-nowrap md:inline md:whitespace-normal">{part}</span>
+            </React.Fragment>
+          ))}
         </p>
         <p className="text-sm font-serif text-[#5F6856] mb-6 italic leading-relaxed px-4">
           {t('soft_understanding')}
@@ -164,7 +174,7 @@ const Intro: React.FC<IntroProps> = ({ onStart, user, onLogin, onViewArchive, on
             </a>
           </div>
           <a className="kw-quiz-entry__quick" href="/explore?from=mbti_version_entry">{entry.quick} ↗</a>
-          <a className="kw-quiz-entry__quick" href="/read/library">{{ zh: '我的已購報告', en: 'My purchased reports', ja: '購入済みレポート', ko: '구매한 보고서' }[language]} ↗</a>
+          <a className="kw-quiz-entry__quick" href="/read/library">{{ zh: '我的報告', en: 'My reports', ja: 'マイレポート', ko: '내 보고서' }[language]} ↗</a>
         </nav>
 
         {(!user || user.isAnonymous) && (
