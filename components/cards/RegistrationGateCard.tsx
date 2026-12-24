@@ -43,7 +43,7 @@ export const RegistrationGateCard: React.FC<CardProps> = ({ user, onNext, onLogi
 
             <div className="relative z-10 text-center max-w-sm mx-auto">
                 {/* Icon — cosmic seal instead of lock */}
-                <div className="mb-8 flex justify-center">
+                <div className="mb-8 flex justify-center [@media(max-height:620px)]:hidden">
                     <div
                         className="w-16 h-16 rounded-full flex items-center justify-center"
                         style={{ background: 'rgba(215,198,120,0.12)', border: '1.5px solid rgba(215,198,120,0.35)' }}
