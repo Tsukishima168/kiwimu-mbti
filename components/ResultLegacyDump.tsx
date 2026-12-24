@@ -628,7 +628,7 @@ const Result: React.FC<ResultProps> = ({ resultData, rawScores, onRetest, onOpen
             </div>
             <div className="px-6 py-6">
               <p className="font-serif text-sm leading-7 text-gray-600">
-                這份 {fullResultType} 報告目前留在此頁。登入後可以保存至帳號；請保留此頁，直到確認登入完成。
+                這份 {fullResultType} 報告目前留在此頁。登入後可以保存至帳號；請保留此頁，直到確認登入完成。第一次保存送 5 點會員點數。
               </p>
               <div className="mt-6 grid gap-3">
                 <button

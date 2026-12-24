@@ -78,8 +78,11 @@ export const RegistrationGateCard: React.FC<CardProps> = ({ user, onNext, onLogi
                 />
 
                 {/* Description with loss aversion */}
-                <p className="text-gray-300 text-sm mb-12 font-serif leading-relaxed px-4">
+                <p className="text-gray-300 text-sm mb-4 font-serif leading-relaxed px-4">
                     {t('gate_desc')}
+                </p>
+                <p className="text-sm mb-10 leading-relaxed px-4" style={{ color: '#D7C678' }}>
+                    {t('gate_points')}
                 </p>
 
                 {/* CTAs */}
