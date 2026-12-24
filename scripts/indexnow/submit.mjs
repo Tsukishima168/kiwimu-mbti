@@ -104,6 +104,8 @@ async function main() {
       const { submit, next, skipped } = await planHost(host, state[host], { get, since });
       const status = submit.length && !dryRun ? await send(host, submit) : null;
       state[host] = next;
+      // 每站送完就存，後面的站中途失敗也不會讓已通知的隔天重送。
+      if (!dryRun) await writeFile(stateFile, `${JSON.stringify(state, null, 1)}\n`);
       console.log(`${host}：${submit.length} 頁有更新${status ? `，已通知（${status}）` : ''}${skipped.length ? `，略過 ${skipped.length} 頁` : ''}`);
       for (const url of submit) console.log(`  ${url}`);
       for (const url of skipped) console.log(`  略過（讀不到或不開放搜尋）${url}`);
@@ -113,7 +115,6 @@ async function main() {
       console.error(`${host}：失敗 — ${error.message}`);
     }
   }
-  if (!dryRun) await writeFile(stateFile, `${JSON.stringify(state, null, 1)}\n`);
   if (failed) process.exitCode = 1;
 }
 
