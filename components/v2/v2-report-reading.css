@@ -160,6 +160,18 @@
 .v2-app .v2-report-shell .ad-type-links p { margin-top: 16px; }
 .v2-app .v2-report-shell .ad-type-links p a { text-decoration: underline; text-underline-offset: 4px; }
 
+/* 人格頁的測驗入口：全頁唯一的主按鈕，放在常見問題與預訂連結之間 */
+.v2-app .v2-report-shell .ad-type-quiz { margin-top: 28px; }
+.v2-app .v2-report-shell .ad-type-quiz p { margin: 0 0 14px; color: var(--t1); font-size: var(--text-body); line-height: 1.8; }
+.v2-app .v2-report-shell .ad-type-quiz .ad-btn-primary {
+  gap: 12px;
+  width: min(100%, 320px);
+  min-height: 50px;
+  color: var(--on-gold);
+  border-radius: var(--r-md);
+  box-shadow: none;
+}
+
 @media print {
   .v2-app .v2-report-shell .ad-type-links { display: none; }
 }

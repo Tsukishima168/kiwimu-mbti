@@ -2171,6 +2171,8 @@
   .v2-surface .ad-question-wrap { min-height: 170px; padding: 24px 0 8px; overflow: visible; }
 }
 .ad-question-text { scroll-margin-top: calc(var(--ku-rail-height, 0px) + 20px); }
+/* 題目只是接住焦點讓讀屏唸出，不是可操作的東西，不畫焦點框 */
+.ad-question-text:focus { outline: none; }
 .ad-option-help { color: var(--t3); font-size: 12px; line-height: 1.7; margin: 0 0 16px; }
 .ad-dessert-visual.is-placeholder { display: grid; place-items: center; aspect-ratio: auto; min-height: 220px; overflow: visible; }
 .ad-dessert-visual.is-placeholder::after { display: none; }

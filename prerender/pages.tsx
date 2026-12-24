@@ -29,7 +29,6 @@ const TypePage = ({ summary }: { summary: V2VariantSummary }) => (
       <h2>五個理解自己的切角</h2>
       <ul>{summary.tags.slice(0, 5).map((tag) => <li key={tag.label}>{clean(tag.label)}</li>)}</ul>
       <p>這是一份自我探索敘事。型別、A／T 與狀態名稱都不是心理診斷；不符合經驗的地方，可以保留不同意見。</p>
-      <p><a href="/read/quiz">開始 40 題探索</a></p>
     </article>
     <V2TypeLinks fullType={summary.fullCode} />
   </main>

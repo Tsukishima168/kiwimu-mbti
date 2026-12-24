@@ -31,6 +31,9 @@ export const buildV2ReportPath = (fullType: string): string => `/read/${fullType
 
 export const buildV2QuizPath = (): string => '/read/quiz';
 
+/** 讀者已在介紹頁或人格頁按過「開始」：進站後直接到第 1 題，不再看一次同樣的介紹。 */
+export const buildV2QuizStartPath = (): string => `${buildV2QuizPath()}?start=1`;
+
 export const parseV2RouteTarget = (
   pathname: string,
   searchParams?: URLSearchParams,

@@ -5,6 +5,7 @@ import KiwimuScenePlate from '../visuals/KiwimuScenePlate';
 import KiwimuAtlasWall from '../visuals/KiwimuAtlasWall';
 import V2AccountBar from './V2AccountBar';
 import { v2WelcomePricing } from '../../utils/v2PromoCopy';
+import { buildV2QuizStartPath } from '../../utils/v2Routes';
 import { getV2VariantSummary } from '../../data/v2VariantSummaries.generated';
 
 export default function V2Welcome({ onStart, knownType, resumeCount, onResume, draftSaved = true, focusAction = false }: {
@@ -29,6 +30,7 @@ export default function V2Welcome({ onStart, knownType, resumeCount, onResume, d
   };
   const scene = getSceneAsset(knownType || 'INFP-A');
   const pricing = v2WelcomePricing();
+  const draftNote = <p id={draftNoteId} className="ad-welcome-note ad-welcome-draft-note">中途可按「暫停作答」，24 小時內回到這個分頁就能接著答。換手機、換瀏覽器，或從 LINE 開到外部瀏覽器，進度不會跟著過去。</p>;
   return (
     <main className="v2-surface ad-welcome">
       <V2AccountBar editionLabel="自我探索圖鑑" />
@@ -58,9 +60,12 @@ export default function V2Welcome({ onStart, knownType, resumeCount, onResume, d
               ? <button ref={restartRef} className="ad-welcome-secondary ad-welcome-restart" type="button" aria-expanded={confirmRestart} aria-controls={confirmRestart ? confirmationId : undefined} onClick={() => confirmRestart ? cancelRestart() : setConfirmRestart(true)}>重新開始 40 題</button>
               : <>
                 <button ref={entryRef} className="ad-btn-primary" type="button" onClick={onStart} aria-describedby={draftNoteId}>開始 40 題探索 <span aria-hidden="true">→</span></button>
-                <p id={draftNoteId} className="ad-welcome-note ad-welcome-draft-note">中途可按「暫停作答」，24 小時內回到這個分頁就能接著答。換手機、換瀏覽器，或從 LINE 開到外部瀏覽器，進度不會跟著過去。</p>
+                {draftNote}
               </>)
-              : <a className="ad-btn-primary" href="/read/quiz">開始 40 題探索 <span aria-hidden="true">→</span></a>}
+              : <>
+                <a className="ad-btn-primary" href={buildV2QuizStartPath()} aria-describedby={draftNoteId}>開始 40 題探索 <span aria-hidden="true">→</span></a>
+                {draftNote}
+              </>}
             {confirmRestart ? <section id={confirmationId} className="ad-restart-confirm" aria-label="確認重新開始" onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); cancelRestart(); } }}>
               <p>重新開始會清除已答的 {resumeCount} 題。要從第 1 題重來嗎？</p>
               <div className="ad-btn-row">
