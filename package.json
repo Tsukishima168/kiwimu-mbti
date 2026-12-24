@@ -8,9 +8,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/sitemap-lastmod.mjs",
     "typecheck": "tsc --noEmit --pretty false",
-    "test": "vitest run",
+    "test": "vitest run && node scripts/test-sitemap-lastmod.mjs && node scripts/test-indexnow.mjs",
     "test:economy": "vitest run shared/economy.test.ts server/economy/mbtiAttempt.test.ts server/economy/mbtiCompletion.test.ts server/economy/mbtiHandler.test.ts server/economy/requestSecurity.test.ts utils/economyClaims.test.ts utils/economyEvents.test.ts utils/economyOutbox.integration.test.ts utils/economyOutbox.failurePaths.test.ts utils/v2Access.test.ts",
     "preview": "vite preview",
     "sync:v1:reports": "node scripts/generate-v1-report-from-obsidian.mjs",
