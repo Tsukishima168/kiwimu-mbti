@@ -52,9 +52,9 @@ For each new public `/answers/*` page:
 
 1. Publish or update the page.
 2. Update `public/sitemap.xml`.
-3. Keep `lastmod` accurate for meaningful content changes.
+3. Give a new URL a `lastmod` in `public/sitemap.xml`. After that `scripts/sitemap-lastmod.mjs` keeps it accurate at build time: it compares each built page's text with the live page and changes the date only when the text changed.
 4. Use Google Search Console sitemap submission and URL Inspection for priority pages.
-5. Use Bing Webmaster Tools and IndexNow for newly added, updated, or deleted URLs.
+5. IndexNow is automatic: `.github/workflows/indexnow.yml` checks all five sites daily and submits new, changed and removed URLs. Run it by hand from the Actions tab when a change should not wait. GitHub pauses scheduled runs after 60 days without repo activity; re-enable it there. Google does not use IndexNow.
 6. Submit only URLs with meaningful content changes; do not submit cosmetic edits.
 
 ## IndexNow Rule

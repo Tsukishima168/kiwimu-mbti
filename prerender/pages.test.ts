@@ -20,6 +20,8 @@ describe('prerendered public pages', () => {
       .filter((path) => path !== '/' && !path.endsWith('.html'));
     expect(pages.map((page) => page.path).sort()).toEqual(urls.sort());
     expect(pages).toHaveLength(40);
+    // 新增頁面要一起寫上 lastmod，之後由建置自動更新。
+    expect(read('public/sitemap.xml').match(/<lastmod>/g)).toHaveLength(urls.length + 9);
   });
 
   it('gives each page its own title, canonical and one h1, without home-page leftovers', () => {
