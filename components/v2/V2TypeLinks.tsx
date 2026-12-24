@@ -33,8 +33,8 @@ export default function V2TypeLinks({ fullType, showQuizCta = true }: { fullType
         <a className="ad-btn-primary" href={buildV2QuizStartPath()}>我也來測測看 <span aria-hidden="true">→</span></a>
       </div> : null}
       <ul>
-        <li><a href={`https://shop.kiwimu.com/?from=mbti_type_page&mbti=${code}`}>前往月島線上預訂 →</a></li>
-        <li><a href={`https://map.kiwimu.com/menu?from=mbti_type_page&mbti=${code}`}>看門市完整菜單 →</a></li>
+        <li><a href={`https://shop.kiwimu.com/?from=mbti_type_page&mbti=${code}`}>前往月島線上預訂 ↗</a></li>
+        <li><a href={`https://map.kiwimu.com/menu?from=mbti_type_page&mbti=${code}`}>看門市完整菜單 ↗</a></li>
       </ul>
     </section>
     <nav className="ad-type-links" aria-labelledby="ad-type-links-title">

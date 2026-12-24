@@ -38,7 +38,7 @@ const AnswerArticle: React.FC<AnswerArticleProps> = ({ slug }) => {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.38em] text-[#5F6856]">ANSWER NOT FOUND</p>
           <h1 className="mt-4 text-4xl font-semibold">找不到這篇答案</h1>
-          <a href="/answers" className="mt-8 inline-flex border border-black bg-black px-5 py-3 text-sm font-semibold text-white">
+          <a href="/answers" className="mt-8 inline-flex border border-[#1F2F1F] bg-[#1F2F1F] px-5 py-3 text-sm font-semibold text-[#F5F0E8]">
             回到 MBTI 答案中心
           </a>
         </div>
@@ -163,7 +163,7 @@ const AnswerArticle: React.FC<AnswerArticleProps> = ({ slug }) => {
             <a
               href="/quiz"
               onClick={() => handleClick('answers_article_start_v1', '/quiz')}
-              className="border border-black bg-black px-5 py-4 text-center text-sm font-semibold text-white transition-colors hover:bg-[#D7C678] hover:text-black"
+              className="border border-[#1F2F1F] bg-[#1F2F1F] px-5 py-4 text-center text-sm font-semibold text-[#F5F0E8] transition-colors hover:bg-[#D7C678] hover:text-[#1F2F1F]"
             >
               開始 V1 完整測驗
             </a>

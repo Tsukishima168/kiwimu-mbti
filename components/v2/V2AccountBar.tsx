@@ -21,7 +21,7 @@ export default function V2AccountBar({ editionLabel }: { editionLabel?: string }
         {editionLabel ? <span className="ad-account-edition">{editionLabel}</span> : null}
       </a>
       <div className="ad-account-actions">
-        <a href="/read/library">我的報告 <span aria-hidden="true">↗</span></a>
+        <a href="/read/library">我的報告 <span aria-hidden="true">→</span></a>
         {!auth.isLoggedIn ? <button type="button" disabled={auth.isLoading}
           onClick={() => { setMessage(''); void loginWithGoogle({ onError: setMessage }); }}>
           {auth.isLoading ? '確認帳號…' : '登入'}

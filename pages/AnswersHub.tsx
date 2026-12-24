@@ -53,7 +53,7 @@ const AnswersHub: React.FC = () => {
               <a
                 href="/quiz"
                 onClick={() => handleGuideClick('answers_hub_start_v1', '/quiz', 'answers_hub_hero')}
-                className="inline-flex items-center gap-2 border border-black bg-black px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D7C678] hover:text-black"
+                className="inline-flex items-center gap-2 border border-[#1F2F1F] bg-[#1F2F1F] px-5 py-3 text-sm font-semibold text-[#F5F0E8] transition-colors hover:bg-[#D7C678] hover:text-[#1F2F1F]"
               >
                 <span>開始 V1 完整測驗</span>
                 <span aria-hidden="true">→</span>
@@ -242,13 +242,13 @@ const AnswersHub: React.FC = () => {
               想知道更多，可以接著讀這些。
             </h2>
             <p className="mt-4 max-w-xl text-[15px] leading-8 text-black/72">
-              這一頁整理了最常被問到的 MBTI 基本問題。想深入某個主題，可以從右邊的指南接著看；準備好了，也可以直接開始測驗。
+              這一頁整理了最常被問到的 MBTI 基本問題。想深入某個主題，可以接著看這裡列的指南；準備好了，也可以直接開始測驗。
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href="/quiz"
                 onClick={() => handleGuideClick('answers_hub_start_v1', '/quiz', 'answers_hub_bottom')}
-                className="inline-flex items-center justify-center border border-black bg-black px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D7C678] hover:text-black"
+                className="inline-flex items-center justify-center border border-[#1F2F1F] bg-[#1F2F1F] px-5 py-3 text-sm font-semibold text-[#F5F0E8] transition-colors hover:bg-[#D7C678] hover:text-[#1F2F1F]"
               >
                 看完答案，開始完整測驗
               </a>

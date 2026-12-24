@@ -2,7 +2,7 @@
 
 - Status：active
 - Owner：Kiwimu Universe
-- Updated：2026-10-15
+- Updated：2026-12-24（導覽名稱、手機格數、箭頭規則對齊線上）
 - 取代：v1（2026-07-15，lime／五節點版）。v1 全文見 git 歷史。
 - 依據：
   - Penso 2026-10-13「全部的 bar 都統一設計」「導覽螢光綠改日光金」；
@@ -54,6 +54,7 @@
 
 - 8px 網格。
 - 互動目標 ≥44×44px，段落內的行內連結除外。
+- **箭頭**：同一個站內（換頁、開視窗、往下一步、登入）用「→」；離開這個站（其他四站、森林展覽、Google 地圖、LINE、開新分頁）才用「↗」。圖示元件比照：`ArrowRight`／`ArrowUpRight`。往下捲用「↓」。主站凍結區尚未跟進：V1 首頁與舊結果頁（`components/Intro.tsx`、`ResultLegacyDump.tsx`）、V1.5 的 LINE 貼圖按鈕（`i18n/exploreTranslations.ts` 的 `stickerButton`）。
 - 可讀文字 ≥12px，裝飾性元素除外。
 - 對比：一般文字 ≥4.5:1，大字 ≥3:1。
 - 每個互動元件都要有 `hover`、`focus-visible`、`active` 三種狀態。
@@ -64,13 +65,14 @@
 ## 簽名元件：森林導覽（Universe Rail）
 
 ### 外觀與行為
-- **入口與順序（固定）**：人格測驗 → 會員護照 → 島嶼地圖 → 遊戲中心 → 甜點預訂 → 森林展覽 ↗（canopy.kiwimu.com）。
+- **入口與順序（固定）**：人格測驗（kiwimu.com）→ 逛月島（map）→ 直接購買（shop）→ 扭蛋遊戲（gacha）→ 我的護照（passport）→ 森林展覽 ↗（canopy.kiwimu.com）。名稱以 `KiwimuUniverseRail.tsx` 的 `UNIVERSE_SITES[].descriptor` 為準。
 - **視覺**：深綠底、奶油字；目前站點用柔金字加 2px 柔金底線，並設 `aria-current="page"`。入口文字 14px，展覽提示 12px，操作區 48px，rail 高 49px 加安全區。
 - **桌機**：`position: sticky; top: 0`，左側是「Kiwimu Universe」字標。
 - **手機（≤640）**：
   - 改為自然 flow（relative），捲動時會離開畫面。
-  - 只顯示「人格測驗、會員護照、甜點預訂」三格，加上第四格「更多」。
-  - 目前站點收在「更多」裡時（map、gacha），「更多」按鈕直接顯示目前站名（例：「島嶼地圖 ＋」），並套用 active 樣式；`aria-label` 寫成「更多站點，目前在島嶼地圖」。
+  - 顯示「人格測驗、逛月島、直接購買、我的護照」四格，加上第五格「更多」；「更多」裡是扭蛋遊戲和森林展覽。
+  - 寬 440 以下，「更多」只顯示「＋」（44px 寬），名稱留給讀屏。這一段寫在各站自己的 CSS（kiwimu `styles/kiwimu-site.css`、map `styles/window-plan.css`、shop `app/globals.css`、passport `index.css`、gacha `src/index.css`），不在 kit 裡；改格數時五站要一起改。
+  - 目前站點收在「更多」裡時（只剩 gacha），「更多」按鈕套用 active 樣式，寬 440 以上時顯示目前站名（「扭蛋遊戲 ＋」）；`aria-label` 一律寫成「更多站點，目前在扭蛋遊戲」。
 - **「更多」面板**：
   - Esc 在 document capture 階段處理；只在面板開著時攔截，並把焦點還給「更多」按鈕。
   - 點外部、焦點離開、視窗失焦、切換到桌機寬度時都要關閉。
@@ -123,7 +125,7 @@
 
 ## 驗收（每次發布）
 
-1. 五站首頁都看得到 rail，active 站點正確，手機「更多」在 map、gacha 顯示站名。
+1. 五站首頁都看得到 rail，active 站點正確，手機「更多」在 gacha 是 active 狀態、讀屏唸得出目前站名。
 2. `verify-rail.mjs --scan` 五站皆 PASS（核心 byte-identical）。
 3. 320、390 寬度沒有頁面水平溢出；1440 版面正確。
 4. 鍵盤可依序走到六個入口，焦點清楚；展開時 Esc 會回焦。
@@ -144,3 +146,7 @@
   - 五站統一 `universe_nav_click`；
   - 主行動與焦點改為「依表面」規則；
   - 螢光綠退場；字體由各站自己載入。
+- **2026-12-24（文件對齊線上，元件沒改）**：
+  - 導覽名稱改成線上用字（逛月島、直接購買、扭蛋遊戲、我的護照），順序同步；
+  - 手機改寫成四格加「更多」（扭蛋遊戲、森林展覽在裡面）；
+  - 新增箭頭規則：同站「→」、離站「↗」。
