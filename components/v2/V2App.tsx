@@ -1231,6 +1231,8 @@ export default function V2App({ user }: V2AppProps) {
               </div>
             </div>
             <h1 className="ad-hero-subtitle"><span className="ad-visually-hidden">{fullType} </span>{coverKicker} · {coverTitle}</h1>
+            {/* 兩版各有自己的名稱；從 V1 結果頁過來的人看到這句，才知道是同一型 */}
+            <p className="ad-hero-v1-name">V1 經典版裡，這一型叫「{resultData.title}」</p>
           </div>
           {!sceneAsset && identityAsset ? (
             <div className="ad-char-reveal">
