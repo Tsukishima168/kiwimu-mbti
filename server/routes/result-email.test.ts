@@ -32,6 +32,9 @@ describe('result email recipient and content', () => {
     expect(payload.subject).toBe('你的 Kiwimu 測驗結果：ESTJ-A');
     expect(payload.html).toBeUndefined();
     expect(payload.text).toContain('https://kiwimu.com/read/library');
+    // 免費取得報告的人也會收到這封信，不可寫成已購。
+    expect(payload.text).toContain('取得時的同一個帳號');
+    expect(payload.text).not.toMatch(/已購|購買時/);
     expect(JSON.stringify(payload)).not.toMatch(/victim|malicious|script/);
     expect((options.headers as Record<string, string>)['Idempotency-Key']).toMatch(/^quiz-result\/[a-f0-9]{64}$/);
   });

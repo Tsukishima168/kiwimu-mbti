@@ -80,7 +80,7 @@ export const V2_PROMO_PAYWALL_COPY = {
   ctaLoggedIn: '免費解鎖這份完整報告',
   ctaBusy: '正在解鎖…',
   note: '解鎖後保存到你的帳號，活動結束後仍可從「我的報告」繼續閱讀。',
-  ownedHint: '已購買？查看我的報告',
+  ownedHint: '已經取得報告？查看我的報告',
   loginPending: '登入完成後會自動解鎖這份報告。',
   savedNote: '這份報告已保存在你的帳號，可從',
   ended: `限時免費已於 ${V2_FREE_PROMO_END_LABEL} 結束，完整報告恢復 NT$${PRICE}。`,

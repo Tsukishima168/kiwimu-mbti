@@ -1200,7 +1200,7 @@ export default function V2App({ user }: V2AppProps) {
       </aside> : null}
       {canReadReport ? (currentPaidReports?.access === 'promo'
         ? <p className="ad-purchase-account-note">{V2_PROMO_PAYWALL_COPY.savedNote}<a href="/read/library">我的報告</a>繼續閱讀。</p>
-        : <p className="ad-purchase-account-note">已購報告可從<a href="/read/library">我的報告</a>繼續閱讀。若購買時未登入，請在這台裝置登入後保存到帳號。</p>) : null}
+        : <p className="ad-purchase-account-note">已取得的報告可從<a href="/read/library">我的報告</a>繼續閱讀。若付款時未登入，請在這台裝置登入後保存到帳號。</p>) : null}
 
       {/* ── HERO ─────────────────────────────────────────────── */}
       <header id="ch-01" className="atlas-report-hero ad-reveal">
@@ -1325,7 +1325,7 @@ export default function V2App({ user }: V2AppProps) {
             </>
           ) : null}
           {!isReportLoading && !showPromoOffer ? <p className="ad-paywall-note">NT${V2_REPORT_PRICE_TWD} · 單次解鎖 · 保存到購買帳號</p> : null}
-          {!isReportLoading && !showPromoOffer && !IS_CHECKOUT_ENABLED ? <p className="ad-paywall-note">目前尚未開放新購買。已購報告請使用購買時的帳號，從「我的報告」繼續閱讀。</p> : null}
+          {!isReportLoading && !showPromoOffer && !IS_CHECKOUT_ENABLED ? <p className="ad-paywall-note">目前尚未開放新購買。已取得的報告請使用取得時的帳號，從「我的報告」繼續閱讀。</p> : null}
           {!isReportLoading && !showPromoOffer && currentAccess?.status !== 'error' && (IS_CHECKOUT_ENABLED || (IS_DEV && isLocalPreview)) ? (
             checkoutPaymentUrl ? (
               <div className="ad-paywall-actions">

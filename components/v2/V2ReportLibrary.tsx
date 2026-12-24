@@ -52,7 +52,7 @@ function requestMessage(error: unknown): string {
   if (code === 'VERIFIED_EMAIL_REQUIRED') return '請使用已驗證 Email 的帳號登入，才能保存報告及收到通知信。';
   if (code === 'ALREADY_LINKED' || code === 'CLAIM_CONFLICT') return '這份報告已保存到另一個帳號，請使用原帳號登入。';
   if (code === 'NO_PURCHASE_PROOF') return '請在原付款瀏覽器保存這份報告。原付款不需要重付。';
-  return '暫時無法完成，請稍後再試。你的付款紀錄會保留。';
+  return '暫時無法完成，請稍後再試。你的解鎖紀錄會保留。';
 }
 
 export default function V2ReportLibrary() {
@@ -86,7 +86,7 @@ export default function V2ReportLibrary() {
   }, [receiptRetryAt, receiptClock]);
 
   useEffect(() => {
-    applyRuntimeSeo({ title: '我的已購報告｜Kiwimu', description: '登入後查看保存在帳號中的 Kiwimu 深度報告與付款紀錄。', canonical: 'https://kiwimu.com/read/library', robots: 'noindex,nofollow' });
+    applyRuntimeSeo({ title: '我的報告｜Kiwimu', description: '登入後查看保存在帳號中的 Kiwimu 深度報告與付款紀錄。', canonical: 'https://kiwimu.com/read/library', robots: 'noindex,nofollow' });
   }, []);
 
   useEffect(() => {
@@ -169,8 +169,8 @@ export default function V2ReportLibrary() {
       </header>
       {auth.isLoading ? <p role="status">正在確認登入狀態…</p> : !auth.isLoggedIn ? (
         <section className="ad-library-empty">
-          <h2>登入，找回你的已購報告。</h2>
-          <p>請使用購買時的帳號。若先前未登入就付款，請在原付款裝置登入，再把報告保存到帳號。</p>
+          <h2>登入，找回你的報告。</h2>
+          <p>請使用取得報告時的帳號。若先前未登入就付款，請在原付款裝置登入，再把報告保存到帳號。</p>
           <button type="button" className="ad-btn-primary" onClick={() => { setMessage(''); void loginWithGoogle({ onError: setMessage }); }}>登入查看我的報告 →</button>
         </section>
       ) : (
@@ -185,8 +185,8 @@ export default function V2ReportLibrary() {
             <button type="button" className="ad-btn-primary" disabled={Boolean(busy)} onClick={handleClaim}>{busy === 'claim' ? '正在保存…' : '保存這份已購報告'}</button>
           </section> : null}
           {!loading && !loadError && !library?.claimableReport && library?.reports.length === 0 && !library.grants?.length && !library.grantsUnavailable ? <section className="ad-library-empty">
-            <h2>這個帳號還沒有已購報告。</h2>
-            <p>如果你已經付款，請確認是否用了另一個帳號。匿名付款的舊報告，需在原付款裝置登入保存。</p>
+            <h2>這個帳號還沒有任何報告。</h2>
+            <p>如果你取得過報告，請確認是否用了另一個帳號。匿名付款的舊報告，需在原付款裝置登入保存。</p>
             <a className="ad-btn-ghost" href="/read">返回圖鑑入口 →</a>
           </section> : null}
           <div className="ad-library-grid">
