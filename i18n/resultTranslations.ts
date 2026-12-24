@@ -187,6 +187,7 @@ export const resultTranslations = {
         // ResultCardFlow missing keys
         gate_title: '你的靈魂配方，<br/>正在宇宙邊緣等待封存',
         gate_desc: '不入籍，這份分析將在你離開後消散。現在登入，讓 Kiwimu 宇宙永久記住你。',
+        gate_points: '第一次登入並保存結果，送 5 點會員點數。',
         gate_login: '入籍 Kiwimu 宇宙 ✦',
         gate_continue: '繼續查看分析',
         gate_skip: '讓它消散（暫不保存）',
@@ -403,6 +404,7 @@ export const resultTranslations = {
         // ResultCardFlow missing keys
         gate_title: 'Your soul reading is<br/>fading from the universe',
         gate_desc: 'Leave without signing in, and your profile disappears. This reading found you for a reason — save it before it\'s gone.',
+        gate_points: 'Sign in and save your result for the first time to get 5 member points.',
         gate_login: 'Save My Reading ✦',
         gate_continue: 'Keep Exploring',
         gate_skip: 'Let it fade (no account)',
@@ -613,6 +615,7 @@ export const resultTranslations = {
         // ResultCardFlow missing keys
         gate_title: 'あなたの魂の味が、<br/>いま儚く消えていく',
         gate_desc: 'このまま離れると、せっかく辿り着いたあなたの答えが消えてしまいます。Kiwimuの宇宙に記録して、あなただけの甘さを永遠に刻み込もう。',
+        gate_points: 'はじめてログインして結果を保存すると、会員ポイントを5ポイントプレゼント。',
         gate_login: 'Kiwimuの宇宙に記録する ✦',
         gate_continue: '分析を続ける',
         gate_skip: '消えてもいい（保存しない）',
@@ -822,6 +825,7 @@ export const resultTranslations = {
         // ResultCardFlow missing keys
         gate_title: '당신의 소울 배합이<br/>우주 밖으로 사라지고 있어요',
         gate_desc: '로그인하지 않으면 이 분석은 영영 사라집니다. 애써 찾아낸 나만의 소울 디저트——지금 Kiwimu 우주에 남겨두세요.',
+        gate_points: '처음 로그인해 결과를 저장하면 회원 포인트 5점을 드려요.',
         gate_login: 'Kiwimu 우주에 입성하기 ✦',
         gate_continue: '계속 분석 보기',
         gate_skip: '그냥 사라지게 두기',
