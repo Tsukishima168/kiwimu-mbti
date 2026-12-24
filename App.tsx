@@ -1,6 +1,7 @@
 // Deployment trigger: 2026-01-27-moon-island
 import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { sessionCache } from './utils/sessionCache';
+import { PENDING_RUN_KEY, parsePendingRun } from './utils/pendingRun';
 import { AppUser, Option, MbtiResultData, Score } from './types';
 import { getAuthSupabaseClient, restoreAuthSessionFromUrl, toAppUser, signOutSupabase, trackSsoEvent } from './utils/supabaseAuthBridge';
 import { useCloudSync } from './hooks/useCloudSync';
@@ -732,10 +733,16 @@ const App: React.FC = () => {
       setTimeout(() => setShowSaveToast({ show: false, success: true, message: '' }), 4500);
     }
 
+    // 還沒存進帳號的結果先記著，登入後再補存（保存成功就清掉）
+    const pendingRun = JSON.stringify({ type, variant, scores });
+    if (!user || user.isAnonymous) sessionCache.setItem(PENDING_RUN_KEY, pendingRun);
+    else sessionCache.removeItem(PENDING_RUN_KEY);
+
     // Save to cloud in background - don't block UI
     if (user && !user.isAnonymous) {
       saveCompletedTest(type, variant, scores)
         .then(runId => {
+          if (!runId) sessionCache.setItem(PENDING_RUN_KEY, pendingRun);
           setShowSaveToast({
             show: true,
             success: Boolean(runId),
@@ -778,6 +785,25 @@ const App: React.FC = () => {
     }
   };
 
+  // 未登入時做完測驗，之後在同一個分頁登入：把那次結果存進帳號
+  useEffect(() => {
+    if (!user || user.isAnonymous || !shouldSyncV1) return;
+    const pending = parsePendingRun(sessionCache.getItem(PENDING_RUN_KEY));
+    if (!pending) return;
+    // 先拿掉再存，避免畫面重整或重複觸發時存兩次；失敗再放回去
+    const raw = JSON.stringify(pending);
+    sessionCache.removeItem(PENDING_RUN_KEY);
+    void saveCompletedTest(pending.type, pending.variant, pending.scores).then(runId => {
+      if (!runId && !sessionCache.getItem(PENDING_RUN_KEY)) sessionCache.setItem(PENDING_RUN_KEY, raw);
+      setShowSaveToast({
+        show: true,
+        success: Boolean(runId),
+        message: runId ? '你的靈魂甜點配方已封存於 Kiwimu 宇宙 ✦' : '結果已暫存在此裝置，雲端尚未保存；請稍後再試。',
+      });
+      window.setTimeout(() => setShowSaveToast({ show: false, success: true, message: '' }), runId ? 3500 : 4500);
+    });
+  }, [user?.uid, shouldSyncV1]);
+
   const handleLoadingFinished = () => {
     // 【新增】追蹤查看結果
     if (resultData) {
@@ -804,6 +830,7 @@ const App: React.FC = () => {
     sessionCache.removeItem('last_quiz_result');
     sessionCache.removeItem('last_quiz_scores');
     sessionCache.removeItem('flow_stage');
+    sessionCache.removeItem(PENDING_RUN_KEY);
 
     if (!isV1Pathname(window.location.pathname)) {
       window.history.pushState({}, '', '/quiz');
@@ -866,6 +893,7 @@ const App: React.FC = () => {
       await signOutSupabase();
       setUser(null);
       sessionCache.removeItem('flow_stage');
+      sessionCache.removeItem(PENDING_RUN_KEY);
       sessionCache.removeItem('login_origin_stage');
       sessionCache.removeItem(POST_LOGIN_DESTINATION_KEY);
       if (stage !== 'result') {
