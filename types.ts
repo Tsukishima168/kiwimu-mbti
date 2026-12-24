@@ -160,7 +160,7 @@ export interface AppUser {
   email: string | null;
   displayName: string | null;
   photoURL: string | null;
-  isAnonymous: false;
+  isAnonymous: boolean;
   providerData: Array<{ providerId: string; email: string | null }>;
 }
 

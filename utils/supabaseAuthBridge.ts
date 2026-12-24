@@ -60,11 +60,8 @@ function setAuthMirrorCookies(user: SupabaseUser | null) {
 
   setCookie(AUTH_HINT_COOKIE, '1');
   setCookie(AUTH_UID_COOKIE, user.id);
-  if (user.email) {
-    setCookie(AUTH_EMAIL_COOKIE, user.email);
-  } else {
-    deleteCookie(AUTH_EMAIL_COOKIE);
-  }
+  // 不在共用 .kiwimu.com cookie 寫入明文 Email，並順手清掉歷史殘留值
+  deleteCookie(AUTH_EMAIL_COOKIE);
 }
 
 // ── Auth Supabase Client（單例，cookie storage）────────────────────────────
@@ -177,7 +174,7 @@ export function toAppUser(u: SupabaseUser): AppUser {
       u.user_metadata?.user_name ??
       null,
     photoURL: u.user_metadata?.avatar_url ?? u.user_metadata?.picture ?? null,
-    isAnonymous: false,
+    isAnonymous: Boolean(u.is_anonymous),
     providerData: [{ providerId: provider, email: u.email ?? null }],
   };
 }

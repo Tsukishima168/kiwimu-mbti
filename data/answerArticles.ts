@@ -363,7 +363,7 @@ export const answerArticles: AnswerArticle[] = [
       {
         question: '需要提前預訂嗎？',
         answer:
-          '建議至少提前 1-3 天；節慶、熱門口味或大量訂購要更早確認。',
+          '建議至少提前 3 天；節慶、熱門口味或大量訂購要更早確認。',
       },
     ],
     dessertCta: {

@@ -3,7 +3,9 @@ import type { VercelRequest, VercelResponse } from '../../../types/vercel';
 
 const mocks = vi.hoisted(() => ({
   createLinePayOrder: vi.fn(),
+  hasConfirmedLinePayOrderForUser: vi.fn(),
   updateLinePayOrder: vi.fn(),
+  hasV2PromoUnlock: vi.fn(),
   requestLinePay: vi.fn(),
   getUserAdminDb: vi.fn(),
   isV2PaymentReceiptReady: vi.fn(),
@@ -22,7 +24,11 @@ vi.mock('../../linePay.js', async importOriginal => ({
 }));
 vi.mock('../../linePayOrderStore.js', () => ({
   createLinePayOrder: mocks.createLinePayOrder,
+  hasConfirmedLinePayOrderForUser: mocks.hasConfirmedLinePayOrderForUser,
   updateLinePayOrder: mocks.updateLinePayOrder,
+}));
+vi.mock('../../v2PromoStore.js', () => ({
+  hasV2PromoUnlock: mocks.hasV2PromoUnlock,
 }));
 vi.mock('../../supabase/user-admin.js', () => ({
   getUserAdminDb: mocks.getUserAdminDb,
@@ -74,9 +80,14 @@ describe('POST /api/linepay/request security', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.useFakeTimers();
+    // 預設設於 2027-01-01 免費活動結束後，以測試正常付費建單路徑
+    vi.setSystemTime(new Date('2027-01-02T00:00:00+08:00'));
     process.env.V2_CHECKOUT_ENABLED = 'true';
     mocks.createLinePayOrder.mockResolvedValue(true);
+    mocks.hasConfirmedLinePayOrderForUser.mockResolvedValue(false);
     mocks.updateLinePayOrder.mockResolvedValue(true);
+    mocks.hasV2PromoUnlock.mockResolvedValue(false);
     mocks.requestLinePay.mockResolvedValue({
       returnCode: '0000',
       returnMessage: 'Success',
@@ -91,6 +102,7 @@ describe('POST /api/linepay/request security', () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     if (originalGate === undefined) delete process.env.V2_CHECKOUT_ENABLED;
     else process.env.V2_CHECKOUT_ENABLED = originalGate;
   });
@@ -232,5 +244,39 @@ describe('POST /api/linepay/request security', () => {
     expect(state.body.code).toBe('NOTIFICATIONS_UNAVAILABLE');
     expect(mocks.requestLinePay).not.toHaveBeenCalled();
     expect(mocks.createLinePayOrder).not.toHaveBeenCalled();
+  });
+
+  it('refuses paid checkout while the V2 free promo is active', async () => {
+    vi.setSystemTime(new Date('2026-12-24T20:00:00+08:00'));
+    const { res, state } = response();
+    await handler(verifiedPurchaseRequest('ESTJ-A'), res);
+    expect(state.status).toBe(409);
+    expect(state.body.code).toBe('FREE_PROMO_ACTIVE');
+    expect(mocks.createLinePayOrder).not.toHaveBeenCalled();
+    expect(mocks.requestLinePay).not.toHaveBeenCalled();
+  });
+
+  it('refuses duplicate checkout when the user already unlocked via payment or free promo', async () => {
+    mocks.hasConfirmedLinePayOrderForUser.mockResolvedValueOnce(true);
+    const paid = response();
+    await handler(verifiedPurchaseRequest('ESTJ-A'), paid.res);
+    expect(paid.state.status).toBe(409);
+    expect(paid.state.body.code).toBe('ALREADY_UNLOCKED');
+
+    mocks.hasV2PromoUnlock.mockResolvedValueOnce(true);
+    const promo = response();
+    await handler(verifiedPurchaseRequest('ESTJ-A'), promo.res);
+    expect(promo.state.status).toBe(409);
+    expect(promo.state.body.code).toBe('ALREADY_UNLOCKED');
+    expect(mocks.requestLinePay).not.toHaveBeenCalled();
+  });
+
+  it('fails closed when unlock ownership store is unavailable', async () => {
+    mocks.hasConfirmedLinePayOrderForUser.mockResolvedValueOnce(undefined);
+    const { res, state } = response();
+    await handler(verifiedPurchaseRequest('ESTJ-A'), res);
+    expect(state.status).toBe(503);
+    expect(state.body.code).toBe('STORE_UNAVAILABLE');
+    expect(mocks.requestLinePay).not.toHaveBeenCalled();
   });
 });

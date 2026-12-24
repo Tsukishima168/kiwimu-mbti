@@ -333,14 +333,7 @@ export function trackDessertOrderClick(
     ...(options.unlockType ? { unlock_type: options.unlockType } : {}),
   });
 
-  // 行銷像素追蹤（如果已啟用）
-  if (typeof window !== 'undefined' && (window as any).fbq) {
-    (window as any).fbq('track', 'InitiateCheckout', {
-      content_name: `MBTI ${mbtiType}-${variant} 推薦甜點`,
-      value: 100,
-      currency: 'TWD'
-    });
-  }
+  // 不送人格類型或非結帳金額給 Meta Pixel（詳見 utils/marketingPixels.ts 隱私守則）
 }
 
 // ============================================

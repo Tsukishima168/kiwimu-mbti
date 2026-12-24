@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   requestLinePay: vi.fn(),
   fulfillLinePayOrder: vi.fn(),
   persistV2UnlockForUser: vi.fn(),
+  getVerifiedV2User: vi.fn(),
 }));
 
 vi.mock('../../linePay.js', () => ({
@@ -27,6 +28,9 @@ vi.mock('../../linePayOrderStore.js', () => ({
 vi.mock('../../linePayFulfillment.js', () => ({
   fulfillLinePayOrder: mocks.fulfillLinePayOrder,
   persistV2UnlockForUser: mocks.persistV2UnlockForUser,
+}));
+vi.mock('../../v2Account.js', () => ({
+  getVerifiedV2User: mocks.getVerifiedV2User,
 }));
 
 import handler from './status';
@@ -182,6 +186,24 @@ describe('POST /api/linepay/status', () => {
 
     expect(state.status).toBe(403);
     expect(state.body).toMatchObject({ code: 'ORDER_TYPE_MISMATCH' });
+    expect(mocks.requestLinePay).not.toHaveBeenCalled();
+  });
+
+  it('rejects account-bound pending orders when unauthenticated or signed in as another user', async () => {
+    mocks.getLinePayOrder.mockResolvedValue(storedOrder({ user_uid: 'user-a' }));
+
+    mocks.getVerifiedV2User.mockResolvedValueOnce({ user: null, code: 'AUTH_REQUIRED' });
+    const unauth = response();
+    await handler(request(), unauth.res);
+    expect(unauth.state.status).toBe(401);
+    expect(unauth.state.body).toMatchObject({ code: 'AUTH_REQUIRED' });
+
+    mocks.getVerifiedV2User.mockResolvedValueOnce({ user: { id: 'user-b', email: 'b@example.com' }, code: null });
+    const wrongUser = response();
+    await handler(request({ headers: { ...request().headers, authorization: 'Bearer b-token' } }), wrongUser.res);
+    expect(wrongUser.state.status).toBe(403);
+    expect(wrongUser.state.body).toMatchObject({ code: 'ACCOUNT_MISMATCH' });
+    expect(wrongUser.state.headers['Set-Cookie']).toContain('Max-Age=0');
     expect(mocks.requestLinePay).not.toHaveBeenCalled();
   });
 });

@@ -390,10 +390,12 @@ const App: React.FC = () => {
       trackMarketingEvent(MARKETING_EVENTS.PAGE_VIEW);
       trackAction('app_init', { timestamp: Date.now() });
 
-      // 【新增】檢查是否有測試參數
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('test') === 'true') {
-        setShowTestPanel(true);
+      // 僅限本機開發模式開啟測試面板（正式站不對外暴露）
+      if (import.meta.env.DEV) {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('test') === 'true') {
+          setShowTestPanel(true);
+        }
       }
 
       // referral tracking (Firebase-based, skipped during Supabase migration)
@@ -404,8 +406,9 @@ const App: React.FC = () => {
 
   useEffect(() => installMbtiEconomyOutboxRetry(), []);
 
-  // 【新增】測試模式快捷鍵（Ctrl+Shift+T）
+  // 測試模式快捷鍵（Ctrl+Shift+T）：僅本機開發模式啟用
   useEffect(() => {
+    if (!import.meta.env.DEV) return;
     const handleKeyPress = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.shiftKey && e.key === 'T') {
         e.preventDefault();

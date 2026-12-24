@@ -17,6 +17,7 @@ import {
   jsonBodySize,
   requestOriginMatchesHost,
 } from '../../economy/requestSecurity.js';
+import { getVerifiedV2User } from '../../v2Account.js';
 
 const AUTH_PENDING_CODE = '0000';
 const AUTH_READY_CODE = '0110';
@@ -92,6 +93,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (storedOrder.mbti_type !== requestedType) {
     return res.status(403).json({ ok: false, code: 'ORDER_TYPE_MISMATCH' });
+  }
+
+  // 帳號綁定訂單必須驗證呼叫者即為原下單帳號，避免共用瀏覽器登出換帳後錯確認他人訂單
+  if (storedOrder.user_uid) {
+    const identity = await getVerifiedV2User(req);
+    if (!identity.user) {
+      return res.status(identity.code === 'AUTH_UNAVAILABLE' ? 503 : 401)
+        .json({ ok: false, code: identity.code });
+    }
+    if (identity.user.id !== storedOrder.user_uid) {
+      setClearedPendingCookie(res);
+      return res.status(403).json({ ok: false, code: 'ACCOUNT_MISMATCH' });
+    }
   }
 
   const appBaseUrl = buildAppBaseUrl(getOrigin(req));
