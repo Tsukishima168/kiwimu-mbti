@@ -171,7 +171,7 @@ export default function V2ReportLibrary() {
         <section className="ad-library-empty">
           <h2>登入，找回你的已購報告。</h2>
           <p>請使用購買時的帳號。若先前未登入就付款，請在原付款裝置登入，再把報告保存到帳號。</p>
-          <button type="button" className="ad-btn-primary" onClick={() => { setMessage(''); void loginWithGoogle({ onError: setMessage }); }}>登入查看我的報告 ↗</button>
+          <button type="button" className="ad-btn-primary" onClick={() => { setMessage(''); void loginWithGoogle({ onError: setMessage }); }}>登入查看我的報告 →</button>
         </section>
       ) : (
         <>
@@ -187,7 +187,7 @@ export default function V2ReportLibrary() {
           {!loading && !loadError && !library?.claimableReport && library?.reports.length === 0 && !library.grants?.length && !library.grantsUnavailable ? <section className="ad-library-empty">
             <h2>這個帳號還沒有已購報告。</h2>
             <p>如果你已經付款，請確認是否用了另一個帳號。匿名付款的舊報告，需在原付款裝置登入保存。</p>
-            <a className="ad-btn-ghost" href="/read">返回圖鑑入口 ↗</a>
+            <a className="ad-btn-ghost" href="/read">返回圖鑑入口 →</a>
           </section> : null}
           <div className="ad-library-grid">
             {library?.reports.map(report => {
@@ -199,7 +199,7 @@ export default function V2ReportLibrary() {
                   <p className="ad-section-kicker">{report.mbtiType} · 已購買</p>
                   <h2>{summary?.title || 'Kiwimu 深度報告'}</h2>
                   <p>{report.currency === 'TWD' ? 'NT$' : report.currency + ' '}{report.amount}{report.purchasedAt ? ` · ${new Date(report.purchasedAt).toLocaleDateString('zh-TW')}` : ''}</p>
-                  <a className="ad-btn-primary" href={`/read/${report.mbtiType}`}>繼續閱讀 ↗</a>
+                  <a className="ad-btn-primary" href={`/read/${report.mbtiType}`}>繼續閱讀 →</a>
                   <details className="ad-library-receipt"><summary>查看付款紀錄</summary>
                     <p>付款紀錄 <span>{report.reference}</span></p>
                     <p>{paymentReceiptMessage(report.receiptStatus)}</p>
@@ -217,7 +217,7 @@ export default function V2ReportLibrary() {
                   <p className="ad-section-kicker">{grant.mbtiType} · 限時免費解鎖</p>
                   <h2>{summary?.title || 'Kiwimu 深度報告'}</h2>
                   <p>解鎖於 {new Date(grant.claimedAt).toLocaleDateString('zh-TW', { timeZone: 'Asia/Taipei' })}</p>
-                  <a className="ad-btn-primary" href={`/read/${grant.mbtiType}`}>繼續閱讀 ↗</a>
+                  <a className="ad-btn-primary" href={`/read/${grant.mbtiType}`}>繼續閱讀 →</a>
                 </div>
               </article>;
             })}

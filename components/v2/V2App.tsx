@@ -1178,7 +1178,7 @@ export default function V2App({ user }: V2AppProps) {
           {REPORT_CHAPTERS.map(chapter => (
             <button key={chapter.id} type="button" aria-current={chapter.id === activeChapter ? 'location' : undefined}
               onClick={event => { const details = event.currentTarget.closest('details'); if (details) details.open = false; handleChapterNav(chapter.id); }}>
-              <span>{chapter.label}</span><span>{chapter.locked && !canReadReport ? '完整報告' : '↗'}</span>
+              <span>{chapter.label}</span><span>{chapter.locked && !canReadReport ? '完整報告' : '→'}</span>
             </button>
           ))}
         </nav>
@@ -1196,7 +1196,7 @@ export default function V2App({ user }: V2AppProps) {
       <V2AccountBar />
       {canReadReport && resumeChapter && resumeChapter !== 'ch-01' ? <aside className="ad-reading-resume" aria-label="上次閱讀位置">
         <p>這台裝置上次讀到 <strong>{REPORT_CHAPTERS.find(chapter => chapter.id === resumeChapter)?.label}</strong></p>
-        <button className="ad-btn-ghost" type="button" onClick={() => { handleChapterNav(resumeChapter); setResumeChapter(null); }}>接著讀 <span aria-hidden="true">↗</span></button>
+        <button className="ad-btn-ghost" type="button" onClick={() => { handleChapterNav(resumeChapter); setResumeChapter(null); }}>接著讀 <span aria-hidden="true">→</span></button>
       </aside> : null}
       {canReadReport ? (currentPaidReports?.access === 'promo'
         ? <p className="ad-purchase-account-note">{V2_PROMO_PAYWALL_COPY.savedNote}<a href="/read/library">我的報告</a>繼續閱讀。</p>
@@ -1357,9 +1357,9 @@ export default function V2App({ user }: V2AppProps) {
           ) : null}
           {!isReportLoading && (currentAccess?.status === 'error' || (currentAccess?.status === 'denied' && !showPromoOffer)) ? (
             <div className="ad-paywall-actions">
-              {!auth.isLoggedIn && currentAccess.status === 'denied' ? <button type="button" className="ad-btn-ghost ad-btn-center" onClick={() => { setReportMessage(''); void loginWithGoogle({ onError: setReportMessage }); }}>已經解鎖過？登入原本的帳號 ↗</button> : null}
+              {!auth.isLoggedIn && currentAccess.status === 'denied' ? <button type="button" className="ad-btn-ghost ad-btn-center" onClick={() => { setReportMessage(''); void loginWithGoogle({ onError: setReportMessage }); }}>已經解鎖過？登入原本的帳號 →</button> : null}
               <button type="button" className="ad-btn-ghost ad-btn-center" onClick={() => setReportRefresh(value => value + 1)}>重新載入報告</button>
-              <a className="ad-btn-ghost ad-btn-center" href="/read/library">查看我的報告 ↗</a>
+              <a className="ad-btn-ghost ad-btn-center" href="/read/library">查看我的報告 →</a>
             </div>
           ) : null}
           {currentAccess?.message && !(showPromoOffer && currentAccess.status === 'denied') ? <p className="ad-paywall-note" role="status">{currentAccess.message}</p> : null}
@@ -1581,7 +1581,7 @@ export default function V2App({ user }: V2AppProps) {
                     entrySurface: 'v2_report_taste', url: tasteMenuUrl, unlockType: readerUnlockType,
                   })}
                 >
-                  到月島菜單看看 →
+                  到月島菜單看看 ↗
                 </a>
               </div>
             </div>
@@ -1622,7 +1622,7 @@ export default function V2App({ user }: V2AppProps) {
                 entrySurface: 'v2_report_dessert', url: dessertOrderUrl, unlockType: readerUnlockType,
               })}
             >
-              查看月島甜點 →
+              查看月島甜點 ↗
             </a>
             <button type="button" className="ad-btn-ghost" onClick={handleShareStory}>
               複製報告連結
