@@ -79,22 +79,47 @@ export const MyArchive: React.FC<MyArchiveProps> = ({ user, onBack }) => {
                 <RunDetail run={selectedRun} onBack={handleBackToTimeline} />
             ) : viewMode !== 'settings' ? (
                 <>
+                    {/* Cross-link between V1 Archive and V2 Report Library */}
+                    <nav aria-label="紀錄切換" className="max-w-4xl mx-auto px-6 pt-8 pb-2 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center min-h-11 px-4 border border-[#1F2F1F] bg-[#1F2F1F] text-[#F5F0E8] text-sm font-medium">
+                                {t('my_archive')}
+                            </span>
+                            <a
+                                href="/read/library"
+                                onClick={() => trackButtonClick('archive_to_v2_library', 'archive_header', '/read/library')}
+                                className="inline-flex items-center gap-1.5 min-h-11 px-4 border border-[#1A1A1A]/20 bg-white/70 text-[#1F2F1F] hover:border-[#1F2F1F] hover:bg-white text-sm font-medium transition-colors"
+                            >
+                                <span>V2 我的報告</span>
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                        <a
+                            href="/read"
+                            onClick={() => trackButtonClick('archive_to_v2_entry', 'archive_header', '/read')}
+                            className="inline-flex items-center gap-1 min-h-11 px-2 text-sm text-[#5F6856] hover:text-[#1F2F1F] underline underline-offset-4 transition-colors"
+                        >
+                            <span>探索 V2 深度報告</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </nav>
+
                     {/* Moon Island Cross-Site Link */}
                     {testRuns.length > 0 && (
-                        <div className="max-w-4xl mx-auto px-6 pt-12 pb-6">
-                            <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-6 md:p-8 shadow-lg">
+                        <div className="max-w-4xl mx-auto px-6 pt-6 pb-6">
+                            <div className="kw-dark-surface bg-[#1F2F1F] text-[#F5F0E8] border border-[#1A1A1A] p-6 md:p-8">
                                 <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
                                     <div className="flex-1">
                                         <div className="flex items-center gap-2 mb-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-amber-600 flex-shrink-0">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#D7C678] flex-shrink-0" aria-hidden="true">
                                                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
                                             </svg>
-                                            <h3 className="text-xl md:text-2xl font-serif font-bold text-gray-800">{t('island_link_title')}</h3>
+                                            <h3 className="text-xl md:text-2xl font-serif font-bold text-[#F5F0E8]">{t('island_link_title')}</h3>
                                         </div>
-                                        <p className="text-sm md:text-base text-gray-600 mb-2">
+                                        <p className="text-sm md:text-base text-[#D8D7C4] mb-2">
                                             {t('island_link_synced')}
                                         </p>
-                                        <p className="text-xs md:text-sm text-gray-500">
+                                        <p className="text-xs md:text-sm text-[#D8D7C4]/90">
                                             {t('island_link_desc')}
                                         </p>
                                     </div>
@@ -107,12 +132,10 @@ export const MyArchive: React.FC<MyArchiveProps> = ({ user, onBack }) => {
                                             destination_type: 'map_explore',
                                             url: buildMoonMapLink(testRuns[0]?.mbtiType || testRuns[0]?.resultType || '', 'archive_island_link'),
                                         })}
-                                        className="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 hover:from-amber-500 hover:via-yellow-500 hover:to-orange-500 text-gray-900 font-bold text-base md:text-lg rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 whitespace-nowrap"
+                                        className="inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 bg-[#D7C678] hover:bg-[#e2d38a] text-[#1F2F1F] font-bold text-sm md:text-base rounded-full transition-colors whitespace-nowrap"
                                     >
                                         <span>{t('island_link_btn')}</span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform duration-300">
-                                            <path d="M5 12h14M12 5l7 7-7 7" />
-                                        </svg>
+                                        <span aria-hidden="true">↗</span>
                                     </a>
                                 </div>
                             </div>
@@ -122,12 +145,12 @@ export const MyArchive: React.FC<MyArchiveProps> = ({ user, onBack }) => {
                     {/* Tab Navigation */}
                     {testRuns.length > 0 && (
                         <div className="max-w-4xl mx-auto px-6 pt-6 pb-6">
-                            <div className="flex gap-2 border-b border-gray-200 overflow-x-auto">
+                            <div className="flex gap-2 border-b border-black/15 overflow-x-auto">
                                 <button
                                     onClick={() => { trackButtonClick('timeline', 'archive_tabs'); handleViewChange('timeline'); }}
-                                    className={`flex-shrink-0 px-6 py-3 font-serif text-lg font-medium transition-all ${viewMode === 'timeline'
-                                        ? 'text-kiwi-dark border-b-2 border-kiwi-dark'
-                                        : 'text-gray-400 hover:text-gray-600'
+                                    className={`flex-shrink-0 min-h-11 px-6 py-3 font-serif text-lg font-medium transition-colors ${viewMode === 'timeline'
+                                        ? 'text-[#1F2F1F] border-b-2 border-[#1F2F1F]'
+                                        : 'text-[#5F6856] hover:text-[#1F2F1F]'
                                         }`}
                                 >
                                     {t('tab_timeline')}
@@ -135,11 +158,11 @@ export const MyArchive: React.FC<MyArchiveProps> = ({ user, onBack }) => {
                                 <button
                                     onClick={() => { trackButtonClick('comparison', 'archive_tabs'); handleViewChange('comparison'); }}
                                     disabled={testRuns.length < 2}
-                                    className={`flex-shrink-0 px-6 py-3 font-serif text-lg font-medium transition-all ${viewMode === 'comparison'
-                                        ? 'text-kiwi-dark border-b-2 border-kiwi-dark'
+                                    className={`flex-shrink-0 min-h-11 px-6 py-3 font-serif text-lg font-medium transition-colors ${viewMode === 'comparison'
+                                        ? 'text-[#1F2F1F] border-b-2 border-[#1F2F1F]'
                                         : testRuns.length < 2
-                                            ? 'text-gray-300 cursor-not-allowed'
-                                            : 'text-gray-400 hover:text-gray-600'
+                                            ? 'text-[#5F6856]/50 cursor-not-allowed'
+                                            : 'text-[#5F6856] hover:text-[#1F2F1F]'
                                         }`}
                                 >
                                     {t('tab_comparison')}
@@ -149,18 +172,18 @@ export const MyArchive: React.FC<MyArchiveProps> = ({ user, onBack }) => {
                                 </button>
                                 <button
                                     onClick={() => { trackButtonClick('stats', 'archive_tabs'); handleViewChange('stats'); }}
-                                    className={`flex-shrink-0 px-6 py-3 font-serif text-lg font-medium transition-all ${viewMode === 'stats'
-                                        ? 'text-kiwi-dark border-b-2 border-kiwi-dark'
-                                        : 'text-gray-400 hover:text-gray-600'
+                                    className={`flex-shrink-0 min-h-11 px-6 py-3 font-serif text-lg font-medium transition-colors ${viewMode === 'stats'
+                                        ? 'text-[#1F2F1F] border-b-2 border-[#1F2F1F]'
+                                        : 'text-[#5F6856] hover:text-[#1F2F1F]'
                                         }`}
                                 >
                                     {t('tab_stats')}
                                 </button>
                                 <button
                                     onClick={() => { trackButtonClick('settings', 'archive_tabs'); handleViewChange('settings'); }}
-                                    className="flex-shrink-0 px-6 py-3 font-serif text-lg font-medium text-gray-400 hover:text-gray-600 transition-all ml-auto"
+                                    className="flex-shrink-0 min-h-11 px-6 py-3 font-serif text-lg font-medium text-[#5F6856] hover:text-[#1F2F1F] transition-colors ml-auto"
                                 >
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="inline-block mr-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="inline-block mr-1" aria-hidden="true">
                                         <circle cx="12" cy="12" r="3" />
                                         <path d="M12 1v6m0 6v6" />
                                         <path d="m4.93 4.93 4.24 4.24m5.66 5.66 4.24 4.24" />

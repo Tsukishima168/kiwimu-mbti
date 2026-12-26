@@ -9,10 +9,11 @@ import { getStateAsset } from '../../data/kiwimuVisualAssets';
 import KiwimuVisual from '../visuals/KiwimuVisual';
 
 const tk = {
-  ink:   '#1A1A1A',
-  paper: '#F8F8F5',
-  acid:  '#D7C678',
-  muted: '#888880',
+  ink:    '#1A1A1A',
+  forest: '#1F2F1F',
+  paper:  '#F5F0E8',
+  acid:   '#D7C678',
+  muted:  '#5F6856',
 } as const;
 
 interface Props {
@@ -123,7 +124,7 @@ export default function ExploreResult({ language, mbtiType, suffix, personality,
         </div>
 
         {/* State */}
-        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase' as const, color: '#595952', marginBottom: 12 }}>
+        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase' as const, color: tk.muted, marginBottom: 12 }}>
           {resultCopy.stateLabel}
         </div>
         <h1 style={{ fontSize: 'clamp(36px, 10vw, 56px)', fontWeight: 800, color: tk.ink, lineHeight: 1.1, marginBottom: 12, letterSpacing: '-0.02em' }}>
@@ -131,10 +132,10 @@ export default function ExploreResult({ language, mbtiType, suffix, personality,
         </h1>
 
         {/* Core */}
-        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase' as const, color: '#595952', marginBottom: 10 }}>
+        <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase' as const, color: tk.muted, marginBottom: 10 }}>
           {resultCopy.coreLabel}
         </div>
-        <p style={{ fontSize: 15, color: '#595952', marginBottom: 24, lineHeight: 1.5, fontFamily: bodyFontFamily }}>
+        <p style={{ fontSize: 15, color: tk.muted, marginBottom: 24, lineHeight: 1.5, fontFamily: bodyFontFamily }}>
           {personality.core}
         </p>
 
@@ -152,7 +153,7 @@ export default function ExploreResult({ language, mbtiType, suffix, personality,
 
         {/* Kiwimu says */}
         <div style={{ marginBottom: 40 }}>
-          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase' as const, color: '#595952', marginBottom: 12 }}>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase' as const, color: tk.muted, marginBottom: 12 }}>
             {resultCopy.saysLabel}
           </div>
           <p style={{ fontSize: 15, lineHeight: 1.8, color: tk.ink, fontFamily: bodyFontFamily }}>
@@ -161,59 +162,81 @@ export default function ExploreResult({ language, mbtiType, suffix, personality,
         </div>
 
         {/* Share card */}
-        <div style={{ marginBottom: 40 }}>
-          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase' as const, color: '#595952', marginBottom: 10 }}>
+        <div style={{ marginBottom: 32 }}>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase' as const, color: tk.muted, marginBottom: 10 }}>
             {resultCopy.shareLabel}
           </div>
-          <div style={{ border: `1.5px solid ${tk.ink}`, background: tk.paper, padding: '28px 24px', boxShadow: `6px 6px 0 ${tk.ink}`, display: 'flex', flexDirection: 'column' as const, gap: 14 }}>
+          <div style={{ border: `1.5px solid ${tk.ink}`, background: '#FFFDF7', padding: '28px 24px', display: 'flex', flexDirection: 'column' as const, gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 700, letterSpacing: '0.3em', textTransform: 'uppercase' as const, background: tk.acid, color: tk.ink, padding: '3px 8px', border: `1.5px solid ${tk.ink}` }}>{fullType}</span>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: '0.15em', color: '#595952' }}>kiwimu</span>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: '0.15em', color: tk.muted }}>kiwimu</span>
             </div>
             <div style={{ fontSize: 'clamp(24px, 7vw, 36px)', fontWeight: 800, color: tk.ink, lineHeight: 1.1, letterSpacing: '-0.02em' }}>{personality.state}</div>
-            <div style={{ fontSize: 13, color: '#595952', lineHeight: 1.6, fontFamily: bodyFontFamily }}>{personality.core}</div>
+            <div style={{ fontSize: 13, color: tk.muted, lineHeight: 1.6, fontFamily: bodyFontFamily }}>{personality.core}</div>
             <div style={{ height: 1, background: tk.ink, opacity: 0.15 }} />
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#595952', letterSpacing: '0.1em' }}>kiwimu.com/explore</span>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: tk.muted, letterSpacing: '0.1em' }}>kiwimu.com/explore</span>
               <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 700, color: tk.ink, letterSpacing: '0.1em' }}>{VARIANT_LABELS[language][suffix]}</span>
             </div>
           </div>
         </div>
 
-        {/* CTAs */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <button type="button" disabled={shareBusy} onClick={handleShare} style={{ display: 'block', width: '100%', padding: '16px 24px', background: '#1F2F1F', border: `1.5px solid ${tk.ink}`, color: '#F5F0E8', fontWeight: 700, fontSize: 16, textAlign: 'center' as const, boxShadow: `4px 4px 0 ${tk.ink}`, cursor: 'pointer', fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}>
+        {/* CTAs — 3-tier hierarchy: Share -> Recommended V2 -> Secondary Grid -> Quiet footer */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          {/* Tier 1: Primary action on light surface (forest fill + cream text) */}
+          <button type="button" disabled={shareBusy} onClick={handleShare} style={{ display: 'block', width: '100%', minHeight: 48, padding: '16px 24px', background: tk.forest, border: `1.5px solid ${tk.forest}`, color: tk.paper, fontWeight: 700, fontSize: 16, textAlign: 'center' as const, cursor: 'pointer', fontFamily: "'Space Grotesk', 'Inter', 'Noto Sans TC', sans-serif" }}>
             {shareBusy ? copy.busy : resultCopy.shareButton}
           </button>
-          {shareMessage ? <p role="status" style={{ fontSize: 14, lineHeight: 1.7, color: tk.ink }}>{shareMessage}</p> : null}
+          {shareMessage ? <p role="status" style={{ fontSize: 14, lineHeight: 1.7, color: tk.ink, margin: 0 }}>{shareMessage}</p> : null}
           {manualShare ? <a href={shareUrl.toString()} style={{ fontSize: 14, lineHeight: 1.7, overflowWrap: 'anywhere', color: tk.ink }}>{shareUrl.toString()}</a> : null}
-          <a href={dessertMenuUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackButtonClick('explore_result_to_dessert', 'explore_result', dessertMenuUrl)} style={{ display: 'block', padding: '16px 24px', background: tk.acid, border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 700, fontSize: 15, textDecoration: 'none', textAlign: 'center' as const }}>
-            {copy.dessert}
+
+          {/* Tier 2: Recommended next step (soft gold highlight card) */}
+          <a
+            href={v2ReportUrl}
+            onClick={() => trackButtonClick('explore_result_to_v2_report', 'explore_result', v2ReportUrl)}
+            style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '18px 20px', background: tk.acid, border: `1.5px solid ${tk.ink}`, color: tk.forest, textDecoration: 'none', textAlign: 'left' as const }}
+          >
+            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' as const }}>
+              {{ zh: '推薦下一步 · V2 深度報告', en: 'NEXT STEP · V2 DEEP REPORT', ja: '次のおすすめ · V2レポート', ko: '추천 다음 단계 · V2 보고서' }[language]}
+            </span>
+            <span style={{ fontWeight: 700, fontSize: 16, lineHeight: 1.4, fontFamily: bodyFontFamily }}>
+              {copy.v2} <span aria-hidden="true">→</span>
+            </span>
+            <span style={{ fontSize: 13, lineHeight: 1.65, color: tk.ink, fontFamily: bodyFontFamily }}>
+              {exploreV2PriceLine(language)}
+            </span>
           </a>
-          <a href={shopUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackButtonClick('explore_result_to_shop', 'explore_result', shopUrl)}
-            style={{ display: 'block', padding: '16px 24px', border: `1.5px solid ${tk.ink}`, color: tk.ink, textAlign: 'center', textDecoration: 'none', fontWeight: 700 }}>
-            {{ zh: '直接到商城選購', en: 'Shop desserts', ja: 'オンラインショップで選ぶ', ko: '온라인 스토어에서 구매하기' }[language]}
-          </a>
-          <a href="/" onClick={() => trackButtonClick('explore_result_to_v1', 'explore_result', '/')} style={{ display: 'block', padding: '16px 24px', background: 'transparent', border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 600, fontSize: 14, textDecoration: 'none', textAlign: 'center' as const }}>
-            {resultCopy.fullQuizButton}
-          </a>
-          <a href={v2ReportUrl} onClick={() => trackButtonClick('explore_result_to_v2_report', 'explore_result', v2ReportUrl)} style={{ display: 'block', padding: '16px 24px', background: tk.ink, border: `1.5px solid ${tk.ink}`, color: tk.paper, fontWeight: 700, fontSize: 14, textDecoration: 'none', textAlign: 'center' as const }}>
-            {copy.v2}
-          </a>
-          <p style={{ fontSize: 14, lineHeight: 1.7, color: '#595952', textAlign: 'center' }}>{exploreV2PriceLine(language)}</p>
-          <a href={passportUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackButtonClick('explore_result_to_passport', 'explore_result', passportUrl)} style={{ display: 'block', padding: '14px 24px', background: 'transparent', border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 600, fontSize: 14, textDecoration: 'none', textAlign: 'center' as const }}>
-            {copy.passport}
-          </a>
-          <a href="https://store.line.me/stickershop/product/33314326/zh-Hant" target="_blank" rel="noopener noreferrer" style={{ display: 'block', padding: '14px 24px', background: 'transparent', border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 600, fontSize: 14, textDecoration: 'none', textAlign: 'center' as const, opacity: 0.75 }}>
-            {resultCopy.stickerButton}
-          </a>
-          <button type="button" onClick={onRetest} style={{ background: 'none', border: 'none', color: '#595952', fontSize: 14, minHeight: 44, cursor: 'pointer', padding: '8px', fontFamily: "'JetBrains Mono', monospace", letterSpacing: '0.1em' }}>
-            {resultCopy.retestButton}
-          </button>
+
+          {/* Tier 3: Secondary actions (compact 2x2 grid, collapses cleanly on narrow screens) */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10 }}>
+            <a href={dessertMenuUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackButtonClick('explore_result_to_dessert', 'explore_result', dessertMenuUrl)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 48, padding: '12px 14px', background: '#FFFDF7', border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 700, fontSize: 14, textDecoration: 'none', textAlign: 'center' as const, fontFamily: bodyFontFamily }}>
+              {copy.dessert} <span aria-hidden="true" style={{ marginLeft: 4 }}>↗</span>
+            </a>
+            <a href={shopUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackButtonClick('explore_result_to_shop', 'explore_result', shopUrl)}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 48, padding: '12px 14px', background: '#FFFDF7', border: `1.5px solid ${tk.ink}`, color: tk.ink, textAlign: 'center', textDecoration: 'none', fontWeight: 700, fontSize: 14, fontFamily: bodyFontFamily }}>
+              {{ zh: '直接到商城選購', en: 'Shop desserts', ja: 'オンラインショップで選ぶ', ko: '온라인 스토어에서 구매하기' }[language]} <span aria-hidden="true" style={{ marginLeft: 4 }}>↗</span>
+            </a>
+            <a href="/" onClick={() => trackButtonClick('explore_result_to_v1', 'explore_result', '/')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 48, padding: '12px 14px', background: 'transparent', border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 600, fontSize: 14, textDecoration: 'none', textAlign: 'center' as const, fontFamily: bodyFontFamily }}>
+              {resultCopy.fullQuizButton} <span aria-hidden="true" style={{ marginLeft: 4 }}>→</span>
+            </a>
+            <a href={passportUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackButtonClick('explore_result_to_passport', 'explore_result', passportUrl)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 48, padding: '12px 14px', background: 'transparent', border: `1.5px solid ${tk.ink}`, color: tk.ink, fontWeight: 600, fontSize: 14, textDecoration: 'none', textAlign: 'center' as const, fontFamily: bodyFontFamily }}>
+              {copy.passport} <span aria-hidden="true" style={{ marginLeft: 4 }}>↗</span>
+            </a>
+          </div>
+
+          {/* Quiet footer actions */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingTop: 8, borderTop: '1px solid rgba(26,26,26,0.14)' }}>
+            <a href="https://store.line.me/stickershop/product/33314326/zh-Hant" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: tk.muted, fontWeight: 600, fontSize: 13, textDecoration: 'underline', textUnderlineOffset: 4, fontFamily: bodyFontFamily }}>
+              {resultCopy.stickerButton}
+            </a>
+            <button type="button" onClick={onRetest} style={{ background: 'none', border: 'none', color: tk.muted, fontSize: 13, minHeight: 44, cursor: 'pointer', padding: '8px 4px', fontFamily: "'JetBrains Mono', 'Noto Sans TC', monospace", letterSpacing: '0.08em' }}>
+              {resultCopy.retestButton}
+            </button>
+          </div>
         </div>
       </div>
       <style>{`
-        .explore-result :is(button, a):focus-visible { outline: 2px solid ${tk.ink}; outline-offset: 4px; }
+        .explore-result :is(button, a):focus-visible { outline: 2px solid ${tk.forest}; outline-offset: 4px; }
         .explore-result :is(button, a) { touch-action: manipulation; }
       `}</style>
     </main>

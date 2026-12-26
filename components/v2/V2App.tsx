@@ -960,6 +960,114 @@ export default function V2App({ user }: V2AppProps) {
     }
   };
 
+  const handleDownloadBookmark = () => {
+    if (!fullType || !variantSummary) return;
+    const quoteText = cleanText(
+      currentPaidReports?.report.important
+      || currentPaidReports?.report.soulQuote
+      || variantSummary.soulQuote
+      || variantSummary.abstract.body,
+    );
+    const titleText = cleanText(currentPaidReports?.report.title || variantSummary.title);
+    const stateLabel = cleanText(
+      currentPaidReports?.report.state?.name
+      || variantSummary.state?.name
+      || `${fullType} · ${titleText}`,
+    );
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('CANVAS_UNAVAILABLE');
+
+      // Quiet Atlas deep forest background + gentle top glow
+      ctx.fillStyle = '#0D1C15';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const glow = ctx.createRadialGradient(540, 180, 40, 540, 180, 760);
+      glow.addColorStop(0, 'rgba(215, 198, 120, 0.14)');
+      glow.addColorStop(1, 'rgba(13, 28, 21, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Framed card with subtle cream hairline
+      ctx.strokeStyle = 'rgba(243, 239, 226, 0.22)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(76, 76, 928, 1198);
+
+      // Top specimen metadata
+      ctx.fillStyle = '#D7C678';
+      ctx.font = '600 24px "JetBrains Mono", monospace';
+      ctx.fillText('KIWIMU QUIET ATLAS · BOOKMARK', 132, 168);
+
+      ctx.fillStyle = '#F3EFE2';
+      ctx.font = '700 84px "Space Grotesk", "Noto Sans TC", sans-serif';
+      ctx.fillText(fullType, 132, 286);
+
+      ctx.fillStyle = 'rgba(243, 239, 226, 0.78)';
+      ctx.font = '500 34px "Noto Sans TC", sans-serif';
+      ctx.fillText(titleText, 132, 348);
+
+      ctx.fillStyle = 'rgba(215, 198, 120, 0.88)';
+      ctx.font = '500 24px "Noto Sans TC", sans-serif';
+      ctx.fillText(stateLabel, 132, 404);
+
+      // Divider
+      ctx.strokeStyle = 'rgba(215, 198, 120, 0.35)';
+      ctx.beginPath();
+      ctx.moveTo(132, 456);
+      ctx.lineTo(948, 456);
+      ctx.stroke();
+
+      // Quote body (character-wrapped for CJK readability)
+      ctx.fillStyle = '#F3EFE2';
+      ctx.font = '600 44px "Noto Serif TC", "Noto Sans TC", serif';
+      const maxWidth = 816;
+      const lines: string[] = [];
+      for (const paragraph of quoteText.split(/\n+/)) {
+        let line = '';
+        for (const ch of Array.from(paragraph.trim())) {
+          const next = line + ch;
+          if (ctx.measureText(next).width > maxWidth && line) {
+            lines.push(line);
+            line = ch;
+          } else {
+            line = next;
+          }
+        }
+        if (line) lines.push(line);
+      }
+      const lineHeight = 76;
+      const startY = Math.max(560, 740 - (lines.length * lineHeight) / 2);
+      lines.slice(0, 7).forEach((line, idx) => {
+        ctx.fillText(line, 132, startY + idx * lineHeight);
+      });
+
+      // Bottom footer
+      ctx.strokeStyle = 'rgba(243, 239, 226, 0.14)';
+      ctx.beginPath();
+      ctx.moveTo(132, 1140);
+      ctx.lineTo(948, 1140);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(243, 239, 226, 0.68)';
+      ctx.font = '500 24px "JetBrains Mono", "Noto Sans TC", monospace';
+      ctx.fillText(`kiwimu.com/read/${fullType}`, 132, 1200);
+      ctx.fillStyle = '#D7C678';
+      ctx.fillText('月島甜點 × KIWIMU', 690, 1200);
+
+      const url = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `kiwimu-${fullType}-bookmark.png`;
+      link.click();
+      setReportMessage('金句書籤卡已下載，可以直接收藏或分享。');
+      trackAction('v2_bookmark_download', { mbtiType: fullType, source });
+    } catch {
+      setReportMessage('無法產生書籤圖檔，請直接截圖或複製報告連結。');
+    }
+  };
+
   const handleChapterNav = (chapterId: string) => {
     const prefersReducedMotion =
       typeof window.matchMedia === 'function' &&
@@ -1128,7 +1236,6 @@ export default function V2App({ user }: V2AppProps) {
   const workScene = sceneFor('work');
   const relationshipScene = sceneFor('relationship');
 
-  const REPORT_MARQUEE = `KIWIMU V2 · 狀態光譜測驗 · DEEP REPORT · ${fullType ?? ''} · `;
   const activeChapterLabel =
     REPORT_CHAPTERS.find((chapter) => chapter.id === activeChapter)?.label ?? REPORT_CHAPTERS[0].label;
 
@@ -1183,14 +1290,6 @@ export default function V2App({ user }: V2AppProps) {
           ))}
         </nav>
       </details>
-
-      {/* Fixed marquee */}
-      <div className="marquee-container ad-marquee-fixed" aria-hidden="true">
-        <div className="marquee-track">
-          <span className="marquee-text">{REPORT_MARQUEE.repeat(4)}</span>
-          <span className="marquee-text">{REPORT_MARQUEE.repeat(4)}</span>
-        </div>
-      </div>
 
       <div className="ad-page">
       <V2AccountBar />
@@ -1279,10 +1378,11 @@ export default function V2App({ user }: V2AppProps) {
         <p className="ad-section-kicker">01 · Tag Wall</p>
         <h2 className="ad-section-title">五個理解自己的切角</h2>
         <div className="ad-tag-grid">
-          {versionTags.slice(0, 5).map((tag) => {
+          {versionTags.slice(0, 5).map((tag, index) => {
             const zhPart = tag.split('(')[0]?.trim() ?? tag;
             return (
               <div key={tag} className="ad-tag">
+                <span className="ad-tag-index" aria-hidden="true">0{index + 1}</span>
                 <div className="ad-tag-info">
                   <span className="ad-tag-zh">{zhPart}</span>
                 </div>
@@ -1305,8 +1405,29 @@ export default function V2App({ user }: V2AppProps) {
           <p className="ad-paywall-sub">
             {isReportLoading
               ? '請稍候，通過權限確認後會自動展開。'
-              : 'Section 02 – 08 · 職涯 × 關係 · 靈魂甜點 · 帶走的字'}
+              : '解鎖 Section 02 – 08 · 完整七章敘事閱讀'}
           </p>
+          {!isReportLoading && currentAccess?.status !== 'error' ? (
+            <ol className="ad-paywall-chapters" aria-label="完整報告包含的七個章節">
+              {[
+                ['02', '你怎麼保護自己', 'A／T 雙軌壓力對照與保護背後的代價'],
+                ['03', '偏好怎麼出現', '四組認知光譜與你的日常選擇瞬間'],
+                ['04', '生活裡的樣子', '具體生活現場與容易忽略的內在慣性'],
+                ['05', '可以試的事', '四張可執行的微小生活練習卡'],
+                ['06', '工作與關係', '合作分工、靠近節奏與沒說出口的需要'],
+                ['07', '味覺提案與提問', '靈魂甜點配對與兩個留給自己的深問題'],
+                ['08', '帶走這個', '給這個變體的臨別短箋與金句書籤卡'],
+              ].map(([num, title, desc]) => (
+                <li key={num} className="ad-paywall-chapter-item">
+                  <span className="ad-paywall-chapter-num" aria-hidden="true">{num}</span>
+                  <div>
+                    <strong>{title}</strong>
+                    <span>{desc}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ) : null}
           {showPromoOffer ? (
             <>
               <p className="ad-paywall-note">{V2_PROMO_PAYWALL_COPY.priceNote}</p>
@@ -1564,16 +1685,13 @@ export default function V2App({ user }: V2AppProps) {
                   }}
                 />
                 <ReportParagraphs className="ad-body-15 ad-mb-12" text={dessertDescription} />
-                <div className="ad-pairing-card">
-                  <div className="ad-pairing-label">月島菜單資訊</div>
-                  <ReportParagraphs className="ad-pairing-body" text={dessertSourceSummary} />
-                </div>
                 {dessertNarrative ? (
                   <div className="ad-pairing-card">
                     <div className="ad-pairing-label">品牌敘事 · 非商品說明</div>
                     <ReportParagraphs className="ad-pairing-body" text={dessertNarrative} />
                   </div>
                 ) : null}
+                <p className="ad-dessert-meta-note">{dessertSourceSummary}</p>
                 <a
                   href={tasteMenuUrl}
                   target="_blank"
@@ -1604,8 +1722,17 @@ export default function V2App({ user }: V2AppProps) {
           <p className="ad-carry-frame">這份報告讀到這裡，你帶走的不是一個分類，而是一種認識自己的角度。</p>
           <ReportParagraphs className="ad-carry-body" text={carryFull} />
           {importantQuote ? (
-            <div className="ad-carry-quote">
+            <div className="ad-carry-quote ad-bookmark-card">
+              <div className="ad-bookmark-head">
+                <span className="ad-bookmark-code">{fullType} · {coverTitle}</span>
+                <span className="ad-bookmark-mark" aria-hidden="true">BOOKMARK</span>
+              </div>
               <p className="ad-carry-quote-text">{importantQuote}</p>
+              <div className="ad-bookmark-actions">
+                <button type="button" className="ad-btn-ghost" onClick={handleDownloadBookmark}>
+                  下載金句書籤卡 ↓
+                </button>
+              </div>
             </div>
           ) : null}
         </div>
@@ -1636,7 +1763,7 @@ export default function V2App({ user }: V2AppProps) {
               className="ad-btn-ghost"
               onClick={() => trackButtonClick('v2_footer_to_passport', 'v2_footer', passportUrl)}
             >
-              回護照看今日任務
+              回護照看今日任務 ↗
             </a>
           </div>
         </div>
