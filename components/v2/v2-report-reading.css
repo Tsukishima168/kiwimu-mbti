@@ -63,17 +63,135 @@
 
 .v2-app .v2-report-shell .ad-tag-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
   gap: var(--space-control);
 }
 
 .v2-app .v2-report-shell .ad-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-tight);
   padding: var(--space-inline);
+}
+
+.v2-app .v2-report-shell .ad-tag-index {
+  font-family: var(--f-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.14em;
+  color: var(--type-glow, var(--signal));
 }
 
 .v2-app .v2-report-shell .ad-tag-zh {
   font-size: var(--text-body);
   line-height: 1.7;
+}
+
+/* Paywall 7-chapter preview roadmap */
+.v2-app .v2-report-shell .ad-paywall-chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-control);
+  margin: var(--space-block) auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  max-width: 720px;
+}
+
+.v2-app .v2-report-shell .ad-paywall-chapter-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-control);
+  padding: 14px 16px;
+  border: 1px solid var(--b1);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+}
+
+.v2-app .v2-report-shell .ad-paywall-chapter-num {
+  font-family: var(--f-mono);
+  font-size: var(--text-label);
+  line-height: 1.6;
+  color: var(--type-glow, var(--gold));
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.v2-app .v2-report-shell .ad-paywall-chapter-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.v2-app .v2-report-shell .ad-paywall-chapter-item strong {
+  font-size: var(--text-secondary);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--t1);
+}
+
+.v2-app .v2-report-shell .ad-paywall-chapter-item span {
+  font-size: var(--text-label);
+  line-height: 1.65;
+  color: var(--t2);
+}
+
+/* Subtle menu verification footnote inside Ch-07 dessert card */
+.v2-app .v2-report-shell .ad-dessert-meta-note {
+  margin: var(--space-inline) 0 var(--space-inline);
+  padding-top: var(--space-control);
+  border-top: 1px solid var(--b2);
+  font-size: var(--text-secondary);
+  line-height: 1.75;
+  color: var(--t3);
+  overflow-wrap: anywhere;
+}
+
+/* Ch-08 framed bookmark quote card */
+.v2-app .v2-report-shell .ad-bookmark-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-inline);
+  width: 100%;
+  max-width: 640px;
+  padding: var(--space-block);
+  border: 1px solid var(--b1);
+  border-radius: var(--r-lg);
+  background: var(--bg-2);
+  text-align: left;
+}
+
+.v2-app .v2-report-shell .ad-bookmark-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-tight);
+  padding-bottom: var(--space-control);
+  border-bottom: 1px solid var(--b2);
+}
+
+.v2-app .v2-report-shell .ad-bookmark-code,
+.v2-app .v2-report-shell .ad-bookmark-mark {
+  font-family: var(--f-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--type-glow, var(--gold));
+}
+
+.v2-app .v2-report-shell .ad-bookmark-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-control);
+  padding-top: var(--space-tight);
+}
+
+@media print {
+  .v2-app .v2-report-shell .ad-bookmark-actions { display: none; }
 }
 
 .v2-app .v2-report-shell .ad-arrow-list li + li {

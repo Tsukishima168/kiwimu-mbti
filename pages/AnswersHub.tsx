@@ -27,14 +27,7 @@ const AnswersHub: React.FC = () => {
 
   return (
     <main className="min-h-screen bg-[#F5F0E8] text-[#111111]">
-      <section className="relative overflow-hidden border-b border-black/10">
-        <div
-          className="absolute inset-0 opacity-90"
-          style={{
-            background:
-              'radial-gradient(circle at top left, rgba(143,154,58,0.18), transparent 32%), radial-gradient(circle at 80% 15%, rgba(111,119,50,0.16), transparent 28%), linear-gradient(180deg, #F5F0E8 0%, #F5F0E8 100%)',
-          }}
-        />
+      <section className="relative overflow-hidden border-b border-black/10 bg-[#F5F0E8]">
         <div className="relative mx-auto grid max-w-6xl gap-10 px-6 py-16 md:py-24 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
           <div>
             <p className="text-xs font-semibold tracking-[0.4em] text-[#5F6856] uppercase">
@@ -147,7 +140,7 @@ const AnswersHub: React.FC = () => {
               <ul className="mt-5 space-y-3">
                 {section.bullets.map((bullet) => (
                   <li key={bullet} className="flex gap-3 text-[15px] leading-7 text-black/84">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8F9A3A]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#304F2F]" />
                     <span>{bullet}</span>
                   </li>
                 ))}
@@ -175,7 +168,7 @@ const AnswersHub: React.FC = () => {
                     rel="noreferrer noopener"
                     className="-my-3 inline-block py-3 text-[15px] font-semibold leading-7 text-black underline decoration-black/20 underline-offset-4 hover:decoration-black"
                   >
-                    {reference.label}
+                    {reference.label} <span aria-hidden="true">↗</span>
                   </a>
                   <p className="mt-2 text-sm leading-7 text-black/68">{reference.supports}</p>
                 </div>
@@ -248,16 +241,18 @@ const AnswersHub: React.FC = () => {
               <a
                 href="/quiz"
                 onClick={() => handleGuideClick('answers_hub_start_v1', '/quiz', 'answers_hub_bottom')}
-                className="inline-flex items-center justify-center border border-[#1F2F1F] bg-[#1F2F1F] px-5 py-3 text-sm font-semibold text-[#F5F0E8] transition-colors hover:bg-[#D7C678] hover:text-[#1F2F1F]"
+                className="inline-flex items-center justify-center gap-2 border border-[#1F2F1F] bg-[#1F2F1F] px-5 py-3 text-sm font-semibold text-[#F5F0E8] transition-colors hover:bg-[#D7C678] hover:text-[#1F2F1F]"
               >
-                看完答案，開始完整測驗
+                <span>看完答案，開始完整測驗</span>
+                <span aria-hidden="true">→</span>
               </a>
               <a
                 href="/read/quiz"
                 onClick={() => handleGuideClick('answers_hub_start_v2', '/read/quiz', 'answers_hub_bottom')}
-                className="inline-flex items-center justify-center border border-black/14 bg-white/70 px-5 py-3 text-sm font-semibold text-black transition-colors hover:border-black hover:bg-white"
+                className="inline-flex items-center justify-center gap-2 border border-black/14 bg-white/70 px-5 py-3 text-sm font-semibold text-black transition-colors hover:border-black hover:bg-white"
               >
-                直接進入 V2 深度路徑
+                <span>直接進入 V2 深度路徑</span>
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </article>

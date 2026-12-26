@@ -16,17 +16,26 @@ const OBSIDIAN_ROOT =
   process.env.PENSO_OBSIDIAN_ROOT ||
   '/Users/pensoair/Obsidian-Vaults/Penso-SSOT';
 
-const VARIANT_DIR = path.join(
-  OBSIDIAN_ROOT,
-  '07_專案工坊/Subdomain_kiwimu.com/Kiwimu_MBTI_Lab_內容庫',
-  '2026_V2_報告_32變體草案庫',
-);
+const VARIANT_DIR = process.env.V2_VARIANT_DIR
+  ? path.resolve(process.cwd(), process.env.V2_VARIANT_DIR)
+  : path.join(
+      OBSIDIAN_ROOT,
+      '07_專案工坊/Subdomain_kiwimu.com/Kiwimu_MBTI_Lab_內容庫',
+      '2026_V2_報告_32變體草案庫',
+    );
 
 const FAMILY_DIRS = {
   analysts: '01_分析家類_Analysts',
   diplomats: '02_外交家類_Diplomats',
   sentinels: '03_守護者類_Sentinels',
   explorers: '04_探險家類_Explorers',
+};
+
+const TYPE_TO_FAMILY = {
+  INTJ: 'analysts', INTP: 'analysts', ENTJ: 'analysts', ENTP: 'analysts',
+  INFJ: 'diplomats', INFP: 'diplomats', ENFJ: 'diplomats', ENFP: 'diplomats',
+  ISTJ: 'sentinels', ISFJ: 'sentinels', ESTJ: 'sentinels', ESFJ: 'sentinels',
+  ISTP: 'explorers', ISFP: 'explorers', ESTP: 'explorers', ESFP: 'explorers',
 };
 
 const OUTPUT_FILE = path.resolve(process.cwd(), 'data/v2VariantReports.generated.ts');
@@ -320,12 +329,30 @@ function parseVariantFile(filePath, familyKey) {
 function main() {
   const results = {};
 
-  for (const [familyKey, familyDir] of Object.entries(FAMILY_DIRS)) {
-    const dirPath = path.join(VARIANT_DIR, familyDir);
-    const files = fs.readdirSync(dirPath).filter((file) => file.endsWith('.md')).sort();
+  const hasFamilyDirs = Object.values(FAMILY_DIRS).every((dir) =>
+    fs.existsSync(path.join(VARIANT_DIR, dir)),
+  );
 
+  if (hasFamilyDirs) {
+    for (const [familyKey, familyDir] of Object.entries(FAMILY_DIRS)) {
+      const dirPath = path.join(VARIANT_DIR, familyDir);
+      const files = fs.readdirSync(dirPath).filter((file) => file.endsWith('.md')).sort();
+
+      for (const file of files) {
+        const parsed = parseVariantFile(path.join(dirPath, file), familyKey);
+        if (!parsed.fullCode) {
+          console.warn(`Missing fullCode in ${file}`);
+          continue;
+        }
+        results[parsed.fullCode] = parsed;
+      }
+    }
+  } else {
+    const files = fs.readdirSync(VARIANT_DIR).filter((file) => file.endsWith('.md')).sort();
     for (const file of files) {
-      const parsed = parseVariantFile(path.join(dirPath, file), familyKey);
+      const typeCode = file.slice(0, 4).toUpperCase();
+      const familyKey = TYPE_TO_FAMILY[typeCode] || 'analysts';
+      const parsed = parseVariantFile(path.join(VARIANT_DIR, file), familyKey);
       if (!parsed.fullCode) {
         console.warn(`Missing fullCode in ${file}`);
         continue;

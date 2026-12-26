@@ -166,6 +166,10 @@ export default function V2ReportLibrary() {
         <p className="ad-section-kicker">YOUR READING SHELF</p>
         <h1>你的報告，留在這裡。</h1>
         <p>換一台手機、換一個步調，都能用同一個帳號，接著讀下去。</p>
+        <nav className="ad-library-switcher" aria-label="切換報告與測驗紀錄">
+          <span className="ad-library-switcher-current">V2 深度報告</span>
+          <a className="ad-library-switcher-link" href="/quiz/archive">V1 測驗紀錄（檔案館） <span aria-hidden="true">→</span></a>
+        </nav>
       </header>
       {auth.isLoading ? <p role="status">正在確認登入狀態…</p> : !auth.isLoggedIn ? (
         <section className="ad-library-empty">

@@ -73,6 +73,17 @@ const Intro: React.FC<IntroProps> = ({ onStart, user, onLogin, onViewArchive, on
               </svg>
               <span>{t('start_test')}</span>
             </button>
+            <a
+              href="/read/library"
+              onClick={() => trackButtonClick('我的報告', 'intro_dropdown', '/read/library')}
+              className="w-full text-left px-4 py-3 text-sm hover:bg-gray-50 transition-colors border-b border-gray-100 flex items-center gap-3 text-gray-800"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span>{{ zh: 'V2 我的報告', en: 'My V2 reports', ja: 'マイレポート (V2)', ko: '내 V2 보고서' }[language]}</span>
+            </a>
             {onViewArchive && (
               <button
                 onClick={() => { trackButtonClick('我的檔案館', 'intro_dropdown'); onViewArchive(); }}
@@ -164,17 +175,17 @@ const Intro: React.FC<IntroProps> = ({ onStart, user, onLogin, onViewArchive, on
             <button className="kw-quiz-entry__choice" onClick={() => { trackButtonClick('V1_經典人格', 'intro_version'); onStart(); }}>
               <strong>{entry.v1}</strong>
               <span>{entry.v1Detail}</span>
-              <span className="kw-quiz-entry__cta">{entry.v1Start} ↗</span>
+              <span className="kw-quiz-entry__cta">{entry.v1Start} <span aria-hidden="true">→</span></span>
             </button>
             <a className="kw-quiz-entry__choice kw-quiz-entry__choice--v2" href="/read?from=mbti_version_entry" onClick={() => trackButtonClick('V2_敘事探索', 'intro_version')}>
               <strong>{entry.v2}</strong>
               <span>{entry.v2Detail}</span>
               <span>{introV2PriceLine(language)}</span>
-              <span className="kw-quiz-entry__cta">{entry.v2Start} ↗</span>
+              <span className="kw-quiz-entry__cta">{entry.v2Start} <span aria-hidden="true">→</span></span>
             </a>
           </div>
-          <a className="kw-quiz-entry__quick" href="/explore?from=mbti_version_entry">{entry.quick} ↗</a>
-          <a className="kw-quiz-entry__quick" href="/read/library">{{ zh: '我的報告', en: 'My reports', ja: 'マイレポート', ko: '내 보고서' }[language]} ↗</a>
+          <a className="kw-quiz-entry__quick" href="/explore?from=mbti_version_entry">{entry.quick} <span aria-hidden="true">→</span></a>
+          <a className="kw-quiz-entry__quick" href="/read/library">{{ zh: '我的報告', en: 'My reports', ja: 'マイレポート', ko: '내 보고서' }[language]} <span aria-hidden="true">→</span></a>
         </nav>
 
         {(!user || user.isAnonymous) && (
