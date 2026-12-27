@@ -9,23 +9,23 @@ import {
 
 describe('V2 free promo window', () => {
   it.each([
-    ['2026-12-31T23:59:59.999+08:00', true],
-    ['2026-12-31T15:59:59.999Z', true],
-    ['2026-12-31T23:59:59.000+08:00', true],
-    // The previous end (2026-12-01 00:00 Taipei) must now be open: the extension took effect.
-    ['2026-12-01T00:00:00.000+08:00', true],
-    ['2026-11-30T16:00:00.000Z', true],
-    ['2026-12-15T12:00:00.000+08:00', true],
-    ['2027-01-01T00:00:00.000+08:00', false],
-    ['2026-12-31T16:00:00.000Z', false],
-    ['2027-01-01T23:59:59.000+08:00', false],
+    ['2027-02-28T23:59:59.999+08:00', true],
+    ['2027-02-28T15:59:59.999Z', true],
+    ['2027-02-28T23:59:59.000+08:00', true],
+    // The previous end (2027-01-01 00:00 Taipei) must now be open: the extension took effect.
+    ['2027-01-01T00:00:00.000+08:00', true],
+    ['2026-12-31T16:00:00.000Z', true],
+    ['2027-02-15T12:00:00.000+08:00', true],
+    ['2027-03-01T00:00:00.000+08:00', false],
+    ['2027-02-28T16:00:00.000Z', false],
+    ['2027-03-01T23:59:59.000+08:00', false],
   ])('at %s the window is open: %s', (instant, open) => {
     expect(isV2FreePromoActive(Date.parse(instant))).toBe(open);
   });
 
   it('is independent of the runtime time zone and rejects invalid clocks', () => {
-    expect(V2_FREE_PROMO_ENDS_AT_MS).toBe(Date.UTC(2026, 11, 31, 16, 0, 0));
-    expect(V2_FREE_PROMO_END_LABEL).toBe('2026/12/31 23:59');
+    expect(V2_FREE_PROMO_ENDS_AT_MS).toBe(Date.UTC(2027, 1, 28, 16, 0, 0));
+    expect(V2_FREE_PROMO_END_LABEL).toBe('2027/02/28 23:59');
     expect(isV2FreePromoActive(Number.NaN)).toBe(false);
   });
 

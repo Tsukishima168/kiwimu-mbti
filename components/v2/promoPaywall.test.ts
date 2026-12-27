@@ -72,10 +72,10 @@ function renderPaywall(instant: string, options: { loggedIn: boolean; promoEnded
   };
 }
 
-const LAST_OPEN = '2026-12-31T23:59:59.999+08:00';
-const FIRST_CLOSED = '2027-01-01T00:00:00.000+08:00';
+const LAST_OPEN = '2027-02-28T23:59:59.999+08:00';
+const FIRST_CLOSED = '2027-03-01T00:00:00.000+08:00';
 // The previous end of the promo: it must now still show the free CTA (the extension took effect).
-const PREVIOUS_END = '2026-12-01T00:00:00.000+08:00';
+const PREVIOUS_END = '2027-01-01T00:00:00.000+08:00';
 
 describe('V2 paywall CTA across the promo boundary (rendered from V2App.tsx)', () => {
   it.each([
@@ -91,7 +91,7 @@ describe('V2 paywall CTA across the promo boundary (rendered from V2App.tsx)', (
     expect(view.text).not.toContain('登入原本的帳號');
   });
 
-  it('keeps the free CTA at the previous end of the promo (2026-12-01 00:00 Taipei)', () => {
+  it('keeps the free CTA at the previous end of the promo (2027-01-01 00:00 Taipei)', () => {
     const view = renderPaywall(PREVIOUS_END, { loggedIn: true });
     expect(view.freeCta).toHaveLength(1);
     expect(view.paidCta).toHaveLength(0);
@@ -105,7 +105,7 @@ describe('V2 paywall CTA across the promo boundary (rendered from V2App.tsx)', (
     expect(textOf(view.paidCta[0])).toBe(`NT$${V2_REPORT_PRICE_TWD} 解鎖這份完整報告`);
     expect(view.text).toContain(`NT$${V2_REPORT_PRICE_TWD} · 單次解鎖`);
     expect(view.text).not.toContain(V2_PROMO_PAYWALL_COPY.priceNote);
-    // 2027-01-01 起的新訪客：標題是解鎖，不是「請確認購買帳號」；主按鈕只有一顆。
+    // 2027-03-01 起的新訪客：標題是解鎖，不是「請確認購買帳號」；主按鈕只有一顆。
     expect(view.title).toBe('解鎖這份完整報告');
     expect(view.primary).toHaveLength(1);
     expect(view.text.includes('已經解鎖過？登入原本的帳號')).toBe(!loggedIn);
