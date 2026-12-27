@@ -81,8 +81,8 @@ describe('POST /api/linepay/request security', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.useFakeTimers();
-    // 預設設於 2027-01-01 免費活動結束後，以測試正常付費建單路徑
-    vi.setSystemTime(new Date('2027-01-02T00:00:00+08:00'));
+    // 預設設於 2027-03-01 免費活動結束後，以測試正常付費建單路徑
+    vi.setSystemTime(new Date('2027-03-02T00:00:00+08:00'));
     process.env.V2_CHECKOUT_ENABLED = 'true';
     mocks.createLinePayOrder.mockResolvedValue(true);
     mocks.hasConfirmedLinePayOrderForUser.mockResolvedValue(false);
@@ -247,7 +247,7 @@ describe('POST /api/linepay/request security', () => {
   });
 
   it('refuses paid checkout while the V2 free promo is active', async () => {
-    vi.setSystemTime(new Date('2026-12-24T20:00:00+08:00'));
+    vi.setSystemTime(new Date('2027-01-15T20:00:00+08:00'));
     const { res, state } = response();
     await handler(verifiedPurchaseRequest('ESTJ-A'), res);
     expect(state.status).toBe(409);
