@@ -138,14 +138,7 @@ export function trackShare(
     });
   }
   
-  // 行銷像素追蹤
-  if (typeof window !== 'undefined' && (window as any).fbq) {
-    (window as any).fbq('track', 'Share', {
-      content_name: `MBTI ${mbtiType}`,
-      content_category: 'personality_test',
-      value: 1
-    });
-  }
+  // 人格類型不送給 Meta Pixel（隱私邊界，見 utils/marketingPixels.ts）
   
   // Console log
   if (import.meta.env.DEV) {
